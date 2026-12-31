@@ -1,0 +1,14 @@
+node_modules/
+.npm-cache/
+dist/
+coverage/
+.env*
+!.env.example
+*.log
+*.pem
+*.key
+.venv/
+__pycache__/
+.DS_Store
+.browser-test/
+

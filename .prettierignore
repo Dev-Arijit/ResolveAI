@@ -1,0 +1,5 @@
+package-lock.json
+dist
+.npm-cache
+.browser-test
+
