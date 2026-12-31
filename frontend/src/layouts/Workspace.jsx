@@ -140,7 +140,10 @@ export default function Workspace() {
   const drawer = useRef(null)
   const { pathname } = useLocation()
   const current = modules.find((item) => item.path === pathname)
-  const title = current?.title || (pathname === homes[user.role] ? 'Overview' : 'Page not found')
+  const title =
+    current?.title ||
+    (pathname.startsWith('/tickets/') ? 'Ticket details' : null) ||
+    (pathname === homes[user.role] ? 'Overview' : 'Page not found')
   const health = useHealth()
   const openGuide = () => setModal('Workspace guide')
   function toggle() {
@@ -232,8 +235,8 @@ export default function Workspace() {
           ) : (
             <div className="stack">
               <p>
-                Use Overview to see your workspace. Pages marked Preview show planned tools. Ticket
-                submission and AI replies are unavailable.
+                Use Overview to see your workspace. Pages marked Preview show planned tools. Open My
+                Tickets to submit and track requests.
               </p>
               <p>
                 Choose Profile to update your details or change your password. Open the account menu

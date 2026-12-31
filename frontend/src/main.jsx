@@ -7,12 +7,15 @@ import Preview from './pages/Preview'
 import SignIn from './pages/SignIn'
 import Users from './pages/Users'
 import { Profile, ChangePassword } from './pages/Profile'
-import { homes, modules, navigation, previews } from './modules'
+import { homes, modules, navigation, previews, ticketPages } from './modules'
 import { AuthProvider, useAuth } from './context/Auth'
 import { ADMIN } from '../../shared/roles'
 import '@fontsource-variable/inter/index.css'
 import './styles.css'
 import './account.css'
+import './tickets.css'
+import Tickets, { CreateTicket } from './pages/Tickets'
+import TicketDetail from './pages/TicketDetail'
 
 function Missing({ home }) {
   return (
@@ -68,6 +71,15 @@ function App() {
             </section>
           }
         />
+        <Route path="/tickets/new" element={<CreateTicket />} />
+        <Route path="/tickets/:number" element={<TicketDetail />} />
+        {ticketPages.map((item) => (
+          <Route
+            key={item.path}
+            path={item.path}
+            element={navigation(user.role).includes(item) ? <Tickets item={item} /> : denied}
+          />
+        ))}
         {previews.map((item) => (
           <Route
             path={item.path}

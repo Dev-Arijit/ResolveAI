@@ -2,11 +2,6 @@ import { Link } from 'react-router-dom'
 import {
   ArrowRight,
   CalendarDays,
-  Ticket,
-  Plus,
-  Clock3,
-  CircleCheck,
-  Inbox,
   Monitor,
   Wifi,
   KeyRound,
@@ -18,18 +13,14 @@ import {
   ChartColumn,
   ChevronDown,
   Sparkles,
-  ListChecks,
-  Flag,
-  ClockAlert,
-  Files,
 } from 'lucide-react'
+import { NewLink, TicketSummary } from '../components/TicketUI'
 import { useAuth } from '../context/Auth'
 import { useDirectory } from '../hooks/useDirectory'
 import { ADMIN, AGENT } from '../../../shared/roles'
 import {
   PageHeader,
   Panel,
-  Empty,
   PreviewTag,
   Shortcut,
   Person,
@@ -66,14 +57,6 @@ function Metrics({ items, counts }) {
         </div>
       ))}
     </dl>
-  )
-}
-function View({ to, children }) {
-  return (
-    <Link className="textLink" to={to}>
-      {children}
-      <ArrowRight size={15} />
-    </Link>
   )
 }
 function Troubleshooting() {
@@ -118,7 +101,7 @@ function Employee({ user }) {
         title={'Welcome back, ' + user.fullName.split(/\s+/)[0]}
         description="Your IT support overview"
       >
-        <Today />
+        <NewLink />
       </PageHeader>
       <section className="assistantBanner">
         <img src={layers} alt="" />
@@ -132,110 +115,27 @@ function Employee({ user }) {
           Open preview <ArrowRight size={16} />
         </Link>
       </section>
-      <div className="columns">
-        <Panel title="My requests" action={<View to="/my-tickets">My tickets</View>}>
-          <Metrics
-            items={[
-              [Ticket, 'Open'],
-              [Clock3, 'In progress'],
-              [CircleCheck, 'Resolved'],
-            ]}
-          />
-          <Empty icon={Inbox} title="Recent requests">
-            <span>Ticket history and counts will appear when ticketing is available.</span>
-          </Empty>
-        </Panel>
-        <div className="sideStack">
-          <Panel title="New request" action={<PreviewTag />}>
-            <div className="inset">
-              <p>Ticket creation is coming soon.</p>
-              <button disabled className="btn w-full">
-                <Plus size={16} />
-                Create ticket
-              </button>
-            </div>
-          </Panel>
-          <Troubleshooting />
-        </div>
-      </div>
+      <TicketSummary />
+      <Troubleshooting />
     </>
   )
 }
 function Agent() {
   return (
     <>
-      <PageHeader title="Support desk" description="Today's workload and team queue">
+      <PageHeader title="Support desk" description="Assigned requests and the team queue">
         <Today />
       </PageHeader>
-      <Panel title="Daily workload" action={<PreviewTag />}>
-        <Metrics
-          items={[
-            [ListChecks, 'Assigned to me'],
-            [Inbox, 'Unassigned'],
-            [Flag, 'High priority'],
-            [ClockAlert, 'Needs attention'],
-          ]}
-        />
-        <p className="footnote">Workload counts require ticket assignment and priority tracking.</p>
-      </Panel>
-      <div className="columns">
-        <Panel title="Ticket queue" action={<View to="/all-tickets">All tickets</View>}>
-          <div className="tableLabels">
-            <span>Request</span>
-            <span>Priority</span>
-            <span>Status</span>
-          </div>
-          <Empty icon={Inbox} title="Queue preview">
-            Incoming requests and ownership will appear here once ticketing is available.
-          </Empty>
-        </Panel>
-        <Panel title="Desk shortcuts">
-          <Shortcut
-            icon={ListChecks}
-            to="/assigned"
-            title="Assigned tickets"
-            description="Preview your personal queue"
-          />
-          <Shortcut
-            icon={Files}
-            to="/all-tickets"
-            title="All tickets"
-            description="Preview the team queue"
-          />
-          <Shortcut
-            icon={BookOpen}
-            to="/knowledge"
-            title="Knowledge base"
-            description="Preview the document library"
-          />
-        </Panel>
-      </div>
-      <Panel title="Recently resolved" action={<PreviewTag />}>
-        <p className="footnote">
-          Resolution history will be available after ticket tracking launches.
-        </p>
-      </Panel>
+      <TicketSummary agent />
     </>
   )
 }
 export function Reports() {
   return (
-    <Panel title="Service insights" action={<PreviewTag />}>
-      <div className="insights">
-        {[
-          [ChartColumn, 'Ticket resolution', 'Requires resolution history'],
-          [BookOpen, 'Knowledge base', 'Requires indexed documents'],
-          [Sparkles, 'AI effectiveness', 'Requires assistant feedback'],
-        ].map(([Icon, name, text]) => (
-          <div key={name}>
-            <Icon size={18} />
-            <div>
-              <strong>{name}</strong>
-              <p>{text}</p>
-            </div>
-          </div>
-        ))}
-      </div>
+    <Panel title="Reporting" action={<PreviewTag />}>
+      <p className="footnote">
+        Historical reports are planned. Current ticket totals are available in the overview.
+      </p>
     </Panel>
   )
 }
@@ -268,7 +168,14 @@ function Administrator() {
         </section>
       )}
       <div className="columns">
-        <Panel title="Recent accounts" action={<View to="/users">View all</View>}>
+        <Panel
+          title="Recent accounts"
+          action={
+            <Link className="textLink" to="/users">
+              View all →
+            </Link>
+          }
+        >
           {recent ? (
             <>
               {recent.map((user) => (
@@ -306,14 +213,9 @@ function Administrator() {
               description="Reports preview"
             />
           </Panel>
-          <Panel title="System activity" action={<PreviewTag />}>
-            <p className="footnote">
-              An activity log is planned. Recent accounts reflect actual registrations.
-            </p>
-          </Panel>
         </div>
       </div>
-      <Reports />
+      <TicketSummary admin />
     </>
   )
 }

@@ -1,0 +1,230 @@
+@reference './styles.css';
+.ticketForm {
+  @apply p-6 grid gap-5 max-w-2xl;
+}
+.ticketFields {
+  @apply grid grid-cols-2 gap-3;
+}
+textarea {
+  @apply w-full block bg-surface border border-slate-300 rounded-control p-3 mt-2 font-normal text-sm text-ink resize-y;
+}
+.ticketFields label,
+.ticketFields select,
+.ticketList input,
+.ticketList select {
+  min-width: 0;
+}
+.ticketRow {
+  display: grid;
+  grid-template-columns: minmax(0, 2.6fr) 86px 158px minmax(90px, 1fr) 122px;
+  @apply items-center gap-3 px-panel py-3 text-meta border-t border-line;
+}
+.ticketRow strong,
+.ticketRow small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.ticketRow strong {
+  @apply mt-1;
+}
+.ticketRow small,
+.entry small,
+.eventLink small {
+  @apply text-xs;
+}
+.ticketRow .badge {
+  justify-self: start;
+}
+.ticketRow.labels {
+  @apply text-xs font-semibold bg-canvas;
+}
+.ticketRow:hover,
+.eventLink:hover {
+  @apply bg-canvas;
+}
+.ticketRow:hover strong {
+  @apply text-accent;
+}
+.compactRows .ticketRow {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.assignee,
+.ticketInfo dd,
+.entry strong,
+.ticketChips button,
+.insetRow span {
+  overflow-wrap: anywhere;
+}
+.state0,
+.priority1 {
+  @apply bg-blue-50 text-blue-800;
+}
+.state1 {
+  @apply bg-blue-100 text-blue-900;
+}
+.state2,
+.priority2,
+.private {
+  @apply bg-amber-50 text-caution;
+}
+.state3 {
+  @apply bg-teal-50 text-teal-800;
+}
+.state4 {
+  @apply bg-slate-200 text-navy;
+}
+.priority3 {
+  @apply bg-red-50 text-danger;
+}
+.ticketTotals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  @apply px-panel py-4 gap-3 text-xs;
+}
+.ticketTotals > div {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 2;
+  row-gap: 0;
+}
+.ticketTotals dd {
+  @apply text-xl font-semibold text-navy mt-2;
+}
+.ticketChips,
+.ticketActions {
+  @apply flex flex-wrap items-center gap-2;
+}
+.ticketList .ticketChips:not(:empty) {
+  @apply px-4 pb-4;
+}
+.ticketChips .tag {
+  white-space: normal;
+  text-align: left;
+}
+.ticketActions:empty {
+  display: none;
+}
+.ticketActions:not(:empty) {
+  @apply p-4 border-b border-line;
+}
+.ticketActions button {
+  @apply flex-auto;
+}
+.ticketActions button:first-child {
+  @apply text-accent border-blue-200 bg-blue-50;
+}
+.ticketHeading {
+  @apply grid gap-3;
+}
+.ticketInfo,
+.entry,
+.insetRow,
+.eventLink {
+  @apply p-panel text-meta;
+}
+.entry,
+.eventLink,
+.insetRow {
+  @apply border-b border-line last:border-0 block;
+}
+.entry .row {
+  @apply flex-wrap gap-1 mb-1;
+}
+.entry b {
+  @apply text-xs font-medium;
+}
+.entry p {
+  @apply text-ink mt-2;
+}
+.insetRow,
+.ticketInfo > div {
+  @apply flex justify-between gap-3;
+}
+.ticketInfo {
+  @apply grid gap-3;
+}
+.ticketInfo dd {
+  @apply text-right text-ink font-medium;
+}
+.ticketInfo dt {
+  flex-shrink: 0;
+}
+.proseText {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  display: block;
+  line-height: 1.65;
+}
+.noteToggle input {
+  vertical-align: middle;
+}
+.ticketDetail .sideStack {
+  min-width: 0;
+}
+@media (max-width: 1150px) {
+  .ticketRow:not(.labels) {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+  .ticketRow.labels {
+    display: none;
+  }
+  .ticketRow .assignee {
+    grid-column: 1;
+  }
+  .ticketRow > small {
+    grid-column: 2/-1;
+    text-align: right;
+  }
+  .compactRows .ticketRow:not(.labels) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+@media (max-width: 767px) {
+  .ticketDetail > .card {
+    order: -1;
+  }
+  .ticketRow:not(.labels),
+  .compactRows .ticketRow:not(.labels) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .ticketRow > div,
+  .ticketList .filters > div {
+    width: 100%;
+    flex-basis: 100%;
+  }
+  .ticketRow .assignee {
+    width: 100%;
+  }
+  .ticketRow > small {
+    font-size: 11px;
+  }
+  .ticketForm {
+    @apply p-4;
+  }
+  .ticketTotals {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ticketTotals > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .ticketFields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ticketList .filters select {
+    flex: 1;
+    width: auto;
+  }
+  .ticketList .filters .btn {
+    width: auto;
+  }
+  .ticketDetail .ticketInfo {
+    gap: 6px;
+  }
+  .ticketDetail .ticketActions {
+    padding: 12px;
+  }
+}

@@ -23,7 +23,6 @@ const tickets = {
   path: '/my-tickets',
   title: 'My Tickets',
   icon: Ticket,
-  detail: 'Employees will be able to submit issues and follow replies.',
 }
 const knowledge = {
   path: '/knowledge',
@@ -35,13 +34,11 @@ const assigned = {
   path: '/assigned',
   title: 'Assigned Tickets',
   icon: ListChecks,
-  detail: 'Agents will be able to prioritize and resolve assigned requests.',
 }
 const all = {
   path: '/all-tickets',
-  title: 'All Tickets',
+  title: 'Support Queue',
   icon: Layers,
-  detail: 'Support teams will triage and assign requests.',
 }
 const analytics = {
   path: '/analytics',
@@ -67,15 +64,19 @@ export const users = {
 }
 export const tools = {
   [EMPLOYEE]: [assistant, tickets],
-  [AGENT]: [assigned, all, knowledge],
-  [ADMIN]: [all, users, knowledge, analytics],
+  [AGENT]: [assigned, all, tickets, knowledge],
+  [ADMIN]: [all, tickets, users, knowledge, analytics],
 }
 export function navigation(role) {
   return [...tools[role], profile, ...(role === AGENT ? [] : [settings])]
 }
-export const previews = [assistant, tickets, assigned, all, knowledge, analytics, settings]
+export const ticketPages = [tickets, assigned, all]
+export const previews = [assistant, knowledge, analytics, settings]
 export const modules = [
   ...previews,
+  ...ticketPages,
+  { path: '/tickets/new', title: 'New ticket' },
+  { path: '/tickets/:number', title: 'Ticket details' },
   profile,
   users,
   { path: '/password', title: 'Change password', icon: KeyRound },

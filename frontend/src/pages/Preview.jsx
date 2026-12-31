@@ -8,6 +8,9 @@ import {
   Shortcut,
 } from '../components/WorkspaceUI'
 import { Reports } from './Overview'
+import AIStatus from '../components/AIStatus'
+import { useAuth } from '../context/Auth'
+import { ADMIN } from '../../../shared/roles'
 
 function Assistant() {
   return (
@@ -45,15 +48,13 @@ function Assistant() {
     </div>
   )
 }
-function Library({ knowledge, title }) {
-  const columns = knowledge
-    ? ['Document', 'Category', 'File size', 'Processing']
-    : ['Request', 'Priority', 'Status', 'Updated']
+function Library({ title }) {
+  const columns = ['Document', 'Category', 'File size', 'Processing']
   return (
     <div className="card">
       <div className="filters">
-        <SearchBox disabled label={knowledge ? 'Search documents' : 'Search tickets'} />
-        {(knowledge ? ['Category'] : ['Status', 'Priority']).map((name) => (
+        <SearchBox disabled label={'Search documents'} />
+        {['Category'].map((name) => (
           <select key={name} disabled aria-label={name}>
             <option>{name}</option>
           </select>
@@ -64,17 +65,15 @@ function Library({ knowledge, title }) {
           <span key={label}>{label}</span>
         ))}
       </div>
-      <Empty icon={knowledge ? BookOpen : Ticket} title={title + ' preview'}>
-        {knowledge
-          ? 'Document uploads, indexing and search are planned.'
-          : 'Search, filters and request details will be available when ticketing launches.'}
+      <Empty icon={BookOpen} title={title + ' preview'}>
+        Document uploads, indexing and search are planned.
       </Empty>
     </div>
   )
 }
 export default function Preview({ item }) {
+  const { user } = useAuth()
   const knowledge = item.path === '/knowledge'
-  const tickets = ['/assigned', '/all-tickets', '/my-tickets'].includes(item.path)
   if (item.path === '/settings')
     return (
       <>
@@ -93,7 +92,7 @@ export default function Preview({ item }) {
             description="Update your sign-in credentials"
           />
         </Panel>
-        <p>Additional workspace preferences are planned.</p>
+        {user.role === ADMIN && <AIStatus />}
       </>
     )
   return (
@@ -104,17 +103,10 @@ export default function Preview({ item }) {
             <Upload size={16} />
             Upload document
           </button>
-        ) : item.path === '/my-tickets' ? (
-          <button className="btn" disabled>
-            <Plus size={16} />
-            Create ticket
-          </button>
-        ) : tickets ? (
-          <PreviewTag />
         ) : null}
       </PageHeader>
-      {knowledge || tickets ? (
-        <Library knowledge={knowledge} title={item.title} />
+      {knowledge ? (
+        <Library title={item.title} />
       ) : item.path === '/assistant' ? (
         <Assistant />
       ) : (
