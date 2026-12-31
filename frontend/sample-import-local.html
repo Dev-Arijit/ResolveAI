@@ -1,0 +1,52 @@
+<!DOCTYPE html><meta charset=utf-8><title>ResolveAI sample upload</title><style>body{font:16px system-ui;color:#142b49;margin:4%}button{padding:12px;background:#2563eb;color:white}button:disabled{background:#777}p{line-height:1.6}</style><h1>ResolveAI sample upload</h1><p id="status">Checking administrator session…</p><button disabled>Upload five samples as Employee accessible</button><div></div><a href="/knowledge">Open Knowledge Base</a><script type=module>
+import {api,message} from './src/services/api.js'
+import pdf0 from '../docs/sample-knowledge/network-wifi.pdf?url'
+import pdf1 from '../docs/sample-knowledge/vpn-connectivity.pdf?url'
+import pdf2 from '../docs/sample-knowledge/account-password-recovery.pdf?url'
+import pdf3 from '../docs/sample-knowledge/email-outlook.pdf?url'
+import pdf4 from '../docs/sample-knowledge/software-hardware.pdf?url'
+const docs=[["network-wifi","Network and Wi-Fi Troubleshooting Guide","Network and Connectivity","Managed Wi-Fi enrollment, address lease failures, Amber Bay escalation and call drops between depot bays."],["vpn-connectivity","VPN Connectivity Troubleshooting Guide","Network and Connectivity","HarbourLink gateway selection, device compliance, internal application access and routing errors."],["account-password-recovery","Employee Account and Password Recovery Policy","Account and Access","Password reset, repeated lockouts, lost authenticators and the Lantern Freeze procedure."],["email-outlook","Email and Outlook Troubleshooting Guide","Email and Communication","Outlook synchronization, outbound attachment limits, Parcel Shelf links and shared mailbox permissions."],["software-hardware","Software Installation and Hardware Support Manual","General IT Support","Approved application installation, software licensing, monitor and dock checks, damaged devices and loan equipment."]],files=[pdf0,pdf1,pdf2,pdf3,pdf4], button=document.querySelector('button'),status=document.querySelector('#status')
+const log=s=>{const p=document.createElement('p');p.textContent=s;document.querySelector('div').append(p)}
+const get=async url=>(await api.get('/documents'+url)).data.data
+const prepared=[]
+try{
+if((await api.get('/auth/me')).data.data.user.role!=='Administrator')throw Error('Administrator required')
+for(const [i,[name,title,category,description]] of docs.entries()){
+const blob=await (await fetch(files[i])).blob()
+if(await blob.slice(0,5).text()!=='%PDF-')throw Error('Source unavailable')
+const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('')
+prepared.push({blob,hash,name:name+'.pdf',fields:{title,category,description:'Fictional Larkspur Transit Works guide. '+description,visibility:'Employee accessible'}})
+log(title+' · '+category)
+}
+status.textContent='Administrator confirmed · 5 PDFs loaded · '+api.defaults.baseURL
+button.disabled=false
+}catch(e){status.textContent=e.response?message(e):e.message}
+button.onclick=async()=>{
+button.disabled=true
+for(const {blob,hash,name,fields} of prepared){
+try{
+const form=new FormData();form.append('file',blob,name)
+for(const [k,v] of Object.entries(fields))form.append(k,v)
+let doc
+try{doc=(await api.post('/documents',form,{timeout:90000})).data.data}
+catch(e){
+if(e.response?.status!==409)throw e
+const {total}=await get('/stats')
+for(let n=1;n<=Math.ceil(total/10)&&!doc;n++){
+for(const row of (await get('?page='+n)).items){
+if(row.status!=='Ready')continue
+const first=(await get('/'+row._id+'/chunks')).items[0]
+if(first?.chunkId.startsWith(hash+':')){doc=row;break}
+}}
+if(!doc)throw e
+if(Object.keys(fields).some(k=>fields[k]!==doc[k]))await api.patch('/documents/'+doc._id,fields)
+}
+const path='/'+doc._id,d=await get(path),chunks=[]
+for(let n=1;n<=Math.ceil(d.chunkCount/5);n++)chunks.push(...(await get(path+'/chunks?page='+n)).items)
+if(d.status!=='Ready'||d.readablePageCount!==3||d.pageCount!==3||Object.keys(fields).some(k=>fields[k]!==d[k])||chunks.length!==d.chunkCount||!chunks.every(c=>c.chunkId.startsWith(hash+':')&&c.text.trim())||![1,2,3].every(n=>chunks.some(c=>c.pageNumber===n&&c.text.includes('LTW-'))))throw Error('Check stored data')
+log(name+' · '+d.status+' · '+d.visibility+' · '+d.pageCount+' pages · '+d.chunkCount+' chunks · '+d.characterCount+' chars')
+}catch(e){log(name+' · '+(e.response?message(e):e.message))}
+}
+status.textContent='Finished'
+}
+</script>

@@ -1,0 +1,249 @@
+.kbCounts,
+.kbBar,
+.kbButtons,
+.kbPager,
+.kbTitle,
+.kbCounts dt,
+.kbState {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.kbCounts {
+  padding: 18px 0;
+  gap: 0;
+  flex-wrap: wrap;
+}
+.kbCounts > div {
+  flex: 1;
+  padding: 0 22px;
+  border-left: 1px solid var(--color-line);
+}
+.kbCounts > div:first-child {
+  border: 0;
+}
+.kbCounts dt,
+.kbDetail dt,
+.kbRow small,
+.kbDrop span {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+.kbCounts dd {
+  font-size: 23px;
+  font-weight: 650;
+  color: var(--color-navy);
+  margin-top: 4px;
+}
+.kbCounts svg,
+.kbTitle svg {
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+.kbList {
+  container-type: inline-size;
+}
+.kbBar,
+.kbPager,
+.kbButtons {
+  flex-wrap: wrap;
+}
+.kbBar,
+.kbPager {
+  padding: 16px 20px;
+}
+.kbBar > div {
+  flex: 1;
+  max-width: 430px;
+}
+.kbPager {
+  justify-content: center;
+  font-size: 12px;
+}
+.kbButtons {
+  justify-content: flex-end;
+}
+.kbRow {
+  display: grid;
+  width: 100%;
+  align-items: center;
+  grid-template-columns: minmax(0, 2.2fr) 1.15fr 1fr 1fr 0.9fr 1fr 16px;
+  gap: 14px;
+  padding: 16px 20px;
+  text-align: left;
+  border-top: 1px solid var(--color-line);
+  font-size: 12px;
+  color: var(--color-navy);
+  overflow-wrap: anywhere;
+}
+.kbHead {
+  background: var(--color-canvas);
+  font-weight: 600;
+  padding-block: 11px;
+}
+button.kbRow:hover {
+  background: #f6f9ff;
+}
+.kbTitle {
+  font-size: 14px;
+}
+.kbRow small {
+  display: block;
+  margin-top: 3px;
+}
+.kbState {
+  display: inline-flex;
+  justify-self: start;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 8px;
+  gap: 6px;
+}
+.kbState .dot {
+  background: currentColor;
+}
+.kbState.Ready {
+  background: #e9faf6;
+  color: #0f766e;
+}
+.kbState.Failed {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+.kbForm,
+.kbDetail,
+.kbChunks,
+.kbDrop,
+.kbForm label {
+  display: grid;
+  gap: 14px;
+  overflow-wrap: anywhere;
+  grid-template-columns: minmax(0, 1fr);
+}
+.kbForm label {
+  gap: 5px;
+  font-weight: 500;
+  font-size: 13px;
+}
+.kbForm textarea {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 10px;
+  font-weight: 400;
+}
+.kbDrop {
+  justify-items: center;
+  background: var(--color-canvas);
+  border: 1px dashed #9bb6db;
+  padding: 15px;
+  border-radius: 10px;
+  gap: 6px;
+  text-align: center;
+}
+.kbDrop strong {
+  max-width: 100%;
+}
+.kbDelete {
+  color: white;
+  background: #b91c1c;
+}
+.btn.kbDelete:enabled:hover {
+  background: #991b1b;
+}
+dialog.guide:has(.kbDetail) {
+  width: min(740px, calc(100vw - 26px));
+}
+.kbDetail dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  font-size: 13px;
+}
+.kbDetail h3 {
+  font-size: 17px;
+  font-weight: 650;
+  margin-top: 7px;
+}
+.kbChunks {
+  border-top: 1px solid var(--color-line);
+  padding-top: 12px;
+  gap: 8px;
+  font-size: 13px;
+}
+.kbChunks article {
+  background: var(--color-canvas);
+  padding: 15px;
+  border-radius: 8px;
+}
+.kbChunks strong {
+  color: var(--color-accent);
+  font-size: 12px;
+}
+.kbChunks article p {
+  white-space: pre-wrap;
+  line-height: 1.65;
+  margin-top: 9px;
+}
+@container (max-width: 910px) {
+  .kbHead,
+  .kbRow > svg {
+    display: none;
+  }
+  button.kbRow {
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 14px;
+    padding: 14px;
+  }
+  .kbTitle {
+    grid-column: 1/-1;
+  }
+  .kbRow small {
+    display: inline;
+    margin-left: 4px;
+  }
+  .kbTitle small {
+    display: block;
+    margin-left: 0;
+  }
+}
+@container (max-width: 440px) {
+  .kbBar {
+    padding: 12px;
+  }
+  .kbBar > div {
+    flex-basis: 100%;
+  }
+  .kbRow small {
+    display: block;
+    margin: 0;
+  }
+}
+@media (max-width: 680px) {
+  .kbCounts {
+    row-gap: 14px;
+    padding: 14px 0;
+  }
+  .kbCounts > div {
+    flex: 0 0 50%;
+    padding: 0 11px;
+  }
+  .kbCounts > div:nth-child(odd) {
+    border: 0;
+  }
+  .kbCounts dd {
+    font-size: 19px;
+  }
+  .kbDetail dl {
+    grid-template-columns: 1fr 1fr;
+    padding: 10px;
+  }
+  .kbButtons .btn {
+    padding-inline: 9px;
+  }
+}

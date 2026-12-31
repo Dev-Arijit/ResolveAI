@@ -1,13 +1,7 @@
-import { Plus, Upload, Send, BookOpen, Ticket, KeyRound, UserRound, Sparkles } from 'lucide-react'
-import {
-  Empty,
-  Panel,
-  PageHeader,
-  PreviewTag,
-  SearchBox,
-  Shortcut,
-} from '../components/WorkspaceUI'
+import { Plus, Send, Ticket, KeyRound, UserRound, Sparkles } from 'lucide-react'
+import { Empty, Panel, PageHeader, PreviewTag, Shortcut } from '../components/WorkspaceUI'
 import { Reports } from './Overview'
+import Knowledge from './Knowledge'
 import AIStatus from '../components/AIStatus'
 import { useAuth } from '../context/Auth'
 import { ADMIN } from '../../../shared/roles'
@@ -48,32 +42,9 @@ function Assistant() {
     </div>
   )
 }
-function Library({ title }) {
-  const columns = ['Document', 'Category', 'File size', 'Processing']
-  return (
-    <div className="card">
-      <div className="filters">
-        <SearchBox disabled label={'Search documents'} />
-        {['Category'].map((name) => (
-          <select key={name} disabled aria-label={name}>
-            <option>{name}</option>
-          </select>
-        ))}
-      </div>
-      <div className="tableLabels">
-        {columns.map((label) => (
-          <span key={label}>{label}</span>
-        ))}
-      </div>
-      <Empty icon={BookOpen} title={title + ' preview'}>
-        Document uploads, indexing and search are planned.
-      </Empty>
-    </div>
-  )
-}
 export default function Preview({ item }) {
   const { user } = useAuth()
-  const knowledge = item.path === '/knowledge'
+  if (item.path === '/knowledge') return <Knowledge />
   if (item.path === '/settings')
     return (
       <>
@@ -97,21 +68,8 @@ export default function Preview({ item }) {
     )
   return (
     <>
-      <PageHeader title={item.title} description={item.detail}>
-        {knowledge ? (
-          <button className="btn" disabled>
-            <Upload size={16} />
-            Upload document
-          </button>
-        ) : null}
-      </PageHeader>
-      {knowledge ? (
-        <Library title={item.title} />
-      ) : item.path === '/assistant' ? (
-        <Assistant />
-      ) : (
-        <Reports />
-      )}
+      <PageHeader title={item.title} description={item.detail} />
+      {item.path === '/assistant' ? <Assistant /> : <Reports />}
     </>
   )
 }

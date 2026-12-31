@@ -28,7 +28,7 @@ const knowledge = {
   path: '/knowledge',
   title: 'Knowledge Base',
   icon: BookOpen,
-  detail: 'Support teams will maintain guides used by the assistant.',
+  detail: 'Browse processed support documents.',
 }
 const assigned = {
   path: '/assigned',

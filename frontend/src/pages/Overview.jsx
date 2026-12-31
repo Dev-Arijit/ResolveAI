@@ -1,3 +1,4 @@
+import { KnowledgeSummary } from './Knowledge'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
@@ -127,6 +128,7 @@ function Agent() {
         <Today />
       </PageHeader>
       <TicketSummary agent />
+      <KnowledgeSummary />
     </>
   )
 }
@@ -204,7 +206,7 @@ function Administrator() {
               to="/knowledge"
               title="Knowledge base"
               icon={BookOpen}
-              description="Document library preview"
+              description="Manage support documents"
             />
             <Shortcut
               to="/analytics"
@@ -216,6 +218,7 @@ function Administrator() {
         </div>
       </div>
       <TicketSummary admin />
+      <KnowledgeSummary />
     </>
   )
 }
