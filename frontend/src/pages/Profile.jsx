@@ -11,7 +11,7 @@ export function Profile() {
   }
   return (
     <section className="card account">
-      <h2>Your profile</h2>
+      <h1>Your profile</h1>
       <div className="flex gap-3 items-center">
         <Avatar user={user} />
         <div className="min-w-0 break-all">
@@ -57,7 +57,7 @@ export function ChangePassword() {
   }
   return (
     <section className="card account">
-      <h2>Change password</h2>
+      <h1>Change password</h1>
       <p>Changing your password signs you out on all devices.</p>
       <Form onSave={change} submit="Change password">
         <Field

@@ -11,67 +11,129 @@
   --color-surface: #fff;
   --color-danger: #b42318;
   --color-caution: #945400;
-  --radius-panel: 14px;
-  --radius-control: 8px;
+  --radius-panel: 12px;
+  --radius-control: 7px;
   --shadow-panel: 0 2px 4px #142b4905, 0 1px 2px #142b4904;
+  --text-sm: 0.875rem;
+  --text-xs: 0.75rem;
+  --text-meta: 0.8125rem;
+  --spacing-control: 2.375rem;
+  --spacing-panel: 1.25rem;
   --spacing: 0.25rem;
 }
+
 :root {
-  --gutter: clamp(20px, 3.1vw, 52px);
-  --rail: 248px;
+  --gutter: clamp(24px, 3vw, 48px);
+  --rail: 232px;
+  --bar: 60px;
 }
 body {
   @apply bg-canvas text-muted text-sm antialiased;
 }
 button,
-a {
-  @apply transition-colors;
+a,
+summary {
+  @apply transition-colors cursor-pointer;
 }
-button {
-  cursor: pointer;
-}
-button:disabled {
-  cursor: wait;
+button:disabled,
+input:disabled,
+select:disabled {
+  @apply cursor-not-allowed opacity-60;
 }
 :focus-visible {
   outline: 3px solid #609fff;
-  outline-offset: 3px;
+  outline-offset: 2px;
+}
+main:focus {
+  outline: none;
 }
 svg {
   flex-shrink: 0;
   stroke-width: 1.8;
 }
+strong,
+h1,
+h2,
+h3,
+legend {
+  @apply text-ink font-semibold;
+}
+h1 {
+  @apply text-navy text-[26px] leading-tight tracking-[-.035em] font-bold;
+}
+h2 {
+  @apply text-base tracking-[-.02em];
+}
+h3 {
+  @apply text-sm;
+}
+p,
+h1,
+h2,
+td,
+.person strong {
+  overflow-wrap: anywhere;
+}
 .skip {
-  @apply fixed -top-20 focus:top-2 left-2 z-10 bg-surface p-3;
+  @apply fixed -top-20 focus:top-2 left-2 z-50 bg-surface p-3;
 }
 .sidebar {
-  @apply sticky top-0 h-dvh flex flex-col bg-navy overflow-auto px-4 pb-4 text-blue-100;
+  @apply sticky top-0 h-dvh flex flex-col bg-navy overflow-y-auto px-3 text-blue-100;
   width: var(--rail);
 }
 .brand {
-  @apply flex items-center gap-2.5 text-white font-bold text-[23px] tracking-tight mx-3 my-7;
+  @apply flex shrink-0 items-center gap-2.5 text-white font-bold text-[21px] tracking-tight mx-3;
+}
+.sidebar .brand {
+  height: var(--bar);
 }
 .sidebar h2 {
-  @apply text-[11px] uppercase tracking-[.13em] font-semibold text-slate-400 mx-3 mt-8 mb-3;
+  @apply text-[10px] uppercase tracking-[.14em] font-semibold text-slate-300 mx-3 mt-7 mb-2.5;
 }
-.sidebar h2:first-child {
-  @apply mt-4;
+.sidebar nav a,
+.guideLink {
+  @apply flex gap-3 items-center px-3 h-10 mb-1 rounded-control font-medium text-meta;
 }
-.sidebar a,
-.version {
-  @apply flex gap-3 items-center px-3 py-3 mb-1 rounded-control font-medium;
-}
-.sidebar a:hover {
+.sidebar a:hover,
+.guideLink:hover,
+.sidebar .iconBtn:hover {
   @apply bg-white/10;
 }
 .sidebar a.active {
   @apply bg-accent text-white;
 }
-.version {
-  @apply border-t border-white/15 rounded-none text-slate-300 text-xs mt-3 pt-5 mb-0;
+.guideLink {
+  @apply mt-auto mb-3 shrink-0;
 }
-.version span {
-  @apply ml-auto;
+.sidebar nav {
+  @apply pb-5;
+}
+.identity {
+  @apply border-t border-white/15 flex gap-3 items-center px-2 py-4 text-meta text-white font-medium;
+}
+.identity p {
+  @apply text-xs text-slate-300 font-normal mt-0.5;
+}
+.compact {
+  --rail: 68px;
+}
+.compact :is(.sidebar nav span, .brand span, .guideLink span, .identity div) {
+  display: none;
+}
+.compact .sidebar :is(.brand, a, .guideLink, .identity) {
+  @apply mx-0 justify-center px-0;
+}
+.compact .sidebar :is(a, .guideLink):is(:hover, :focus-visible) span {
+  display: block;
+  position: fixed;
+  left: calc(var(--rail) + 5px);
+  @apply text-xs rounded-control px-3 py-2 bg-navy text-white shadow-panel;
+}
+.sidebar {
+  z-index: 25;
+}
+.compact .sidebar h2 {
+  @apply text-[0px] h-px mx-2 mt-4 mb-4 bg-white/15;
 }
 dialog {
   margin: auto;
@@ -80,113 +142,116 @@ dialog {
 dialog::backdrop {
   background: #0f172a66;
 }
+body:has(dialog[open]) {
+  overflow: hidden;
+}
 .drawer {
   margin: 0;
   max-height: 100dvh;
 }
-header {
-  @apply bg-surface border-b border-line flex items-center gap-3 h-16 text-[13px] font-medium;
-  padding-inline: var(--gutter);
+.guide {
+  @apply p-6;
+  width: min(calc(100vw - 28px), 480px);
+  max-height: 90dvh;
 }
-header button:hover,
+header {
+  @apply bg-surface sticky top-0 z-20 border-b border-line flex items-center gap-3 text-meta font-medium;
+  padding-inline: var(--gutter);
+  height: var(--bar);
+}
 header a:hover,
-.guide button:hover {
+header button:hover {
   @apply text-accent;
 }
 .divider {
   @apply w-px bg-line h-5 mx-1;
 }
-strong {
-  @apply text-ink font-semibold;
+.iconBtn {
+  @apply p-2 rounded-control hover:bg-slate-100;
+}
+header > .iconBtn {
+  @apply -ml-2;
+}
+.health {
+  @apply flex items-center gap-2 ml-auto text-xs whitespace-nowrap py-3 px-1;
 }
 main {
-  @apply mx-auto grid gap-8 max-w-[1280px];
-  padding: 2rem var(--gutter) 3rem;
+  @apply mx-auto grid gap-5 max-w-[1360px];
+  padding: 1.75rem var(--gutter) 3rem;
+  grid-template-columns: minmax(0, 1fr);
 }
-.hero {
-  @apply relative isolate rounded-panel border border-blue-100 overflow-hidden px-9 py-9;
-  background: linear-gradient(105deg, #f0f6ff, #e1edff);
+.row,
+.pageHeading,
+.panelTitle {
+  @apply flex items-center justify-between gap-3;
 }
-.hero img {
-  @apply absolute right-0 top-0 h-full -z-10;
-  max-width: 52%;
-  object-fit: cover;
-  object-position: 60% center;
+.pageHeading {
+  @apply flex-wrap;
 }
-h1 {
-  @apply font-bold text-navy tracking-[-.04em];
-  font-size: clamp(26px, 2.55vw, 38px);
-  line-height: 1.22;
+.pageHeading p {
+  @apply mt-1.5;
 }
-h1 span {
-  @apply text-accent;
+.pageHeading > div {
+  min-width: 0;
 }
-.hero p,
-.preview p {
-  @apply my-2 mb-6 text-[15px] leading-6;
+.panelTitle {
+  @apply px-panel py-4 border-b border-line flex-wrap;
 }
-h2 {
-  @apply text-ink text-xl font-semibold tracking-tight;
-}
-h3 {
-  @apply text-ink font-semibold text-base tracking-[-.02em];
+.date {
+  @apply flex items-center gap-2 text-meta;
 }
 .btn {
-  @apply inline-flex items-center justify-center gap-2 bg-surface border border-line rounded-control text-[13px] text-navy font-semibold py-2 px-3 shadow-panel hover:bg-slate-100;
+  @apply inline-flex items-center justify-center gap-2 bg-surface border border-line rounded-control text-meta text-navy font-semibold px-3.5 min-h-control py-2 shadow-panel enabled:hover:bg-slate-50;
+}
+a.btn:hover {
+  @apply bg-slate-50;
 }
 .btn.primary {
-  @apply text-white border-accent bg-accent hover:bg-blue-700 py-2.5 px-4;
+  @apply text-white border-accent bg-accent enabled:hover:bg-blue-700 px-4;
 }
-.primary svg:last-child {
-  @apply ml-2;
+a.btn.primary:hover {
+  @apply bg-blue-700;
+}
+.textLink {
+  @apply inline-flex items-center gap-1.5 text-accent text-meta font-semibold hover:underline;
 }
 .card {
-  @apply bg-surface border border-line shadow-panel rounded-panel;
-}
-.tool {
-  @apply p-5 hover:border-blue-300;
-}
-.tool h3 {
-  @apply flex items-center justify-between gap-1 mt-4 mb-1.5;
-}
-.tool h3 svg {
-  @apply text-slate-400;
-}
-.tool:hover h3 svg {
-  @apply text-accent;
-}
-.tool p,
-.guide p {
-  @apply leading-[1.6];
-}
-.tile {
-  @apply inline-grid place-items-center size-11 rounded-xl;
+  @apply bg-surface border border-line shadow-panel rounded-panel min-w-0;
 }
 .blue {
   @apply text-accent bg-blue-50;
 }
 .violet {
-  @apply text-violet-600 bg-violet-50;
+  @apply text-violet-700 bg-violet-50;
 }
 .teal {
-  @apply text-teal bg-teal-50;
+  @apply text-teal-800 bg-teal-50;
 }
 .tag,
 .badge {
-  @apply inline-flex items-center text-xs gap-2 rounded-md bg-slate-100 text-muted font-medium py-1 px-2;
+  @apply inline-flex items-center text-xs gap-1.5 rounded-md bg-slate-100 text-muted font-medium py-1 px-2 whitespace-nowrap;
 }
 .service {
-  @apply grid items-center gap-3 px-6 py-4 border-b border-line last:border-0;
-  grid-template-columns: auto 1fr 1fr 150px;
+  @apply grid items-center gap-3 px-3 py-4 border-b border-line last:border-0;
+  grid-template-columns: auto 1fr auto;
 }
 .service strong {
   @apply font-medium;
 }
 .service > span:first-of-type {
-  @apply text-[13px];
+  display: none;
+}
+@media (min-width: 640px) {
+  .service {
+    grid-template-columns: auto 1fr auto auto;
+  }
+  .service > span:first-of-type {
+    display: block;
+    font-size: 12px;
+  }
 }
 .badge {
-  @apply justify-self-start;
+  justify-self: end;
 }
 .online {
   --indicator: var(--color-teal);
@@ -215,87 +280,239 @@ header .online {
   @apply text-danger bg-red-50;
 }
 .alert {
-  @apply flex items-center p-4 gap-2 rounded-t-panel;
+  @apply flex items-center p-4 gap-2 rounded-control;
 }
-.guide,
-.preview {
-  @apply p-7 w-full max-w-lg;
+
+.assistantBanner {
+  @apply relative isolate overflow-hidden p-6 bg-blue-50 border border-blue-100 rounded-panel;
 }
-.guide {
-  width: min(90vw, 480px);
+.assistantBanner img {
+  @apply absolute h-full top-0 right-0 -z-10 object-cover;
+  max-width: 42%;
+  object-position: 60% center;
 }
-.guide h3,
-.preview h1 {
-  @apply mt-5 mb-2;
+.assistantBanner h2 {
+  @apply text-lg text-navy;
+}
+.assistantBanner > div > svg {
+  @apply text-accent;
+}
+.assistantBanner .tag {
+  @apply bg-blue-100 text-blue-800;
+}
+.assistantBanner p {
+  @apply mt-2 mb-4 leading-5 text-meta;
+  max-width: min(58%, 480px);
+}
+.columns,
+.chat {
+  @apply grid gap-5 items-start;
+  grid-template-columns: minmax(0, 2fr) minmax(292px, 1fr);
+}
+.columns > .card:first-child {
+  align-self: stretch;
+}
+.chat {
+  grid-template-columns: minmax(210px, 1fr) minmax(0, 3fr);
+}
+.sideStack {
+  @apply grid gap-4;
+}
+.inset {
+  @apply grid gap-3 p-panel text-meta;
+}
+.footnote {
+  @apply p-panel text-meta leading-relaxed;
+}
+.metrics[data-size='4'] {
+  --columns: 4;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr));
+  padding-block: 20px;
+}
+.metrics > div {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  @apply px-panel border-r border-line last:border-0;
+}
+.metrics dt {
+  @apply flex items-center gap-2 text-meta font-medium;
+}
+.metrics dd {
+  @apply mt-2 text-xl leading-6 text-muted font-semibold tabular-nums;
+}
+.metrics.live dd {
+  @apply text-[28px] text-navy tracking-tight leading-8;
+}
+.live dt svg {
+  @apply text-accent;
+}
+.live > div:last-child dt svg {
+  @apply text-teal;
+}
+.empty {
+  @apply text-center px-4 py-10 grid justify-items-center gap-2;
+}
+.metrics + .empty {
+  @apply border-t border-line;
+}
+.empty > span {
+  @apply size-11 rounded-xl inline-grid place-items-center bg-slate-100 mb-1;
+}
+.empty p {
+  @apply text-meta max-w-[345px] leading-5;
+}
+.shortcut,
+.topics summary {
+  @apply flex items-center text-meta gap-3 px-panel py-3.5 text-navy font-medium;
+}
+.shortcut:hover,
+.topics summary:hover {
+  @apply bg-canvas rounded-panel;
+}
+.shortcut + .shortcut,
+.topics details + details {
+  @apply border-t border-line;
+}
+.shortcut svg,
+.topics summary svg {
+  @apply text-muted;
+}
+.shortcut svg:last-child,
+.topics svg:last-child {
+  @apply ml-auto;
+}
+.shortcut p,
+.insights p,
+.person p {
+  @apply text-xs font-normal text-muted mt-1;
+}
+.topics details[open] svg:last-child {
+  transform: rotate(180deg);
+}
+.topics p {
+  @apply pl-12 pr-4 pb-4 leading-5 text-meta;
+}
+.tableLabels {
+  @apply flex gap-5 bg-canvas border-y border-line px-panel py-3 text-xs font-semibold;
+}
+.panelTitle + .tableLabels {
+  @apply border-t-0;
+}
+.tableLabels span:first-child {
+  @apply mr-auto;
+}
+.insights {
+  @apply grid grid-cols-3 gap-4 p-panel;
+}
+.insights > div {
+  @apply flex gap-3 text-meta;
+}
+.person {
+  @apply flex items-center gap-3 min-w-0 text-meta;
+}
+.person > div {
+  @apply min-w-0;
+}
+.recent {
+  @apply grid gap-3 items-center px-panel py-3 border-b border-line last:border-0;
+  grid-template-columns: minmax(0, 1fr) 130px 90px;
+}
+.recent .tag {
+  justify-self: start;
 }
 @media (max-width: 1150px) {
   :root {
-    --rail: 224px;
+    --rail: 220px;
   }
-  .hero {
-    @apply px-6;
+  .columns {
+    grid-template-columns: minmax(0, 1.6fr) minmax(250px, 1fr);
   }
-  .tool {
-    @apply p-4;
+  .recent {
+    grid-template-columns: minmax(0, 1fr) auto;
   }
-  .tool h3 {
-    @apply text-[15px];
+  .recent .tag {
+    display: none;
   }
 }
 @media (max-width: 767px) {
+  :root {
+    --gutter: 16px;
+    --bar: 56px;
+    --spacing-panel: 16px;
+    --spacing-control: 42px;
+  }
   main {
-    @apply gap-6 pt-5;
+    @apply gap-4 pt-5;
   }
-  .hero {
-    @apply p-5;
+  header {
+    @apply gap-2;
   }
-  .hero img {
+  h1 {
+    @apply text-[22px];
+  }
+  .pageHeading p {
+    @apply text-meta;
+  }
+  .date {
     display: none;
   }
-  .hero p {
-    @apply text-sm mb-4;
+  .columns,
+  .chat,
+  .insights {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
   }
-  .tool {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    column-gap: 14px;
+  .chat > .card:first-child {
+    order: 2;
   }
-  .tool > div {
-    display: contents;
+  .assistantBanner {
+    @apply p-4;
   }
-  .tool .tag {
-    grid-column: 2;
-    grid-row: 3;
-    justify-self: start;
-    margin-top: 8px;
+  .assistantBanner h2 {
+    @apply text-base;
   }
-  .tool h3 {
-    @apply mt-0 mb-1;
+  .assistantBanner img {
+    display: none;
   }
-  .tool p {
-    grid-column: 2;
+  .assistantBanner p {
+    max-width: none;
+  }
+  .panelTitle {
+    @apply py-3;
+  }
+  .metrics {
+    padding-block: 16px;
+  }
+  .metrics > div {
+    padding-inline: 12px;
+  }
+  .metrics dt {
+    justify-content: flex-start;
+    @apply flex-col items-start text-xs gap-1.5;
+  }
+  .metrics.live dd {
+    @apply text-[23px];
+  }
+  .metrics[data-size='4'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 16px;
+  }
+  .metrics > div:nth-child(2):nth-last-child(3) {
+    border: 0;
+  }
+  .empty {
+    @apply py-6;
+  }
+  .guide {
+    @apply p-4;
   }
   .service {
-    @apply gap-x-2 gap-y-0 px-4;
-    grid-template-columns: auto 1fr auto;
-  }
-  .service svg,
-  .badge {
-    grid-row: 1/3;
-  }
-  .badge {
-    grid-column: 3;
-  }
-  .service > span:first-of-type {
-    grid-column: 2;
-  }
-}
-@media (max-width: 420px) {
-  header {
-    @apply gap-2 text-xs;
-  }
-  .service {
-    @apply px-3 text-[13px];
+    @apply gap-2 text-meta;
   }
   .service svg {
     display: none;
@@ -303,11 +520,46 @@ header .online {
   .service {
     grid-template-columns: 1fr auto;
   }
-  .service > span:first-of-type {
-    grid-column: 1;
+  .textLink {
+    min-height: 34px;
   }
-  .badge {
-    grid-column: 2;
+  .sidebar nav a,
+  .guideLink {
+    height: 44px;
+  }
+}
+@media (max-width: 380px) {
+  :root {
+    --gutter: 12px;
+    --spacing-panel: 12px;
+  }
+  .assistantBanner > div > svg {
+    display: none;
+  }
+  .assistantBanner h2 {
+    @apply text-sm;
+  }
+  .metrics > div {
+    padding-inline: 8px;
+  }
+
+  .panelTitle h2 {
+    @apply text-sm;
+  }
+  .recent .avatar {
+    display: none;
+  }
+  .recent {
+    gap: 4px;
+  }
+  .tableLabels {
+    @apply gap-2 px-2;
+  }
+  .health {
+    gap: 3px;
+  }
+  header {
+    gap: 4px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

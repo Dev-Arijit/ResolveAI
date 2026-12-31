@@ -1,5 +1,4 @@
 import { Monitor, Server, Database, RefreshCw, AlertCircle } from 'lucide-react'
-import { useOutletContext } from 'react-router-dom'
 
 const labels = {
   unconfigured: 'Not configured',
@@ -8,8 +7,8 @@ const labels = {
   connecting: 'Connecting',
   disconnecting: 'Disconnecting',
 }
-export default function Status() {
-  const { loading, error, data, refresh } = useOutletContext()
+export default function Status({ health }) {
+  const { loading, error, data, refresh } = health
   const db = data?.database
   const rows = [
     [Monitor, 'Web application', 'React + Vite', 'Running', 'online'],
@@ -35,9 +34,9 @@ export default function Status() {
     ],
   ]
   return (
-    <section aria-labelledby="status">
+    <section aria-label="Service health">
       <div className="flex items-center justify-between mb-4">
-        <h2 id="status">System status</h2>
+        <strong>Services</strong>
         <div className="flex items-center gap-4">
           {data && (
             <span className="hidden sm:inline text-xs">

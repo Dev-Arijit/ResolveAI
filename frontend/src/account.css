@@ -29,7 +29,7 @@
   @apply hidden text-navy mb-10;
 }
 .authScreen h1 {
-  @apply text-[32px] mb-2;
+  @apply text-[28px] mb-2;
 }
 .authScreen main > p {
   @apply mb-7 leading-6 text-[15px];
@@ -45,7 +45,7 @@
 }
 .stack,
 .account {
-  @apply grid gap-5 min-w-0;
+  @apply grid gap-4 min-w-0;
 }
 .account {
   @apply p-6 w-full max-w-lg;
@@ -66,7 +66,7 @@
 }
 input:not([type='radio']),
 select {
-  @apply w-full min-w-0 bg-white rounded-control border border-slate-300 text-ink font-normal px-3 h-11 shadow-panel placeholder:text-slate-500;
+  @apply w-full min-w-0 bg-white rounded-control border border-slate-300 text-ink font-normal px-3 h-control shadow-panel placeholder:text-slate-500;
 }
 input.withIcon:not([type='radio']) {
   @apply pl-10;
@@ -84,14 +84,12 @@ input.secret:not([type='radio']) {
 .reveal {
   @apply right-0 p-3 hover:text-accent;
 }
-button:disabled {
-  @apply opacity-55 cursor-not-allowed;
-}
+
 .notice {
   @apply rounded-control bg-teal-50 text-teal-900 px-4 py-3;
 }
 .avatar {
-  @apply inline-grid place-items-center shrink-0 size-9 rounded-full font-semibold text-sm;
+  @apply inline-grid place-items-center shrink-0 size-8 rounded-full font-semibold text-xs;
 }
 .avatar.teal {
   @apply text-teal-800;
@@ -100,7 +98,7 @@ button:disabled {
   @apply relative;
 }
 .accountMenu summary {
-  @apply flex items-center gap-1 cursor-pointer;
+  @apply flex items-center gap-2 cursor-pointer;
 }
 .accountMenu > div {
   @apply absolute z-20 top-12 right-0 w-56 p-4 shadow-lg break-all;
@@ -112,32 +110,66 @@ button:disabled {
 .accountMenu button {
   @apply flex items-center w-full py-2 gap-2;
 }
-.filters {
-  @apply grid gap-3 p-4;
-  grid-template-columns: 1fr 175px 145px;
+
+.filters,
+.filterFields,
+.pager {
+  @apply flex items-center flex-wrap gap-3 p-4 text-meta;
 }
-.filters input,
-.filters select {
-  @apply h-10 text-[13px];
+.filters > div {
+  @apply flex-1;
+  min-width: 140px;
+}
+.filters select,
+.filterFields label {
+  @apply w-40;
+}
+.filterFields {
+  @apply pt-0;
+}
+.filterFields select {
+  @apply mt-1;
+}
+input:not([type='radio']):focus,
+select:focus {
+  @apply border-accent;
 }
 table {
-  @apply w-full text-left text-[13px];
+  @apply w-full text-left text-meta;
 }
 td,
 th {
-  @apply border-y border-line py-3 px-4;
+  @apply border-y border-line py-3 px-panel;
 }
 th {
-  @apply font-medium bg-canvas;
+  @apply font-semibold bg-canvas text-xs;
 }
 td:first-child {
-  @apply w-[46%];
+  @apply w-[36%];
 }
-.pager {
-  @apply flex items-center justify-end gap-2 flex-wrap p-4 text-xs;
+td:last-child,
+th:last-child {
+  text-align: right;
+}
+td.department {
+  max-width: 160px;
+}
+tr:hover td {
+  @apply bg-canvas;
 }
 .pager span {
   @apply mr-auto;
+}
+.accountMenu summary::-webkit-details-marker {
+  display: none;
+}
+.stack label:has(input[type='radio']) {
+  @apply flex gap-1.5 items-center min-h-9;
+}
+@media (max-width: 1200px) {
+  .department {
+    display: none;
+  }
 }
 @media (max-width: 900px) {
   .authScreen {
@@ -156,15 +188,24 @@ td:first-child {
     @apply text-[27px];
   }
 }
-@media (max-width: 700px) {
-  .filters {
-    @apply grid-cols-2 gap-2;
+
+@media (max-width: 767px) {
+  .account {
+    @apply p-4;
   }
-  .filters > div {
-    @apply col-span-2;
+  .filters,
+  .pager {
+    @apply p-3 gap-2;
   }
-  .filters select {
-    @apply px-1;
+  .filters select,
+  .filterFields label {
+    width: 100%;
+  }
+  .pager span {
+    @apply w-full;
+  }
+  .filters .btn {
+    @apply px-2.5;
   }
   thead {
     @apply sr-only;
@@ -174,22 +215,35 @@ td:first-child {
     @apply block;
   }
   tr {
-    @apply flex items-center flex-wrap gap-3 px-4 py-4 border-y border-line;
+    @apply grid gap-2 items-center p-3 border-t border-line;
+    grid-template-columns: auto 1fr auto;
   }
   td {
-    @apply border-none p-0;
+    @apply border-0 p-0;
   }
   td:first-child {
-    @apply w-full;
+    grid-column: 1/-1;
+    width: 100%;
+  }
+  .accountMenu summary {
+    gap: 2px;
+  }
+}
+@media (max-width: 380px) {
+  .filters > div {
+    flex-basis: 100%;
+  }
+  .filters .btn {
+    width: 100%;
+  }
+  tr {
+    grid-template-columns: 1fr auto;
   }
   td:last-child {
-    @apply ml-auto;
+    grid-column: 2;
+    grid-row: 2/4;
   }
-  .account,
-  .guide {
-    @apply p-4;
-  }
-  .pager span {
-    @apply w-full;
+  td:nth-child(3) {
+    grid-column: 1;
   }
 }

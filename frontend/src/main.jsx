@@ -7,13 +7,24 @@ import Preview from './pages/Preview'
 import SignIn from './pages/SignIn'
 import Users from './pages/Users'
 import { Profile, ChangePassword } from './pages/Profile'
-import { homes, navigation, previews } from './modules'
+import { homes, modules, navigation, previews } from './modules'
 import { AuthProvider, useAuth } from './context/Auth'
 import { ADMIN } from '../../shared/roles'
 import '@fontsource-variable/inter/index.css'
 import './styles.css'
 import './account.css'
 
+function Missing({ home }) {
+  return (
+    <section className="card account">
+      <h1>Page not found</h1>
+      <p>This address doesn’t match a ResolveAI page.</p>
+      <Link className="btn" to={home}>
+        {home === '/login' ? 'Back to sign in' : 'Back to overview'}
+      </Link>
+    </section>
+  )
+}
 function App() {
   const { user } = useAuth()
   if (!user)
@@ -21,7 +32,17 @@ function App() {
       <Routes>
         <Route path="/register" element={<SignIn register />} />
         <Route path="/login" element={<SignIn />} />
-        <Route path="*" element={<Navigate to="/login" replace />} />
+        {['/', ...Object.values(homes), ...modules.map((item) => item.path)].map((path) => (
+          <Route path={path} key={path} element={<Navigate to="/login" replace />} />
+        ))}
+        <Route
+          path="*"
+          element={
+            <main>
+              <Missing home="/login" />
+            </main>
+          }
+        />
       </Routes>
     )
   const home = homes[user.role]
@@ -39,7 +60,7 @@ function App() {
           path="/unauthorized"
           element={
             <section className="card account">
-              <h2>Access denied</h2>
+              <h1>Access denied</h1>
               <p>Your role doesn’t have access to this page.</p>
               <Link className="btn" to={home}>
                 Back to overview
@@ -54,7 +75,10 @@ function App() {
             element={navigation(user.role).includes(item) ? <Preview item={item} /> : denied}
           />
         ))}
-        <Route path="*" element={<Navigate replace to={home} />} />
+        {['/', '/register', '/login'].map((path) => (
+          <Route path={path} key={path} element={<Navigate replace to={home} />} />
+        ))}
+        <Route path="*" element={<Missing home={home} />} />
       </Route>
     </Routes>
   )
