@@ -1,75 +1,73 @@
 # ResolveAI — Intelligent Enterprise Support
 
-ResolveAI is an IT support workspace for employees, agents and administrators. The goal is to help employees find answers in approved company documentation and escalate unresolved problems to a human support team.
+ResolveAI is an IT support workspace for employees, support agents and administrators.
 
-**Phase 1 · Foundation** provides a responsive overview, workspace guide, feature previews and a live service check. Anyone running the local app can view every preview. No accounts, tickets, usage data or AI responses are generated.
+**Phase 2** delivers employee registration, cookie sessions, role-specific navigation, profile and password updates, and administrator user management. The signed-in overview includes the Phase 1 health check, workspace guide and feature previews. Ticketing, analytics, workspace settings, knowledge publishing and AI support are planned.
 
-## Start locally
+## Local setup on Windows
 
-Use Node.js 24 (recommended) or Node.js 22.18+ on the 22.x line and npm. Open PowerShell in the repository root.
+Use Node.js 24 or Node 22.18+ on the 22.x line, npm and a running MongoDB instance. From the project root in PowerShell, install dependencies and create missing configuration files.
 
 ```powershell
 npm.cmd ci
+if (!(Test-Path backend/.env)) { Copy-Item backend/.env.example backend/.env }
+if (!(Test-Path frontend/.env) -and !(Test-Path frontend/.env.local)) { Copy-Item frontend/.env.example frontend/.env }
+```
+
+If JWT_SECRET is blank in a freshly copied template, this command fills the empty line with 48 random bytes encoded as hex. It leaves existing values alone.
+
+```powershell
+node -e "const fs=require('node:fs'),p='backend/.env',s=fs.readFileSync(p,'utf8');if(/^JWT_SECRET=\r?$/m.test(s))fs.writeFileSync(p,s.replace(/^JWT_SECRET=(?=\r?$)/m,'JWT_SECRET='+require('node:crypto').randomBytes(48).toString('hex')))"
+```
+
+Check the settings below, then run the following commands. The administrator prompt is needed once per new database. Register employees independently on the web.
+
+```powershell
+npm.cmd run admin:create
 npm.cmd run dev
 ```
 
-Open [the workspace](http://localhost:5173) and use **Refresh** under System status. The [health endpoint](http://localhost:4000/api/health) should report `online` and, by default, `unconfigured` for MongoDB. Stop both processes with Ctrl+C. The app uses local fonts and needs no cloud account, Docker or API key.
+Open [ResolveAI](http://localhost:5173) using localhost consistently. Stop both servers with Ctrl+C. A fresh installation defaults to [API health on port 4000](http://localhost:4000/api/health). With PORT=5000 use [port 5000](http://localhost:5000/api/health). Look for database **connected**. A missing or unreachable URI still allows the API health route to work. Accounts require working storage and a signing secret.
 
-### Configuration
+## Configuration
 
-Both environment files are optional. To customize the defaults, copy the examples once if the destinations do not already exist.
+| Location                             | Key           | Purpose                                                                                                                                                                                             |
+| ------------------------------------ | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| backend/.env                         | MONGODB_URI   | Use a dedicated database such as `mongodb://127.0.0.1:27017/resolveai`. The database user needs read, write and index creation permissions. For Atlas, include the database name and allow your IP. |
+| backend/.env                         | JWT_SECRET    | Random signing key of at least 32 characters. Keep private. Rotation invalidates sessions.                                                                                                          |
+| backend/.env                         | PORT          | API port, default 4000                                                                                                                                                                              |
+| backend/.env                         | CLIENT_ORIGIN | Exact browser origin, default http://localhost:5173 without trailing slash                                                                                                                          |
+| backend/.env                         | NODE_ENV      | development for request logs, production requires HTTPS origin, URI and signing key                                                                                                                 |
+| frontend/.env.local or frontend/.env | VITE_API_URL  | Public API base with /api, e.g. http://localhost:5000/api for PORT=5000. Local overrides take priority.                                                                                             |
 
-```powershell
-if (!(Test-Path backend/.env)) { Copy-Item backend/.env.example backend/.env }
-if (!(Test-Path frontend/.env)) { Copy-Item frontend/.env.example frontend/.env }
-```
-
-| File          | Variable                   | Default or use                                                                                        |
-| ------------- | -------------------------- | ----------------------------------------------------------------------------------------------------- |
-| frontend/.env | VITE_API_URL               | http://localhost:4000/api                                                                             |
-| backend/.env  | PORT                       | 4000                                                                                                  |
-| backend/.env  | CLIENT_ORIGIN              | http://localhost:5173 (exact origin without trailing slash)                                           |
-| backend/.env  | NODE_ENV                   | development enables request logs                                                                      |
-| backend/.env  | MONGODB_URI                | Blank skips MongoDB. Optionally use a running instance such as `mongodb://127.0.0.1:27017/resolveai`. |
-| backend/.env  | JWT_SECRET, AI_SERVICE_URL | Reserved and unused                                                                                   |
-
-Restart after edits. If you change PORT, update VITE_API_URL too. For a different web port, change the Vite server port and CLIENT_ORIGIN together. Open the site using the configured hostname. Values prefixed with VITE_ are public. Keep all credentials server-side and out of source control.
+Restart after changing settings. Never put credentials in VITE_ variables or commit local configuration. The frontend and API must use the same site. See [Authentication](docs/AUTHENTICATION.md) for the deployment assumptions.
 
 ## Commands
 
-Run from the root. npm workspaces share one lockfile. Use `npm.cmd install` to resolve changes after editing dependencies.
+| PowerShell command            | Purpose                                                                                                                                                                      |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm.cmd run dev`             | Start React and Express with file watching                                                                                                                                   |
+| `npm.cmd run admin:create`    | Create the first administrator through hidden password prompts                                                                                                               |
+| `npm.cmd run dev -w frontend` | Run Vite only                                                                                                                                                                |
+| `npm.cmd start`               | Run the API only                                                                                                                                                             |
+| `npm.cmd run build`           | Build frontend/dist                                                                                                                                                          |
+| `npm.cmd test`                | Run Node integration tests. Requires local MongoDB at 127.0.0.1:27017 with permission to create and remove a disposable database. Never uses the configured application URI. |
+| `npm.cmd run lint`            | Check JS and JSX                                                                                                                                                             |
+| `npm.cmd run format:check`    | Check Prettier formatting                                                                                                                                                    |
+| `npm.cmd run format`          | Format sources                                                                                                                                                               |
 
-| Command                                              | Purpose                                           |
-| ---------------------------------------------------- | ------------------------------------------------- |
-| `npm.cmd run dev`                                    | Run Vite and the API with file watching           |
-| `npm.cmd run dev -w frontend`                        | Start Vite alone                                  |
-| `npm.cmd start`                                      | Start the Express API alone                       |
-| `npm.cmd run build`                                  | Build frontend/dist                               |
-| `npm.cmd test`                                       | Run API integration tests with Node's test runner |
-| `npm.cmd run lint`                                   | Check JavaScript and JSX with ESLint              |
-| `npm.cmd run format:check`                           | Check Prettier formatting                         |
-| `npm.cmd run format`                                 | Apply Prettier formatting                         |
-| `Invoke-RestMethod http://localhost:4000/api/health` | Inspect API liveness while running                |
+## Project map
 
-## System map
+- **frontend/** contains Vite, React, Tailwind, Inter, Lucide, React Router and Axios. The auth context restores sessions, pages render workflows and components share form controls.
+- **backend/** contains Express, Mongoose, configuration, middleware, validation, account services, routes, the administrator CLI and integration tests.
+- **shared/** defines role and status values used by both applications.
+- **ai-service/** is reserved for Python, FastAPI, Sentence Transformers, ChromaDB, LangChain and Gemini. No Python setup is needed.
+- **docs/** contains the [architecture](docs/ARCHITECTURE.md), [authentication walkthrough and API](docs/AUTHENTICATION.md) and [AI learning guide](docs/AI_LEARNING.md).
 
-```text
-React browser app  ->  Express API  ->  MongoDB (optional connection)
-                            |
-                            +->  FastAPI (planned)  ->  ChromaDB + Gemini (planned)
-```
+## Try the three roles
 
-- **frontend/** uses React, Vite, JavaScript, Tailwind CSS, Lucide, React Router and Axios. Inside src, layouts and pages compose components, hooks manage request state, services handle HTTP, and assets hold the illustration. Shared tokens live in styles.css.
-- **backend/** uses Node, Express, Mongoose, dotenv, Helmet, CORS and Morgan. Inside src, server.js owns startup and shutdown, app.js assembles middleware and routes, and config handles environment and storage. Tests live in test/.
-- **ai-service/** reserves a home for Python. No Python setup is needed today.
-- **docs/** contains the [architecture](docs/ARCHITECTURE.md) and [AI learning guide](docs/AI_LEARNING.md).
+1. Register an employee at /register. Sign in, reload, edit Profile and try /users. Expect Access denied.
+2. Sign out and use the administrator created by the CLI. Open User Management, create a Support Agent and test search, filters and Details.
+3. Sign in as the agent in a separate browser profile. Check the support overview and restricted access to /users. From the administrator window deactivate the agent, then refresh the agent window. Reactivation requires a new login.
 
-## Planned features
-
-- JWT authentication and server-side permissions for employees, support agents and administrators.
-- Employee ticket submission and tracking, agent assignment and workflow management.
-- Knowledge publishing, search and document-grounded troubleshooting with citations.
-- Analytics based on real ticket history and account settings.
-- Python FastAPI service with Sentence Transformers, ChromaDB, LangChain and Gemini for retrieval and generation.
-
-These capabilities have no active endpoints in Phase 1.
+Use a dedicated development database for manual testing. This phase makes real writes.

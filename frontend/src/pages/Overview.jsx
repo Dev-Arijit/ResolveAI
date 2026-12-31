@@ -1,7 +1,8 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, BookOpen, X, ArrowRight } from 'lucide-react'
-import { support } from '../modules'
+import { tools } from '../modules'
+import { useAuth } from '../context/Auth'
 import Status from '../components/Status'
 import layers from '../assets/layers.svg'
 
@@ -23,8 +24,8 @@ function Guide() {
         </div>
         <h3>Explore support tools</h3>
         <p>
-          Open a card or sidebar link to preview a planned feature. You can’t submit tickets or ask
-          the assistant for help yet.
+          Open Profile to manage your account. Items labeled Coming soon are previews. You can’t
+          submit tickets or ask the assistant for help yet.
         </p>
         <h3>Check your connection</h3>
         <p>
@@ -36,6 +37,8 @@ function Guide() {
   )
 }
 export default function Overview() {
+  const { user } = useAuth()
+  const support = tools[user.role].slice(0, 3)
   return (
     <>
       <section className="hero">
@@ -43,19 +46,19 @@ export default function Overview() {
         <h1>
           Welcome to <span>ResolveAI</span>
         </h1>
-        <p>Your workspace for intelligent IT support.</p>
+        <p>{user.role} workspace</p>
         <Guide />
       </section>
       <section>
         <h2 className="mb-4">Support tools</h2>
         <div className="grid gap-4 md:grid-cols-3">
-          {support.map(({ path, title, description, icon: Icon, tone }) => (
+          {support.map(({ path, title, description, icon: Icon, tone = 'blue', live }) => (
             <Link className="card tool" to={path} key={path}>
               <div className="flex items-center justify-between">
                 <span className={'tile ' + tone}>
                   <Icon size={22} />
                 </span>
-                <span className="tag">Coming soon</span>
+                {!live && <span className="tag">Coming soon</span>}
               </div>
               <h3>
                 {title}

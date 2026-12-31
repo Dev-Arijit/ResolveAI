@@ -1,4 +1,8 @@
 import express from 'express'
+import cookieParser from 'cookie-parser'
+import { protectWrites } from './middleware/session.js'
+import { auth } from './routes/auth.js'
+import { users } from './routes/users.js'
 import cors from 'cors'
 import helmet from 'helmet'
 import morgan from 'morgan'
@@ -9,8 +13,13 @@ import { notFound, handleError } from './middleware/errors.js'
 export const app = express()
 app.disable('x-powered-by')
 app.use(helmet())
-app.use(cors({ origin: env.origin }))
-if (env.development) app.use(morgan('dev'))
+app.use(
+  cors({ origin: env.origin, credentials: true, allowedHeaders: ['Content-Type', 'X-ResolveAI'] }),
+)
+if (env.development) app.use(morgan(':method :status :response-time ms'))
 app.use(express.json({ limit: '100kb' }))
 app.use('/api/health', health)
+app.use(['/api/auth', '/api/users'], cookieParser(), protectWrites)
+app.use('/api/auth', auth)
+app.use('/api/users', users)
 app.use(notFound, handleError)

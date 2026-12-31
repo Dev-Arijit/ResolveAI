@@ -1,0 +1,195 @@
+@reference './styles.css';
+.authScreen {
+  @apply grid min-h-dvh bg-surface;
+  grid-template-columns: 44% 1fr;
+}
+.authScreen aside {
+  @apply bg-navy flex flex-col px-[5vw] py-12;
+}
+.authScreen .brand {
+  @apply m-0;
+}
+.brandCopy {
+  @apply my-auto max-w-md self-center pb-12;
+}
+.brandCopy img {
+  mask-image: linear-gradient(90deg, transparent, black 25%, black 78%, transparent);
+  @apply w-full mb-7;
+}
+.brandCopy h2 {
+  @apply text-white font-semibold text-[clamp(30px,3vw,46px)] tracking-tight leading-[1.15];
+}
+.brandCopy p {
+  @apply text-blue-100 leading-7 text-base mt-5 max-w-sm;
+}
+.authScreen main {
+  @apply block self-center w-full max-w-[456px] py-12 px-7;
+}
+.authScreen main .brand {
+  @apply hidden text-navy mb-10;
+}
+.authScreen h1 {
+  @apply text-[32px] mb-2;
+}
+.authScreen main > p {
+  @apply mb-7 leading-6 text-[15px];
+}
+.authScreen .btn {
+  @apply py-3 mt-1 text-sm;
+}
+.switch {
+  @apply text-center mt-6;
+}
+.switch a {
+  @apply text-accent font-semibold hover:underline;
+}
+.stack,
+.account {
+  @apply grid gap-5 min-w-0;
+}
+.account {
+  @apply p-6 w-full max-w-lg;
+}
+.stack label,
+.stack legend {
+  @apply text-ink font-medium block;
+}
+.field label,
+.stack label:has(select) {
+  @apply mb-2;
+}
+.stack select {
+  @apply mt-2;
+}
+.field small {
+  @apply block mt-2 text-xs;
+}
+input:not([type='radio']),
+select {
+  @apply w-full min-w-0 bg-white rounded-control border border-slate-300 text-ink font-normal px-3 h-11 shadow-panel placeholder:text-slate-500;
+}
+input.withIcon:not([type='radio']) {
+  @apply pl-10;
+}
+input.secret:not([type='radio']) {
+  @apply pr-11;
+}
+.fieldIcon,
+.reveal {
+  @apply absolute top-1/2 -translate-y-1/2 text-muted;
+}
+.fieldIcon {
+  @apply left-3 pointer-events-none;
+}
+.reveal {
+  @apply right-0 p-3 hover:text-accent;
+}
+button:disabled {
+  @apply opacity-55 cursor-not-allowed;
+}
+.notice {
+  @apply rounded-control bg-teal-50 text-teal-900 px-4 py-3;
+}
+.avatar {
+  @apply inline-grid place-items-center shrink-0 size-9 rounded-full font-semibold text-sm;
+}
+.avatar.teal {
+  @apply text-teal-800;
+}
+.accountMenu {
+  @apply relative;
+}
+.accountMenu summary {
+  @apply flex items-center gap-1 cursor-pointer;
+}
+.accountMenu > div {
+  @apply absolute z-20 top-12 right-0 w-56 p-4 shadow-lg break-all;
+}
+.accountMenu p {
+  @apply mb-2 text-xs;
+}
+.accountMenu a,
+.accountMenu button {
+  @apply flex items-center w-full py-2 gap-2;
+}
+.filters {
+  @apply grid gap-3 p-4;
+  grid-template-columns: 1fr 175px 145px;
+}
+.filters input,
+.filters select {
+  @apply h-10 text-[13px];
+}
+table {
+  @apply w-full text-left text-[13px];
+}
+td,
+th {
+  @apply border-y border-line py-3 px-4;
+}
+th {
+  @apply font-medium bg-canvas;
+}
+td:first-child {
+  @apply w-[46%];
+}
+.pager {
+  @apply flex items-center justify-end gap-2 flex-wrap p-4 text-xs;
+}
+.pager span {
+  @apply mr-auto;
+}
+@media (max-width: 900px) {
+  .authScreen {
+    @apply block content-center;
+  }
+  .authScreen aside {
+    @apply hidden;
+  }
+  .authScreen main .brand {
+    @apply flex;
+  }
+  .authScreen main {
+    @apply px-5 py-8;
+  }
+  .authScreen h1 {
+    @apply text-[27px];
+  }
+}
+@media (max-width: 700px) {
+  .filters {
+    @apply grid-cols-2 gap-2;
+  }
+  .filters > div {
+    @apply col-span-2;
+  }
+  .filters select {
+    @apply px-1;
+  }
+  thead {
+    @apply sr-only;
+  }
+  tbody,
+  table {
+    @apply block;
+  }
+  tr {
+    @apply flex items-center flex-wrap gap-3 px-4 py-4 border-y border-line;
+  }
+  td {
+    @apply border-none p-0;
+  }
+  td:first-child {
+    @apply w-full;
+  }
+  td:last-child {
+    @apply ml-auto;
+  }
+  .account,
+  .guide {
+    @apply p-4;
+  }
+  .pager span {
+    @apply w-full;
+  }
+}

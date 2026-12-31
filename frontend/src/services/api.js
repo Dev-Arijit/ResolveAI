@@ -1,9 +1,16 @@
 import axios from 'axios'
-const api = axios.create({
+export const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || 'http://localhost:4000/api',
-  timeout: 5000,
+  timeout: 10000,
+  withCredentials: true,
+  headers: { 'X-ResolveAI': '1' },
 })
-
+export function message(error) {
+  return (
+    error.response?.data?.error?.message ||
+    'Could not reach ResolveAI. Check your connection and try again.'
+  )
+}
 export async function getHealth(signal) {
   const { data } = await api.get('/health', { signal })
   if (
