@@ -3,7 +3,15 @@ import globals from 'globals'
 import hooks from 'eslint-plugin-react-hooks'
 
 export default [
-  { ignores: ['**/dist/**', '.npm-cache/**', '.browser-test/**'] },
+  {
+    ignores: [
+      '**/dist/**',
+      '.npm-cache/**',
+      '.browser-test/**',
+      'ai-service/.venv/**',
+      'ai-service/data/**',
+    ],
+  },
   js.configs.recommended,
   { files: ['**/*.js'], languageOptions: { globals: globals.node } },
   {

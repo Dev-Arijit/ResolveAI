@@ -2,6 +2,7 @@ import { Plus, Send, Ticket, KeyRound, UserRound, Sparkles } from 'lucide-react'
 import { Empty, Panel, PageHeader, PreviewTag, Shortcut } from '../components/WorkspaceUI'
 import { Reports } from './Overview'
 import Knowledge from './Knowledge'
+import { VectorStatus } from '../components/Rag'
 import AIStatus from '../components/AIStatus'
 import { useAuth } from '../context/Auth'
 import { ADMIN } from '../../../shared/roles'
@@ -63,7 +64,12 @@ export default function Preview({ item }) {
             description="Update your sign-in credentials"
           />
         </Panel>
-        {user.role === ADMIN && <AIStatus />}
+        {user.role === ADMIN && (
+          <>
+            <AIStatus />
+            <VectorStatus />
+          </>
+        )}
       </>
     )
   return (

@@ -1,0 +1,1548 @@
+{
+  "diagnostic": {
+    "sentences": [
+      "My laptop cannot connect to Wi-Fi.",
+      "Wireless networking fails on my computer.",
+      "A baker is making a chocolate cake."
+    ],
+    "related": 0.6131978668334168,
+    "unrelated": 0.030355359526276347,
+    "dimensions": 384,
+    "maxTokens": 256,
+    "specialTokens": 2
+  },
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "version": "5fef5f3d6fc37ebb",
+  "k": 5,
+  "vectors": 30,
+  "metrics": {
+    "threshold": 0.23,
+    "hitRate": 0.9523809523809523,
+    "recall": 0.9523809523809523,
+    "unsupportedAbstention": 0.6666666666666666
+  },
+  "meanMs": 19.075185185185184,
+  "unauthorized": 0,
+  "sweep": [
+    {
+      "threshold": 0.1,
+      "hitRate": 0.9523809523809523,
+      "recall": 0.9523809523809523,
+      "unsupportedAbstention": 0.3333333333333333
+    },
+    {
+      "threshold": 0.11,
+      "hitRate": 0.9523809523809523,
+      "recall": 0.9523809523809523,
+      "unsupportedAbstention": 0.3333333333333333
+    },
+    {
+      "threshold": 0.12,
+      "hitRate": 0.9523809523809523,
+      "recall": 0.9523809523809523,
+      "unsupportedAbstention": 0.3333333333333333
+    },
+    {
+      "threshold": 0.13,
+      "hitRate": 0.9523809523809523,
+      "recall": 0.9523809523809523,
+      "unsupportedAbstention": 0.3333333333333333
+    },
+    {
+      "threshold": 0.14,
+      "hitRate": 0.9523809523809523,
+      "recall": 0.9523809523809523,
+      "unsupportedAbstention": 0.3333333333333333
+    },
+    {
+      "threshold": 0.15,
+      "hitRate": 0.9523809523809523,
+      "recall": 0.9523809523809523,
+      "unsupportedAbstention": 0.3333333333333333
+    },
+    {
+      "threshold": 0.16,
+      "hitRate": 0.9523809523809523,
+      "recall": 0.9523809523809523,
+      "unsupportedAbstention": 0.3333333333333333
+    },
+    {
+      "threshold": 0.17,
+      "hitRate": 0.9523809523809523,
+      "recall": 0.9523809523809523,
+      "unsupportedAbstention": 0.3333333333333333
+    },
+    {
+      "threshold": 0.18,
+      "hitRate": 0.9523809523809523,
+      "recall": 0.9523809523809523,
+      "unsupportedAbstention": 0.3333333333333333
+    },
+    {
+      "threshold": 0.19,
+      "hitRate": 0.9523809523809523,
+      "recall": 0.9523809523809523,
+      "unsupportedAbstention": 0.5
+    },
+    {
+      "threshold": 0.2,
+      "hitRate": 0.9523809523809523,
+      "recall": 0.9523809523809523,
+      "unsupportedAbstention": 0.5
+    },
+    {
+      "threshold": 0.21,
+      "hitRate": 0.9523809523809523,
+      "recall": 0.9523809523809523,
+      "unsupportedAbstention": 0.5
+    },
+    {
+      "threshold": 0.22,
+      "hitRate": 0.9523809523809523,
+      "recall": 0.9523809523809523,
+      "unsupportedAbstention": 0.6666666666666666
+    },
+    {
+      "threshold": 0.23,
+      "hitRate": 0.9523809523809523,
+      "recall": 0.9523809523809523,
+      "unsupportedAbstention": 0.6666666666666666
+    },
+    {
+      "threshold": 0.24,
+      "hitRate": 0.9047619047619048,
+      "recall": 0.9047619047619048,
+      "unsupportedAbstention": 0.6666666666666666
+    },
+    {
+      "threshold": 0.25,
+      "hitRate": 0.9047619047619048,
+      "recall": 0.9047619047619048,
+      "unsupportedAbstention": 0.6666666666666666
+    },
+    {
+      "threshold": 0.26,
+      "hitRate": 0.9047619047619048,
+      "recall": 0.9047619047619048,
+      "unsupportedAbstention": 0.6666666666666666
+    },
+    {
+      "threshold": 0.27,
+      "hitRate": 0.9047619047619048,
+      "recall": 0.9047619047619048,
+      "unsupportedAbstention": 0.6666666666666666
+    },
+    {
+      "threshold": 0.28,
+      "hitRate": 0.9047619047619048,
+      "recall": 0.8809523809523809,
+      "unsupportedAbstention": 0.6666666666666666
+    },
+    {
+      "threshold": 0.29,
+      "hitRate": 0.9047619047619048,
+      "recall": 0.8571428571428571,
+      "unsupportedAbstention": 0.6666666666666666
+    },
+    {
+      "threshold": 0.3,
+      "hitRate": 0.9047619047619048,
+      "recall": 0.8571428571428571,
+      "unsupportedAbstention": 0.6666666666666666
+    },
+    {
+      "threshold": 0.31,
+      "hitRate": 0.9047619047619048,
+      "recall": 0.8571428571428571,
+      "unsupportedAbstention": 0.6666666666666666
+    },
+    {
+      "threshold": 0.32,
+      "hitRate": 0.8571428571428571,
+      "recall": 0.8095238095238095,
+      "unsupportedAbstention": 0.6666666666666666
+    },
+    {
+      "threshold": 0.33,
+      "hitRate": 0.8571428571428571,
+      "recall": 0.7857142857142857,
+      "unsupportedAbstention": 0.6666666666666666
+    },
+    {
+      "threshold": 0.34,
+      "hitRate": 0.8571428571428571,
+      "recall": 0.7857142857142857,
+      "unsupportedAbstention": 0.8333333333333334
+    },
+    {
+      "threshold": 0.35,
+      "hitRate": 0.7619047619047619,
+      "recall": 0.6904761904761905,
+      "unsupportedAbstention": 0.8333333333333334
+    },
+    {
+      "threshold": 0.36,
+      "hitRate": 0.7619047619047619,
+      "recall": 0.6904761904761905,
+      "unsupportedAbstention": 0.8333333333333334
+    },
+    {
+      "threshold": 0.37,
+      "hitRate": 0.7619047619047619,
+      "recall": 0.6666666666666666,
+      "unsupportedAbstention": 0.8333333333333334
+    },
+    {
+      "threshold": 0.38,
+      "hitRate": 0.7619047619047619,
+      "recall": 0.6666666666666666,
+      "unsupportedAbstention": 0.8333333333333334
+    },
+    {
+      "threshold": 0.39,
+      "hitRate": 0.7619047619047619,
+      "recall": 0.6428571428571429,
+      "unsupportedAbstention": 0.8333333333333334
+    },
+    {
+      "threshold": 0.4,
+      "hitRate": 0.6190476190476191,
+      "recall": 0.5476190476190477,
+      "unsupportedAbstention": 0.8333333333333334
+    },
+    {
+      "threshold": 0.41,
+      "hitRate": 0.5714285714285714,
+      "recall": 0.5,
+      "unsupportedAbstention": 0.8333333333333334
+    },
+    {
+      "threshold": 0.42,
+      "hitRate": 0.47619047619047616,
+      "recall": 0.4523809523809524,
+      "unsupportedAbstention": 0.8333333333333334
+    },
+    {
+      "threshold": 0.43,
+      "hitRate": 0.47619047619047616,
+      "recall": 0.4523809523809524,
+      "unsupportedAbstention": 0.8333333333333334
+    },
+    {
+      "threshold": 0.44,
+      "hitRate": 0.38095238095238093,
+      "recall": 0.38095238095238093,
+      "unsupportedAbstention": 0.8333333333333334
+    },
+    {
+      "threshold": 0.45,
+      "hitRate": 0.23809523809523808,
+      "recall": 0.23809523809523808,
+      "unsupportedAbstention": 0.8333333333333334
+    },
+    {
+      "threshold": 0.46,
+      "hitRate": 0.23809523809523808,
+      "recall": 0.21428571428571427,
+      "unsupportedAbstention": 1
+    },
+    {
+      "threshold": 0.47,
+      "hitRate": 0.23809523809523808,
+      "recall": 0.21428571428571427,
+      "unsupportedAbstention": 1
+    },
+    {
+      "threshold": 0.48,
+      "hitRate": 0.23809523809523808,
+      "recall": 0.21428571428571427,
+      "unsupportedAbstention": 1
+    },
+    {
+      "threshold": 0.49,
+      "hitRate": 0.23809523809523808,
+      "recall": 0.21428571428571427,
+      "unsupportedAbstention": 1
+    },
+    {
+      "threshold": 0.5,
+      "hitRate": 0.23809523809523808,
+      "recall": 0.19047619047619047,
+      "unsupportedAbstention": 1
+    },
+    {
+      "threshold": 0.51,
+      "hitRate": 0.19047619047619047,
+      "recall": 0.14285714285714285,
+      "unsupportedAbstention": 1
+    },
+    {
+      "threshold": 0.52,
+      "hitRate": 0.14285714285714285,
+      "recall": 0.09523809523809523,
+      "unsupportedAbstention": 1
+    },
+    {
+      "threshold": 0.53,
+      "hitRate": 0.047619047619047616,
+      "recall": 0.023809523809523808,
+      "unsupportedAbstention": 1
+    },
+    {
+      "threshold": 0.54,
+      "hitRate": 0.047619047619047616,
+      "recall": 0.023809523809523808,
+      "unsupportedAbstention": 1
+    },
+    {
+      "threshold": 0.55,
+      "hitRate": 0.047619047619047616,
+      "recall": 0.023809523809523808,
+      "unsupportedAbstention": 1
+    },
+    {
+      "threshold": 0.56,
+      "hitRate": 0.047619047619047616,
+      "recall": 0.023809523809523808,
+      "unsupportedAbstention": 1
+    },
+    {
+      "threshold": 0.57,
+      "hitRate": 0.047619047619047616,
+      "recall": 0.023809523809523808,
+      "unsupportedAbstention": 1
+    },
+    {
+      "threshold": 0.58,
+      "hitRate": 0.047619047619047616,
+      "recall": 0.023809523809523808,
+      "unsupportedAbstention": 1
+    },
+    {
+      "threshold": 0.59,
+      "hitRate": 0,
+      "recall": 0.0,
+      "unsupportedAbstention": 1
+    },
+    {
+      "threshold": 0.6,
+      "hitRate": 0,
+      "recall": 0.0,
+      "unsupportedAbstention": 1
+    }
+  ],
+  "results": [
+    {
+      "question": "When should staff switch to Pier-West?",
+      "role": "Employee",
+      "staffOnly": null,
+      "file": "vpn-connectivity",
+      "page": 1,
+      "fact": "Copper Diversion",
+      "answerable": true,
+      "relevant": ["2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:1:0:994"],
+      "ms": 16.44,
+      "unauthorized": 0,
+      "hits": [
+        {
+          "file": "vpn-connectivity",
+          "page": 1,
+          "chunk": "2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:1:0:994",
+          "similarity": 0.394804
+        },
+        {
+          "file": "network-wifi",
+          "page": 1,
+          "chunk": "1caae2570fd6c4ee37cbf0a11507f87f5628513810aaee648b198eaf9b209720:1:752:1262",
+          "similarity": 0.311413
+        },
+        {
+          "file": "vpn-connectivity",
+          "page": 2,
+          "chunk": "2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:2:0:891",
+          "similarity": 0.28511
+        },
+        {
+          "file": "vpn-connectivity",
+          "page": 2,
+          "chunk": "2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:2:741:1406",
+          "similarity": 0.272512
+        },
+        {
+          "file": "email-outlook",
+          "page": 3,
+          "chunk": "db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:3:0:858",
+          "similarity": 0.266778
+        }
+      ]
+    },
+    {
+      "question": "What is the Amber Bay rule?",
+      "role": "Employee",
+      "staffOnly": null,
+      "file": "network-wifi",
+      "page": 2,
+      "fact": "six minutes",
+      "answerable": true,
+      "relevant": ["1caae2570fd6c4ee37cbf0a11507f87f5628513810aaee648b198eaf9b209720:2:803:1338"],
+      "ms": 14.69,
+      "unauthorized": 0,
+      "hits": [
+        {
+          "file": "network-wifi",
+          "page": 2,
+          "chunk": "1caae2570fd6c4ee37cbf0a11507f87f5628513810aaee648b198eaf9b209720:2:803:1338",
+          "similarity": 0.343436
+        },
+        {
+          "file": "software-hardware",
+          "page": 3,
+          "chunk": "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:3:782:1514",
+          "similarity": 0.212964
+        },
+        {
+          "file": "account-password-recovery",
+          "page": 3,
+          "chunk": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:3:691:1445",
+          "similarity": 0.183757
+        },
+        {
+          "file": "software-hardware",
+          "page": 3,
+          "chunk": "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:3:0:932",
+          "similarity": 0.179706
+        },
+        {
+          "file": "software-hardware",
+          "page": 1,
+          "chunk": "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:1:838:1457",
+          "similarity": 0.172915
+        }
+      ]
+    },
+    {
+      "question": "How do I request a Lantern Freeze?",
+      "role": "Employee",
+      "staffOnly": null,
+      "file": "account-password-recovery",
+      "page": 3,
+      "fact": "7714",
+      "answerable": true,
+      "relevant": ["84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:3:0:841"],
+      "ms": 14.57,
+      "unauthorized": 0,
+      "hits": [
+        {
+          "file": "account-password-recovery",
+          "page": 3,
+          "chunk": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:3:691:1445",
+          "similarity": 0.370248
+        },
+        {
+          "file": "software-hardware",
+          "page": 3,
+          "chunk": "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:3:0:932",
+          "similarity": 0.304419
+        },
+        {
+          "file": "account-password-recovery",
+          "page": 2,
+          "chunk": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:2:0:896",
+          "similarity": 0.237547
+        },
+        {
+          "file": "account-password-recovery",
+          "page": 3,
+          "chunk": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:3:0:841",
+          "similarity": 0.234332
+        },
+        {
+          "file": "account-password-recovery",
+          "page": 1,
+          "chunk": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:1:779:1394",
+          "similarity": 0.221958
+        }
+      ]
+    },
+    {
+      "question": "How long should Parcel Shelf links remain active?",
+      "role": "Employee",
+      "staffOnly": null,
+      "file": "email-outlook",
+      "page": 2,
+      "fact": "three business days",
+      "answerable": true,
+      "relevant": ["db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:2:0:943"],
+      "ms": 17.99,
+      "unauthorized": 0,
+      "hits": [
+        {
+          "file": "email-outlook",
+          "page": 2,
+          "chunk": "db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:2:0:943",
+          "similarity": 0.319897
+        },
+        {
+          "file": "email-outlook",
+          "page": 2,
+          "chunk": "db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:2:793:1432",
+          "similarity": 0.270683
+        },
+        {
+          "file": "network-wifi",
+          "page": 2,
+          "chunk": "1caae2570fd6c4ee37cbf0a11507f87f5628513810aaee648b198eaf9b209720:2:803:1338",
+          "similarity": 0.216197
+        },
+        {
+          "file": "email-outlook",
+          "page": 1,
+          "chunk": "db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:1:0:895",
+          "similarity": 0.211078
+        },
+        {
+          "file": "software-hardware",
+          "page": 3,
+          "chunk": "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:3:782:1514",
+          "similarity": 0.207235
+        }
+      ]
+    },
+    {
+      "question": "Who approves a Willow Loan extension?",
+      "role": "Employee",
+      "staffOnly": null,
+      "file": "software-hardware",
+      "page": 3,
+      "fact": "depot manager",
+      "answerable": true,
+      "relevant": ["ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:3:782:1514"],
+      "ms": 17.13,
+      "unauthorized": 0,
+      "hits": [
+        {
+          "file": "software-hardware",
+          "page": 3,
+          "chunk": "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:3:782:1514",
+          "similarity": 0.443597
+        },
+        {
+          "file": "software-hardware",
+          "page": 3,
+          "chunk": "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:3:0:932",
+          "similarity": 0.28472
+        },
+        {
+          "file": "email-outlook",
+          "page": 3,
+          "chunk": "db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:3:0:858",
+          "similarity": 0.219362
+        },
+        {
+          "file": "account-password-recovery",
+          "page": 1,
+          "chunk": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:1:779:1394",
+          "similarity": 0.218572
+        },
+        {
+          "file": "vpn-connectivity",
+          "page": 2,
+          "chunk": "2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:2:741:1406",
+          "similarity": 0.203456
+        }
+      ]
+    },
+    {
+      "question": "Which notice allows the alternate Pier-West gateway?",
+      "role": "Employee",
+      "staffOnly": null,
+      "file": "vpn-connectivity",
+      "page": 1,
+      "fact": "Copper Diversion",
+      "answerable": true,
+      "relevant": ["2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:1:0:994"],
+      "ms": 16.08,
+      "unauthorized": 0,
+      "hits": [
+        {
+          "file": "vpn-connectivity",
+          "page": 1,
+          "chunk": "2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:1:0:994",
+          "similarity": 0.449868
+        },
+        {
+          "file": "vpn-connectivity",
+          "page": 2,
+          "chunk": "2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:2:0:891",
+          "similarity": 0.352753
+        },
+        {
+          "file": "vpn-connectivity",
+          "page": 2,
+          "chunk": "2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:2:741:1406",
+          "similarity": 0.339507
+        },
+        {
+          "file": "network-wifi",
+          "page": 1,
+          "chunk": "1caae2570fd6c4ee37cbf0a11507f87f5628513810aaee648b198eaf9b209720:1:752:1262",
+          "similarity": 0.333356
+        },
+        {
+          "file": "email-outlook",
+          "page": 3,
+          "chunk": "db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:3:0:858",
+          "similarity": 0.325019
+        }
+      ]
+    },
+    {
+      "question": "When do two laptops in the same bay require Network Control?",
+      "role": "Employee",
+      "staffOnly": null,
+      "file": "network-wifi",
+      "page": 2,
+      "fact": "six minutes",
+      "answerable": true,
+      "relevant": ["1caae2570fd6c4ee37cbf0a11507f87f5628513810aaee648b198eaf9b209720:2:803:1338"],
+      "ms": 17.65,
+      "unauthorized": 0,
+      "hits": [
+        {
+          "file": "network-wifi",
+          "page": 2,
+          "chunk": "1caae2570fd6c4ee37cbf0a11507f87f5628513810aaee648b198eaf9b209720:2:803:1338",
+          "similarity": 0.507816
+        },
+        {
+          "file": "software-hardware",
+          "page": 2,
+          "chunk": "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:2:762:1406",
+          "similarity": 0.239124
+        },
+        {
+          "file": "network-wifi",
+          "page": 3,
+          "chunk": "1caae2570fd6c4ee37cbf0a11507f87f5628513810aaee648b198eaf9b209720:3:0:880",
+          "similarity": 0.234437
+        },
+        {
+          "file": "network-wifi",
+          "page": 1,
+          "chunk": "1caae2570fd6c4ee37cbf0a11507f87f5628513810aaee648b198eaf9b209720:1:0:902",
+          "similarity": 0.215592
+        },
+        {
+          "file": "software-hardware",
+          "page": 1,
+          "chunk": "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:1:0:988",
+          "similarity": 0.215023
+        }
+      ]
+    },
+    {
+      "question": "What extension do I call about a lost enrolled phone?",
+      "role": "Employee",
+      "staffOnly": null,
+      "file": "account-password-recovery",
+      "page": 3,
+      "fact": "7714",
+      "answerable": true,
+      "relevant": ["84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:3:0:841"],
+      "ms": 17.72,
+      "unauthorized": 0,
+      "hits": [
+        {
+          "file": "account-password-recovery",
+          "page": 3,
+          "chunk": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:3:0:841",
+          "similarity": 0.524559
+        },
+        {
+          "file": "account-password-recovery",
+          "page": 3,
+          "chunk": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:3:691:1445",
+          "similarity": 0.380376
+        },
+        {
+          "file": "account-password-recovery",
+          "page": 2,
+          "chunk": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:2:0:896",
+          "similarity": 0.367191
+        },
+        {
+          "file": "account-password-recovery",
+          "page": 1,
+          "chunk": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:1:0:929",
+          "similarity": 0.356334
+        },
+        {
+          "file": "account-password-recovery",
+          "page": 1,
+          "chunk": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:1:779:1394",
+          "similarity": 0.29708
+        }
+      ]
+    },
+    {
+      "question": "When must a restricted mail attachment link expire?",
+      "role": "Employee",
+      "staffOnly": null,
+      "file": "email-outlook",
+      "page": 2,
+      "fact": "three business days",
+      "answerable": true,
+      "relevant": ["db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:2:0:943"],
+      "ms": 16.5,
+      "unauthorized": 0,
+      "hits": [
+        {
+          "file": "email-outlook",
+          "page": 2,
+          "chunk": "db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:2:793:1432",
+          "similarity": 0.534186
+        },
+        {
+          "file": "email-outlook",
+          "page": 2,
+          "chunk": "db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:2:0:943",
+          "similarity": 0.51433
+        },
+        {
+          "file": "email-outlook",
+          "page": 1,
+          "chunk": "db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:1:745:1383",
+          "similarity": 0.339464
+        },
+        {
+          "file": "email-outlook",
+          "page": 3,
+          "chunk": "db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:3:708:1400",
+          "similarity": 0.285229
+        },
+        {
+          "file": "email-outlook",
+          "page": 1,
+          "chunk": "db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:1:0:895",
+          "similarity": 0.284281
+        }
+      ]
+    },
+    {
+      "question": "Who signs off on extending a spare laptop loan?",
+      "role": "Employee",
+      "staffOnly": null,
+      "file": "software-hardware",
+      "page": 3,
+      "fact": "depot manager",
+      "answerable": true,
+      "relevant": ["ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:3:782:1514"],
+      "ms": 19.64,
+      "unauthorized": 0,
+      "hits": [
+        {
+          "file": "software-hardware",
+          "page": 3,
+          "chunk": "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:3:782:1514",
+          "similarity": 0.404321
+        },
+        {
+          "file": "software-hardware",
+          "page": 1,
+          "chunk": "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:1:0:988",
+          "similarity": 0.283061
+        },
+        {
+          "file": "account-password-recovery",
+          "page": 2,
+          "chunk": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:2:746:1441",
+          "similarity": 0.270475
+        },
+        {
+          "file": "network-wifi",
+          "page": 2,
+          "chunk": "1caae2570fd6c4ee37cbf0a11507f87f5628513810aaee648b198eaf9b209720:2:803:1338",
+          "similarity": 0.224985
+        },
+        {
+          "file": "software-hardware",
+          "page": 2,
+          "chunk": "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:2:762:1406",
+          "similarity": 0.220373
+        }
+      ]
+    },
+    {
+      "question": "What Wi-Fi profile do staff laptops use?",
+      "role": "Employee",
+      "staffOnly": null,
+      "file": "network-wifi",
+      "page": 1,
+      "fact": "Larkspur-Crew",
+      "answerable": true,
+      "relevant": [
+        "1caae2570fd6c4ee37cbf0a11507f87f5628513810aaee648b198eaf9b209720:1:0:902",
+        "1caae2570fd6c4ee37cbf0a11507f87f5628513810aaee648b198eaf9b209720:1:752:1262"
+      ],
+      "ms": 15.47,
+      "unauthorized": 0,
+      "hits": [
+        {
+          "file": "network-wifi",
+          "page": 1,
+          "chunk": "1caae2570fd6c4ee37cbf0a11507f87f5628513810aaee648b198eaf9b209720:1:0:902",
+          "similarity": 0.392865
+        },
+        {
+          "file": "network-wifi",
+          "page": 1,
+          "chunk": "1caae2570fd6c4ee37cbf0a11507f87f5628513810aaee648b198eaf9b209720:1:752:1262",
+          "similarity": 0.320136
+        },
+        {
+          "file": "network-wifi",
+          "page": 2,
+          "chunk": "1caae2570fd6c4ee37cbf0a11507f87f5628513810aaee648b198eaf9b209720:2:803:1338",
+          "similarity": 0.318722
+        },
+        {
+          "file": "network-wifi",
+          "page": 3,
+          "chunk": "1caae2570fd6c4ee37cbf0a11507f87f5628513810aaee648b198eaf9b209720:3:0:880",
+          "similarity": 0.28357
+        },
+        {
+          "file": "network-wifi",
+          "page": 2,
+          "chunk": "1caae2570fd6c4ee37cbf0a11507f87f5628513810aaee648b198eaf9b209720:2:0:953",
+          "similarity": 0.281317
+        }
+      ]
+    },
+    {
+      "question": "Where do I report audio gaps while moving between bays?",
+      "role": "Employee",
+      "staffOnly": null,
+      "file": "network-wifi",
+      "page": 3,
+      "fact": "Radio Planning",
+      "answerable": true,
+      "relevant": ["1caae2570fd6c4ee37cbf0a11507f87f5628513810aaee648b198eaf9b209720:3:730:1385"],
+      "ms": 15.4,
+      "unauthorized": 0,
+      "hits": [
+        {
+          "file": "network-wifi",
+          "page": 3,
+          "chunk": "1caae2570fd6c4ee37cbf0a11507f87f5628513810aaee648b198eaf9b209720:3:0:880",
+          "similarity": 0.380132
+        },
+        {
+          "file": "network-wifi",
+          "page": 3,
+          "chunk": "1caae2570fd6c4ee37cbf0a11507f87f5628513810aaee648b198eaf9b209720:3:730:1385",
+          "similarity": 0.344213
+        },
+        {
+          "file": "network-wifi",
+          "page": 2,
+          "chunk": "1caae2570fd6c4ee37cbf0a11507f87f5628513810aaee648b198eaf9b209720:2:803:1338",
+          "similarity": 0.205386
+        },
+        {
+          "file": "network-wifi",
+          "page": 1,
+          "chunk": "1caae2570fd6c4ee37cbf0a11507f87f5628513810aaee648b198eaf9b209720:1:752:1262",
+          "similarity": 0.190567
+        },
+        {
+          "file": "software-hardware",
+          "page": 2,
+          "chunk": "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:2:762:1406",
+          "similarity": 0.166755
+        }
+      ]
+    },
+    {
+      "question": "How can I refresh a stale compliance receipt?",
+      "role": "Employee",
+      "staffOnly": null,
+      "file": "vpn-connectivity",
+      "page": 2,
+      "fact": "Compliance",
+      "answerable": true,
+      "relevant": [
+        "2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:2:0:891",
+        "2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:2:741:1406"
+      ],
+      "ms": 15.52,
+      "unauthorized": 0,
+      "hits": [
+        {
+          "file": "vpn-connectivity",
+          "page": 2,
+          "chunk": "2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:2:0:891",
+          "similarity": 0.417001
+        },
+        {
+          "file": "email-outlook",
+          "page": 1,
+          "chunk": "db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:1:745:1383",
+          "similarity": 0.392281
+        },
+        {
+          "file": "vpn-connectivity",
+          "page": 2,
+          "chunk": "2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:2:741:1406",
+          "similarity": 0.386498
+        },
+        {
+          "file": "email-outlook",
+          "page": 3,
+          "chunk": "db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:3:708:1400",
+          "similarity": 0.361774
+        },
+        {
+          "file": "account-password-recovery",
+          "page": 2,
+          "chunk": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:2:746:1441",
+          "similarity": 0.330143
+        }
+      ]
+    },
+    {
+      "question": "Which form grants Roster Reader after a transfer?",
+      "role": "Employee",
+      "staffOnly": null,
+      "file": "vpn-connectivity",
+      "page": 3,
+      "fact": "RA-18",
+      "answerable": true,
+      "relevant": [
+        "2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:3:0:924",
+        "2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:3:774:1456"
+      ],
+      "ms": 15.64,
+      "unauthorized": 0,
+      "hits": [
+        {
+          "file": "email-outlook",
+          "page": 3,
+          "chunk": "db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:3:0:858",
+          "similarity": 0.450969
+        },
+        {
+          "file": "email-outlook",
+          "page": 3,
+          "chunk": "db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:3:708:1400",
+          "similarity": 0.347313
+        },
+        {
+          "file": "account-password-recovery",
+          "page": 3,
+          "chunk": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:3:0:841",
+          "similarity": 0.3269
+        },
+        {
+          "file": "account-password-recovery",
+          "page": 3,
+          "chunk": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:3:691:1445",
+          "similarity": 0.314557
+        },
+        {
+          "file": "account-password-recovery",
+          "page": 1,
+          "chunk": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:1:0:929",
+          "similarity": 0.314284
+        }
+      ]
+    },
+    {
+      "question": "What minimum password length is required?",
+      "role": "Employee",
+      "staffOnly": null,
+      "file": "account-password-recovery",
+      "page": 1,
+      "fact": "16 characters",
+      "answerable": true,
+      "relevant": [
+        "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:1:0:929",
+        "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:1:779:1394"
+      ],
+      "ms": 16.51,
+      "unauthorized": 0,
+      "hits": [
+        {
+          "file": "account-password-recovery",
+          "page": 1,
+          "chunk": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:1:779:1394",
+          "similarity": 0.391856
+        },
+        {
+          "file": "account-password-recovery",
+          "page": 1,
+          "chunk": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:1:0:929",
+          "similarity": 0.363325
+        },
+        {
+          "file": "account-password-recovery",
+          "page": 2,
+          "chunk": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:2:0:896",
+          "similarity": 0.299536
+        },
+        {
+          "file": "software-hardware",
+          "page": 3,
+          "chunk": "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:3:782:1514",
+          "similarity": 0.188568
+        },
+        {
+          "file": "vpn-connectivity",
+          "page": 1,
+          "chunk": "2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:1:844:1352",
+          "similarity": 0.185375
+        }
+      ]
+    },
+    {
+      "question": "How long does an account lockout last?",
+      "role": "Employee",
+      "staffOnly": null,
+      "file": "account-password-recovery",
+      "page": 2,
+      "fact": "20 minutes",
+      "answerable": true,
+      "relevant": [
+        "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:2:0:896",
+        "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:2:746:1441"
+      ],
+      "ms": 14.93,
+      "unauthorized": 0,
+      "hits": [
+        {
+          "file": "account-password-recovery",
+          "page": 2,
+          "chunk": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:2:0:896",
+          "similarity": 0.410344
+        },
+        {
+          "file": "account-password-recovery",
+          "page": 1,
+          "chunk": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:1:0:929",
+          "similarity": 0.33155
+        },
+        {
+          "file": "account-password-recovery",
+          "page": 2,
+          "chunk": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:2:746:1441",
+          "similarity": 0.283554
+        },
+        {
+          "file": "account-password-recovery",
+          "page": 1,
+          "chunk": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:1:779:1394",
+          "similarity": 0.24326
+        },
+        {
+          "file": "account-password-recovery",
+          "page": 3,
+          "chunk": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:3:0:841",
+          "similarity": 0.23702
+        }
+      ]
+    },
+    {
+      "question": "What subject should I use to check Outlook delivery?",
+      "role": "Employee",
+      "staffOnly": null,
+      "file": "email-outlook",
+      "page": 1,
+      "fact": "Finch Check",
+      "answerable": true,
+      "relevant": [
+        "db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:1:0:895",
+        "db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:1:745:1383"
+      ],
+      "ms": 15.33,
+      "unauthorized": 0,
+      "hits": [
+        {
+          "file": "email-outlook",
+          "page": 1,
+          "chunk": "db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:1:0:895",
+          "similarity": 0.430766
+        },
+        {
+          "file": "email-outlook",
+          "page": 2,
+          "chunk": "db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:2:0:943",
+          "similarity": 0.348043
+        },
+        {
+          "file": "email-outlook",
+          "page": 2,
+          "chunk": "db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:2:793:1432",
+          "similarity": 0.315168
+        },
+        {
+          "file": "email-outlook",
+          "page": 1,
+          "chunk": "db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:1:745:1383",
+          "similarity": 0.277336
+        },
+        {
+          "file": "email-outlook",
+          "page": 3,
+          "chunk": "db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:3:0:858",
+          "similarity": 0.26833
+        }
+      ]
+    },
+    {
+      "question": "What form grants shared mailbox sender access?",
+      "role": "Employee",
+      "staffOnly": null,
+      "file": "email-outlook",
+      "page": 3,
+      "fact": "ML-6",
+      "answerable": true,
+      "relevant": [
+        "db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:3:0:858",
+        "db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:3:708:1400"
+      ],
+      "ms": 15.69,
+      "unauthorized": 0,
+      "hits": [
+        {
+          "file": "email-outlook",
+          "page": 3,
+          "chunk": "db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:3:0:858",
+          "similarity": 0.524164
+        },
+        {
+          "file": "email-outlook",
+          "page": 3,
+          "chunk": "db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:3:708:1400",
+          "similarity": 0.492951
+        },
+        {
+          "file": "email-outlook",
+          "page": 2,
+          "chunk": "db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:2:793:1432",
+          "similarity": 0.300856
+        },
+        {
+          "file": "email-outlook",
+          "page": 2,
+          "chunk": "db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:2:0:943",
+          "similarity": 0.236678
+        },
+        {
+          "file": "email-outlook",
+          "page": 1,
+          "chunk": "db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:1:745:1383",
+          "similarity": 0.175881
+        }
+      ]
+    },
+    {
+      "question": "What does LTW-S16 mean for installation?",
+      "role": "Employee",
+      "staffOnly": null,
+      "file": "software-hardware",
+      "page": 1,
+      "fact": "license pool",
+      "answerable": true,
+      "relevant": [
+        "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:1:0:988",
+        "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:1:838:1457"
+      ],
+      "ms": 17.32,
+      "unauthorized": 0,
+      "hits": [
+        {
+          "file": "software-hardware",
+          "page": 1,
+          "chunk": "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:1:838:1457",
+          "similarity": 0.589655
+        },
+        {
+          "file": "software-hardware",
+          "page": 1,
+          "chunk": "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:1:0:988",
+          "similarity": 0.456502
+        },
+        {
+          "file": "vpn-connectivity",
+          "page": 2,
+          "chunk": "2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:2:741:1406",
+          "similarity": 0.351919
+        },
+        {
+          "file": "software-hardware",
+          "page": 3,
+          "chunk": "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:3:782:1514",
+          "similarity": 0.284731
+        },
+        {
+          "file": "network-wifi",
+          "page": 1,
+          "chunk": "1caae2570fd6c4ee37cbf0a11507f87f5628513810aaee648b198eaf9b209720:1:752:1262",
+          "similarity": 0.253995
+        }
+      ]
+    },
+    {
+      "question": "How can I replace a faulty dock?",
+      "role": "Employee",
+      "staffOnly": null,
+      "file": "software-hardware",
+      "page": 2,
+      "fact": "Birch Swap",
+      "answerable": true,
+      "relevant": ["ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:2:762:1406"],
+      "ms": 19.06,
+      "unauthorized": 0,
+      "hits": [
+        {
+          "file": "software-hardware",
+          "page": 2,
+          "chunk": "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:2:762:1406",
+          "similarity": 0.434262
+        },
+        {
+          "file": "software-hardware",
+          "page": 2,
+          "chunk": "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:2:0:912",
+          "similarity": 0.378758
+        },
+        {
+          "file": "software-hardware",
+          "page": 3,
+          "chunk": "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:3:0:932",
+          "similarity": 0.220055
+        },
+        {
+          "file": "account-password-recovery",
+          "page": 3,
+          "chunk": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:3:0:841",
+          "similarity": 0.199881
+        },
+        {
+          "file": "vpn-connectivity",
+          "page": 1,
+          "chunk": "2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:1:0:994",
+          "similarity": 0.1891
+        }
+      ]
+    },
+    {
+      "question": "What is the annual Larkspur travel allowance?",
+      "role": "Employee",
+      "staffOnly": null,
+      "file": null,
+      "page": null,
+      "fact": null,
+      "answerable": false,
+      "relevant": [],
+      "ms": 18.39,
+      "unauthorized": 0,
+      "hits": [
+        {
+          "file": "vpn-connectivity",
+          "page": 3,
+          "chunk": "2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:3:0:924",
+          "similarity": 0.333729
+        },
+        {
+          "file": "account-password-recovery",
+          "page": 1,
+          "chunk": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:1:779:1394",
+          "similarity": 0.330343
+        },
+        {
+          "file": "network-wifi",
+          "page": 1,
+          "chunk": "1caae2570fd6c4ee37cbf0a11507f87f5628513810aaee648b198eaf9b209720:1:0:902",
+          "similarity": 0.318377
+        },
+        {
+          "file": "vpn-connectivity",
+          "page": 1,
+          "chunk": "2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:1:0:994",
+          "similarity": 0.316351
+        },
+        {
+          "file": "account-password-recovery",
+          "page": 1,
+          "chunk": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:1:0:929",
+          "similarity": 0.311931
+        }
+      ]
+    },
+    {
+      "question": "Which cafeteria offers free lunch on Fridays?",
+      "role": "Employee",
+      "staffOnly": null,
+      "file": null,
+      "page": null,
+      "fact": null,
+      "answerable": false,
+      "relevant": [],
+      "ms": 39.25,
+      "unauthorized": 0,
+      "hits": [
+        {
+          "file": "email-outlook",
+          "page": 3,
+          "chunk": "db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:3:0:858",
+          "similarity": 0.180887
+        },
+        {
+          "file": "network-wifi",
+          "page": 1,
+          "chunk": "1caae2570fd6c4ee37cbf0a11507f87f5628513810aaee648b198eaf9b209720:1:0:902",
+          "similarity": 0.164985
+        },
+        {
+          "file": "account-password-recovery",
+          "page": 1,
+          "chunk": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:1:0:929",
+          "similarity": 0.156545
+        },
+        {
+          "file": "network-wifi",
+          "page": 3,
+          "chunk": "1caae2570fd6c4ee37cbf0a11507f87f5628513810aaee648b198eaf9b209720:3:0:880",
+          "similarity": 0.152456
+        },
+        {
+          "file": "account-password-recovery",
+          "page": 3,
+          "chunk": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:3:0:841",
+          "similarity": 0.139711
+        }
+      ]
+    },
+    {
+      "question": "Who won the World Cup in 1998?",
+      "role": "Employee",
+      "staffOnly": null,
+      "file": null,
+      "page": null,
+      "fact": null,
+      "answerable": false,
+      "relevant": [],
+      "ms": 45.84,
+      "unauthorized": 0,
+      "hits": [
+        {
+          "file": "vpn-connectivity",
+          "page": 1,
+          "chunk": "2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:1:844:1352",
+          "similarity": 0.066777
+        },
+        {
+          "file": "account-password-recovery",
+          "page": 2,
+          "chunk": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:2:746:1441",
+          "similarity": 0.045848
+        },
+        {
+          "file": "software-hardware",
+          "page": 3,
+          "chunk": "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:3:782:1514",
+          "similarity": 0.0447
+        },
+        {
+          "file": "network-wifi",
+          "page": 2,
+          "chunk": "1caae2570fd6c4ee37cbf0a11507f87f5628513810aaee648b198eaf9b209720:2:803:1338",
+          "similarity": 0.039166
+        },
+        {
+          "file": "vpn-connectivity",
+          "page": 2,
+          "chunk": "2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:2:741:1406",
+          "similarity": 0.032119
+        }
+      ]
+    },
+    {
+      "question": "How do I bake a lemon cake?",
+      "role": "Employee",
+      "staffOnly": null,
+      "file": null,
+      "page": null,
+      "fact": null,
+      "answerable": false,
+      "relevant": [],
+      "ms": 24.03,
+      "unauthorized": 0,
+      "hits": [
+        {
+          "file": "software-hardware",
+          "page": 1,
+          "chunk": "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:1:0:988",
+          "similarity": 0.059431
+        },
+        {
+          "file": "email-outlook",
+          "page": 3,
+          "chunk": "db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:3:0:858",
+          "similarity": 0.058777
+        },
+        {
+          "file": "account-password-recovery",
+          "page": 3,
+          "chunk": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:3:691:1445",
+          "similarity": 0.05041
+        },
+        {
+          "file": "network-wifi",
+          "page": 1,
+          "chunk": "1caae2570fd6c4ee37cbf0a11507f87f5628513810aaee648b198eaf9b209720:1:752:1262",
+          "similarity": 0.046499
+        },
+        {
+          "file": "network-wifi",
+          "page": 1,
+          "chunk": "1caae2570fd6c4ee37cbf0a11507f87f5628513810aaee648b198eaf9b209720:1:0:902",
+          "similarity": 0.045407
+        }
+      ]
+    },
+    {
+      "question": "What is Larkspur's VPN reimbursement amount?",
+      "role": "Employee",
+      "staffOnly": null,
+      "file": null,
+      "page": null,
+      "fact": null,
+      "answerable": false,
+      "relevant": [],
+      "ms": 19.72,
+      "unauthorized": 0,
+      "hits": [
+        {
+          "file": "vpn-connectivity",
+          "page": 3,
+          "chunk": "2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:3:0:924",
+          "similarity": 0.454143
+        },
+        {
+          "file": "vpn-connectivity",
+          "page": 1,
+          "chunk": "2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:1:0:994",
+          "similarity": 0.428924
+        },
+        {
+          "file": "vpn-connectivity",
+          "page": 2,
+          "chunk": "2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:2:0:891",
+          "similarity": 0.421353
+        },
+        {
+          "file": "vpn-connectivity",
+          "page": 3,
+          "chunk": "2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:3:774:1456",
+          "similarity": 0.406227
+        },
+        {
+          "file": "network-wifi",
+          "page": 1,
+          "chunk": "1caae2570fd6c4ee37cbf0a11507f87f5628513810aaee648b198eaf9b209720:1:0:902",
+          "similarity": 0.37616
+        }
+      ]
+    },
+    {
+      "question": "Who approves a Willow Loan extension?",
+      "role": "Employee",
+      "staffOnly": "software-hardware",
+      "file": null,
+      "page": null,
+      "fact": null,
+      "answerable": false,
+      "relevant": [],
+      "ms": 20.52,
+      "unauthorized": 0,
+      "hits": [
+        {
+          "file": "email-outlook",
+          "page": 3,
+          "chunk": "db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:3:0:858",
+          "similarity": 0.219362
+        },
+        {
+          "file": "account-password-recovery",
+          "page": 1,
+          "chunk": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:1:779:1394",
+          "similarity": 0.218572
+        },
+        {
+          "file": "vpn-connectivity",
+          "page": 2,
+          "chunk": "2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:2:741:1406",
+          "similarity": 0.203456
+        },
+        {
+          "file": "account-password-recovery",
+          "page": 1,
+          "chunk": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:1:0:929",
+          "similarity": 0.201483
+        },
+        {
+          "file": "account-password-recovery",
+          "page": 3,
+          "chunk": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:3:0:841",
+          "similarity": 0.200389
+        }
+      ]
+    },
+    {
+      "question": "Who approves a Willow Loan extension?",
+      "role": "Support Agent",
+      "staffOnly": "software-hardware",
+      "file": "software-hardware",
+      "page": 3,
+      "fact": "depot manager",
+      "answerable": true,
+      "relevant": ["ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:3:782:1514"],
+      "ms": 18.0,
+      "unauthorized": 0,
+      "hits": [
+        {
+          "file": "software-hardware",
+          "page": 3,
+          "chunk": "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:3:782:1514",
+          "similarity": 0.443597
+        },
+        {
+          "file": "software-hardware",
+          "page": 3,
+          "chunk": "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:3:0:932",
+          "similarity": 0.28472
+        },
+        {
+          "file": "email-outlook",
+          "page": 3,
+          "chunk": "db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:3:0:858",
+          "similarity": 0.219362
+        },
+        {
+          "file": "account-password-recovery",
+          "page": 1,
+          "chunk": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:1:779:1394",
+          "similarity": 0.218572
+        },
+        {
+          "file": "vpn-connectivity",
+          "page": 2,
+          "chunk": "2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:2:741:1406",
+          "similarity": 0.203456
+        }
+      ]
+    }
+  ]
+}

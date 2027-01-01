@@ -1,0 +1,41 @@
+.ragBox {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.ragBox > .btn {
+  justify-self: start;
+}
+.ragBox strong {
+  color: var(--color-navy);
+}
+.ragTest .kbButtons {
+  justify-content: start;
+}
+.ragTest summary {
+  cursor: pointer;
+  color: var(--color-accent);
+  margin-top: 6px;
+}
+dialog.guide:has(.ragTest) {
+  width: min(740px, calc(100vw - 26px));
+}
+.ragControls {
+  display: flex;
+  align-items: start;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ragControls .ragBox {
+  max-width: 100%;
+}
+.kbRow .ragLabel {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+}
+.ragTest select {
+  max-width: 100%;
+}

@@ -26,7 +26,9 @@ export function protectWrites(req, res, next) {
   if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
     if (req.get('origin') !== env.origin || req.get('x-resolveai') !== '1')
       throw new HttpError(403, 'Request origin or security header rejected.')
-    if (!req.is('application/json')) throw new HttpError(415, 'Send a JSON request.')
+    const upload =
+      req.method === 'POST' && req.baseUrl === '/api/documents' && req.is('multipart/form-data')
+    if (!upload && !req.is('application/json')) throw new HttpError(415, 'Send a JSON request.')
   }
   next()
 }

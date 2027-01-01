@@ -3,6 +3,10 @@ import cookieParser from 'cookie-parser'
 import { protectWrites } from './middleware/session.js'
 import { auth } from './routes/auth.js'
 import { users } from './routes/users.js'
+import { tickets } from './routes/tickets.js'
+import { documents } from './routes/documents.js'
+import { rag } from './routes/rag.js'
+import { ai } from './routes/ai.js'
 import cors from 'cors'
 import helmet from 'helmet'
 import morgan from 'morgan'
@@ -19,7 +23,15 @@ app.use(
 if (env.development) app.use(morgan(':method :status :response-time ms'))
 app.use(express.json({ limit: '100kb' }))
 app.use('/api/health', health)
-app.use(['/api/auth', '/api/users'], cookieParser(), protectWrites)
+app.use(
+  ['/api/auth', '/api/users', '/api/tickets', '/api/ai', '/api/documents', '/api/rag'],
+  cookieParser(),
+  protectWrites,
+)
+app.use('/api/rag', rag)
+app.use('/api/documents', documents)
+app.use('/api/ai', ai)
+app.use('/api/tickets', tickets)
 app.use('/api/auth', auth)
 app.use('/api/users', users)
 app.use(notFound, handleError)

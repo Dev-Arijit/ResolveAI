@@ -5,6 +5,9 @@ const port = Number(process.env.PORT || 4000)
 if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Invalid PORT')
 
 export const env = {
+  aiUrl: process.env.AI_SERVICE_URL || 'http://127.0.0.1:8000',
+  aiToken: process.env.AI_SERVICE_TOKEN?.trim(),
+  aiTimeout: Number(process.env.AI_SERVICE_TIMEOUT_SECONDS || 35),
   secret: process.env.JWT_SECRET?.trim(),
   production: process.env.NODE_ENV === 'production',
   port,

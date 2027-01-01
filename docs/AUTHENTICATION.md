@@ -26,11 +26,11 @@ Sign in at /login, open User Management and select Create user. Choose Employee 
 
 Authentication answers “Who is making this request?” Authorization answers “May that person perform this action?” Missing or expired credentials return 401. An authenticated employee requesting the user list gets 403. Hiding the link in React improves navigation. Express enforces the decision even for a direct HTTP request.
 
-| Role          | Working access                               | Planned workspace links                          |
-| ------------- | -------------------------------------------- | ------------------------------------------------ |
-| Employee      | Overview, profile, password                  | AI Support, My Tickets, Settings                 |
-| Support Agent | Overview, profile, password                  | Assigned Tickets, All Tickets, Knowledge Base    |
-| Administrator | Overview, profile, password, User Management | All Tickets, Knowledge Base, Analytics, Settings |
+| Role          | Working access                                                                    | Planned workspace links   |
+| ------------- | --------------------------------------------------------------------------------- | ------------------------- |
+| Employee      | Overview, profile, password, Settings, My Tickets                                 | AI Support                |
+| Support Agent | Overview, profile, password, My Tickets, Assigned Tickets, Support Queue          | Knowledge Base            |
+| Administrator | Overview, profile, password, Settings, User Management, My Tickets, Support Queue | Knowledge Base, Analytics |
 
 The administrator API accepts only Employee and Support Agent as new roles and filters updates to those two existing roles. This protects every administrator, including the last active one. No account deletion endpoint exists.
 
@@ -41,6 +41,8 @@ A browser can attach cookies automatically, so a malicious website might try to 
 The host-only cookie uses HttpOnly, SameSite=Strict and path /. Local HTTP uses the same localhost hostname across ports. Cookies are shared across ports on that host. In production use NODE_ENV=production, HTTPS on the same site for both apps and an exact HTTPS CLIENT_ORIGIN. Production sets Secure and the __Host- prefix. The API listens on localhost, so a production reverse proxy would terminate TLS. Review proxy and rate-limit configuration before deploying. HttpOnly restricts script access to cookie contents. An injected script could still issue requests, so XSS prevention remains important.
 
 ## API reference
+
+[Ticket management](TICKET_MANAGEMENT.md) describes the additional authenticated ticket endpoints and per-request permissions.
 
 Paths include the /api prefix. Success uses `{success:true,data:...}`. Failure uses `{success:false,error:{message:...}}`. Writes require the headers described above. Send an empty JSON object on logout.
 

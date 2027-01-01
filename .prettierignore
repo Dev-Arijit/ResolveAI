@@ -2,4 +2,6 @@ package-lock.json
 dist
 .npm-cache
 .browser-test
-
+ai-service/.venv
+ai-service/.pytest_cache
+ai-service/data

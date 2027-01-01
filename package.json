@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "dev:ai": "ai-service\\.venv\\Scripts\\python.exe ai-service/run.py",
+    "dev:all": "concurrently -n mern,ai \"npm run dev\" \"npm run dev:ai\"",
+    "test:ai": "ai-service\\.venv\\Scripts\\python.exe -m pytest -q ai-service/tests",
     "admin:create": "npm run admin:create -w backend",
     "dev": "concurrently -k -n api,web \"npm run dev -w backend\" \"npm run dev -w frontend\"",
     "build": "npm run build -w frontend",

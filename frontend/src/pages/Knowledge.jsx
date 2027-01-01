@@ -33,6 +33,7 @@ import {
   Panel,
 } from '../components/WorkspaceUI'
 import { api, message } from '../services/api'
+import { Playground, IndexAction } from '../components/Rag'
 import '../knowledge.css'
 
 const date = (s) =>
@@ -144,17 +145,29 @@ function Editor({ doc, mode, close, done, settings }) {
         form.append('file', file)
         setBusy('Uploading PDF…')
         const res = await api.post(url + (retry ? '/retry' : ''), form, {
-          timeout: ((settings?.timeout || 120) + 45) * 1000,
+          timeout: ((settings?.timeout || 120) + 235) * 1000,
           onUploadProgress: (event) => {
             if (event.total && event.loaded === event.total) setBusy('Processing document…')
           },
         })
         if (input.current)
-          done('Document ready · ' + res.data.data.chunkCount + ' text chunks prepared.')
+          done(
+            'Document ready · ' +
+              res.data.data.chunkCount +
+              ' text chunks prepared. Index status · ' +
+              (res.data.data.indexStatus || 'Not Indexed'),
+          )
       } else {
         setBusy('Saving…')
-        if (remove) await api.delete(url, { data: {} })
-        else await api.patch(url, Object.fromEntries(form))
+        if (remove) {
+          const deletion = await api.delete(url, { data: {} })
+          if (!deletion.data.data.vectorsRemoved) {
+            done(
+              'Document removed. Vector cleanup unavailable. Its content is excluded from search.',
+            )
+            return
+          }
+        } else await api.patch(url, Object.fromEntries(form))
         done(remove ? 'Document and chunks deleted.' : 'Document updated.')
       }
     } catch (error) {
@@ -360,6 +373,7 @@ function Details({ id, close, admin, edit }) {
               </button>
             </div>
           )}
+          {admin && d.status === READY && <IndexAction doc={d} />}
           {d.status === READY && <Chunks id={id} />}
         </div>
       )}
@@ -406,6 +420,12 @@ export default function Knowledge() {
           </button>
         )}
       </PageHeader>
+      {admin && (
+        <div className="ragControls">
+          <Playground />
+          <IndexAction />
+        </div>
+      )}
       {notice && (
         <p role="status" className="notice">
           {notice}
@@ -477,7 +497,16 @@ export default function Knowledge() {
                       {d.pageCount ? d.pageCount + ' pp · ' + d.chunkCount + ' chunks' : '—'}
                     </span>
                     <span>{d.visibility}</span>
-                    <State doc={d} />
+                    <span className="ragLabel">
+                      <State doc={d} />
+                      {d.status === READY && (
+                        <span>
+                          {d.indexStatus === 'Failed'
+                            ? 'Index failed'
+                            : d.indexStatus || 'Not Indexed'}
+                        </span>
+                      )}
+                    </span>
                     <span>
                       {d.uploadedBy?.fullName}
                       <small>{date(d.createdAt)}</small>

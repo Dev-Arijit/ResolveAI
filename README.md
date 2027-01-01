@@ -2,7 +2,34 @@
 
 ResolveAI is an IT support workspace for employees, support agents and administrators.
 
-**Phase 2** delivers employee registration, cookie sessions, role-specific navigation, profile and password updates, and administrator user management. The signed-in overview includes the Phase 1 health check, workspace guide and feature previews. Ticketing, analytics, workspace settings, knowledge publishing and AI support are planned.
+**Phase 7** adds [local vector search and grounded answers](docs/RAG_IMPLEMENTATION.md). From an existing Phase 6 installation run the following commands once before starting the servers.
+
+```powershell
+.\ai-service\.venv\Scripts\python.exe -m pip install -r ai-service/requirements.txt
+.\ai-service\.venv\Scripts\python.exe ai-service/download_model.py
+```
+
+Start MongoDB and run `npm.cmd run dev:all`. Sign in as Administrator and open Knowledge Base → Index pending documents → RAG Playground. Semantic search runs locally. RAG answer sends approved context and the question to Gemini. See the [evaluation report](docs/rag-evaluation.json). Employee chat remains a preview.
+
+**Phase 6** adds the [Knowledge Base](docs/KNOWLEDGE_BASE.md). Administrators can upload, manage and inspect text PDFs. Support agents can read prepared guides. Use the [five fictional sample PDFs](docs/sample-knowledge/) to test processing. Keep the originals separately.
+
+If upgrading from Phase 5, run these commands from the root with MongoDB running and the existing paired server configuration. A new install also needs the [Python setup](ai-service/README.md).
+
+```powershell
+npm.cmd ci
+.\ai-service\.venv\Scripts\python.exe -m pip install -r ai-service/requirements.txt
+npm.cmd run dev:all
+```
+
+**Phase 5** adds an optional [Python AI service](ai-service/README.md). Administrators can open Settings to check connectivity and deliberately test Gemini with a synthetic Wi-Fi issue. Only the test uses Gemini quota. See the [AI foundation guide](docs/AI_FOUNDATION.md).
+
+**Phase 4** delivers ticket submission, assignment, triage, public conversations, internal support notes, resolution, reopening and closure. Each role has a dashboard with live MongoDB ticket data. Registration, cookie sessions, profile and password updates and administrative access controls remain active. Check service health in the header or open Workspace guide from the sidebar.
+
+The administrator overview reads actual account totals and newest registrations. Employee troubleshooting tips are available locally. AI conversations and historical analytics remain previews. No sample records or invented ticket counts are included in the app.
+
+See the [ticket walkthrough, API reference and screenshots](docs/TICKET_MANAGEMENT.md) and the [design system](docs/DESIGN_SYSTEM.md).
+
+Use My Tickets to submit requests. Agents can claim work in Support Queue. Administrators can assign and reassign tickets. The database account needs permission to create the ticket collections and indexes. Tickets work independently of the AI service.
 
 ## Local setup on Windows
 
@@ -61,7 +88,7 @@ Restart after changing settings. Never put credentials in VITE_ variables or com
 - **frontend/** contains Vite, React, Tailwind, Inter, Lucide, React Router and Axios. The auth context restores sessions, pages render workflows and components share form controls.
 - **backend/** contains Express, Mongoose, configuration, middleware, validation, account services, routes, the administrator CLI and integration tests.
 - **shared/** defines role and status values used by both applications.
-- **ai-service/** is reserved for Python, FastAPI, Sentence Transformers, ChromaDB, LangChain and Gemini. No Python setup is needed.
+- **ai-service/** contains FastAPI, Gemini integration and mocked tests. After [setup](ai-service/README.md), use `npm.cmd run dev:all` for all three servers, `npm.cmd run dev:ai` for Python alone and `npm.cmd run test:ai` for Pytest. MongoDB runs separately.
 - **docs/** contains the [architecture](docs/ARCHITECTURE.md), [authentication walkthrough and API](docs/AUTHENTICATION.md) and [AI learning guide](docs/AI_LEARNING.md).
 
 ## Try the three roles
