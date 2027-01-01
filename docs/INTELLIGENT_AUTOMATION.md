@@ -170,7 +170,7 @@ Use the existing [Phase 8 settings](AI_ASSISTANT.md). No new runtime dependency 
 
 The single-tool maximum is fixed by design. A turn can use a planner and one downstream generation. Timeouts prevent late results being published but may not cancel provider work already underway. No billing changes are needed.
 
-**Guardrails** are checks that limit what can be proposed, disclosed and executed. Secret detection and redaction are incomplete. Only send authorized data to Gemini. Prompts cannot guarantee resistance to injection or accurate summaries. Natural language routing can miss unusual phrasing. Manual review remains essential. Phase 10 analytics, reporting dashboards, automatic assignment and autonomous mutations are outside this implementation.
+**Guardrails** are checks that limit what can be proposed, disclosed and executed. Secret detection and redaction are incomplete. Only send authorized data to Gemini. Prompts cannot guarantee resistance to injection or accurate summaries. Natural language routing can miss unusual phrasing. Manual review remains essential. [Phase 10 analytics](ANALYTICS.md) tracks usage. Automatic assignment and autonomous mutations are outside this implementation.
 
 ## Interview questions and answers
 

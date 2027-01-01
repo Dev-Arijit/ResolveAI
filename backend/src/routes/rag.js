@@ -1,4 +1,5 @@
 import { Router } from 'express'
+import { measure } from '../models/Usage.js'
 import { rateLimit } from 'express-rate-limit'
 import { z } from 'zod'
 import { ADMIN } from '../../../shared/roles.js'
@@ -50,6 +51,11 @@ rag.post('/index/:id', limit(15), async (req, res) => {
 for (const action of ['search', 'generate']) {
   rag.post('/' + action, limit(action === 'generate' ? 3 : 20), async (req, res) => {
     const input = question.parse(req.body)
-    send(res, await ask(req.user.role, input.question, action === 'generate'))
+    send(
+      res,
+      await measure(action === 'generate' ? 'Playground answer' : 'Semantic search', () =>
+        ask(req.user.role, input.question, action === 'generate'),
+      ),
+    )
   })
 }

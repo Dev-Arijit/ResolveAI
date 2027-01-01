@@ -39,4 +39,6 @@ const schema = new Schema(
   { timestamps: true },
 )
 schema.index({ owner: 1, lastMessageAt: -1, _id: -1 })
+schema.index({ createdAt: 1 })
+schema.index({ 'turns.createdAt': 1 })
 export const Conversation = mongoose.model('Conversation', schema)

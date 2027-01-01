@@ -168,6 +168,8 @@ export async function generate(user, filter, turns, question) {
       at: new Date(),
       outcome: 'completed',
       plannerMs: choice.latencyMs,
+      plannerUsage: choice.usage,
+      retrieved: result.sources.length,
     },
     answer,
     troubleshootingSteps,

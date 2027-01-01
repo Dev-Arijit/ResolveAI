@@ -1,6 +1,7 @@
 """Opt-in live zero-shot evaluation. Reference labels never enter the model input."""
 import argparse
 import asyncio
+from datetime import datetime, timezone
 import json
 from pathlib import Path
 from statistics import mean, median
@@ -39,6 +40,7 @@ async def main(limit):
     cases = json.loads((DOCS/"triage-cases.json").read_text(encoding="utf8"))
     service = GeminiService(load_settings())
     rows = []
+    print("Planned Gemini requests:", limit, flush=True)
     try:
         for i, case in enumerate(cases[:limit]):
             row = dict(case=i+1, expected=case["category"], referencePriority=case["priority"])
@@ -52,7 +54,7 @@ async def main(limit):
                 row.update(error=exc.code)
             row["ms"] = round((perf_counter()-start)*1000)
             rows.append(row)
-            report = dict(model=service.settings.gemini_model, metrics=metrics(rows), results=rows)
+            report = dict(model=service.settings.gemini_model, metrics=metrics(rows), results=rows,runAt=datetime.now(timezone.utc).isoformat())
             (DOCS/"triage-results.json").write_text(json.dumps(report, indent=2)+"\n", encoding="utf8")
             if row.get("error") in {"quota", "credentials", "missing_key", "model"}:
                 break
@@ -65,5 +67,5 @@ async def main(limit):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--limit", type=int, default=8, choices=range(1, 33))
+    parser.add_argument("--limit", type=int, default=8, choices=range(1, 41))
     asyncio.run(main(parser.parse_args().limit))

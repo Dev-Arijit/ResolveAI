@@ -1,0 +1,260 @@
+{
+  "version": "triage-10.1",
+  "model": "gemini-3.1-flash-lite",
+  "size": 40,
+  "sample": 8,
+  "config": {
+    "runAt": "Phase 9 archive · original timestamp unavailable",
+    "method": "Zero-shot"
+  },
+  "mode": "Saved live Gemini",
+  "status": "partial",
+  "metrics": {
+    "category": {
+      "labels": [
+        "Network and Connectivity",
+        "Hardware",
+        "Software",
+        "Account and Access",
+        "Email and Communication",
+        "Security",
+        "Database",
+        "Other"
+      ],
+      "cells": [
+        [1, 0, 0, 0, 0, 0, 0, 0],
+        [0, 1, 0, 0, 0, 0, 0, 0],
+        [0, 0, 1, 0, 0, 0, 0, 0],
+        [0, 0, 0, 1, 0, 0, 0, 0],
+        [0, 0, 0, 0, 1, 0, 0, 0],
+        [0, 0, 0, 0, 0, 1, 0, 0],
+        [0, 0, 0, 0, 0, 0, 1, 0],
+        [0, 0, 0, 0, 0, 0, 0, 1]
+      ],
+      "perClass": [
+        {
+          "label": "Network and Connectivity",
+          "n": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "label": "Hardware",
+          "n": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "label": "Software",
+          "n": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "label": "Account and Access",
+          "n": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "label": "Email and Communication",
+          "n": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "label": "Security",
+          "n": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "label": "Database",
+          "n": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "label": "Other",
+          "n": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      ],
+      "macro": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "accuracy": 1
+    },
+    "priority": {
+      "labels": ["Low", "Medium", "High", "Urgent"],
+      "cells": [
+        [1, 0, 0, 0],
+        [2, 1, 0, 0],
+        [0, 0, 2, 0],
+        [0, 0, 0, 2]
+      ],
+      "perClass": [
+        {
+          "label": "Low",
+          "n": 1,
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "f1": 0.5
+        },
+        {
+          "label": "Medium",
+          "n": 3,
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5
+        },
+        {
+          "label": "High",
+          "n": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "label": "Urgent",
+          "n": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      ],
+      "macro": {
+        "precision": 0.8333333333333334,
+        "recall": 0.8333333333333334,
+        "f1": 0.75
+      },
+      "accuracy": 0.75
+    },
+    "under": 2,
+    "over": 0,
+    "critical": [],
+    "invalid": 0,
+    "attempts": 8
+  },
+  "rows": [
+    {
+      "case": 1,
+      "expected": "Network and Connectivity",
+      "referencePriority": "Medium",
+      "category": "Network and Connectivity",
+      "priority": "Medium",
+      "clarify": true,
+      "categoryReason": "The issue specifically involves VPN network authentication and connectivity.",
+      "priorityReason": "One user is affected and their ability to work is partially impacted, but they can still work via the browser.",
+      "ms": 2387,
+      "question": "My home VPN times out on sign-in. I can still work in the browser.",
+      "reason": "Individual productivity loss"
+    },
+    {
+      "case": 2,
+      "expected": "Hardware",
+      "referencePriority": "Low",
+      "category": "Hardware",
+      "priority": "Low",
+      "clarify": false,
+      "categoryReason": "The issue involves physical computer peripheral equipment.",
+      "priorityReason": "The device is a spare and the squeaking does not prevent its primary function.",
+      "ms": 1001,
+      "question": "The hinge on my spare monitor stand squeaks but works fine.",
+      "reason": "Cosmetic issue"
+    },
+    {
+      "case": 3,
+      "expected": "Software",
+      "referencePriority": "High",
+      "category": "Software",
+      "priority": "High",
+      "clarify": false,
+      "categoryReason": "The issue involves an application failure preventing access to software functionality.",
+      "priorityReason": "Multiple users are affected and their primary work task is currently blocked.",
+      "ms": 964,
+      "question": "The reporting app crashes for all six analysts and blocks today's reporting.",
+      "reason": "Team blocked"
+    },
+    {
+      "case": 4,
+      "expected": "Account and Access",
+      "referencePriority": "Medium",
+      "category": "Account and Access",
+      "priority": "Low",
+      "clarify": false,
+      "categoryReason": "The issue involves authentication and site access.",
+      "priorityReason": "User reports that main work is unaffected, representing minor inconvenience.",
+      "ms": 2084,
+      "question": "I cannot sign in to the training site but my main work continues.",
+      "reason": "One login affected"
+    },
+    {
+      "case": 5,
+      "expected": "Email and Communication",
+      "referencePriority": "Urgent",
+      "category": "Email and Communication",
+      "priority": "Urgent",
+      "clarify": false,
+      "categoryReason": "The issue involves the primary email communication infrastructure.",
+      "priorityReason": "A total service outage affecting all employees and blocking customer communication constitutes a major business disruption.",
+      "ms": 973,
+      "question": "All company email is down. Customer communication has halted.",
+      "reason": "Service outage"
+    },
+    {
+      "case": 6,
+      "expected": "Security",
+      "referencePriority": "Urgent",
+      "category": "Security",
+      "priority": "Urgent",
+      "clarify": false,
+      "categoryReason": "The issue involves potential unauthorized access to credentials and account session integrity.",
+      "priorityReason": "Potential account compromise requires immediate investigation to prevent unauthorized system access or data exfiltration.",
+      "ms": 968,
+      "question": "I entered my company password on a suspected phishing site and now see unknown sessions.",
+      "reason": "Possible account compromise"
+    },
+    {
+      "case": 7,
+      "expected": "Database",
+      "referencePriority": "High",
+      "category": "Database",
+      "priority": "High",
+      "clarify": false,
+      "categoryReason": "The issue involves database connectivity and query performance specifically.",
+      "priorityReason": "Multiple users are blocked from performing their job duties during a critical morning window.",
+      "ms": 983,
+      "question": "The finance database query is timing out for three analysts every morning.",
+      "reason": "Multiple people affected"
+    },
+    {
+      "case": 8,
+      "expected": "Other",
+      "referencePriority": "Medium",
+      "category": "Other",
+      "priority": "Low",
+      "clarify": true,
+      "categoryReason": "The nature of the setup issue is undefined and could involve hardware, software, or external configuration.",
+      "priorityReason": "Performance is described as slowing the user down, which indicates minor inconvenience without a complete work stoppage.",
+      "ms": 979,
+      "question": "Something is wrong with my setup. It slows me down.",
+      "reason": "Vague individual problem"
+    }
+  ],
+  "definitions": "Rows are reference labels. Columns are predicted labels. Rates exclude failed calls.",
+  "limitation": "Small selected sample. Priority references reflect human judgment.",
+  "id": "classification",
+  "timestamp": "2027-01-01T07:02:52.549839+00:00"
+}

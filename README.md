@@ -2,6 +2,8 @@
 
 ResolveAI is an IT support workspace for employees, support agents and administrators.
 
+**Phase 10** adds [administrator analytics](docs/ANALYTICS.md) and an [AI Evaluation Lab](docs/AI_EVALUATION.md) with local retrieval, live paired answers, saved triage predictions and isolated safety checks.
+
 **Phase 9** adds [AI ticket analysis and controlled tools](docs/INTELLIGENT_AUTOMATION.md). Use Analyze issue on New ticket or ask AI Support to prepare a draft. Review and confirm before submission. See the [live evaluation subset](docs/triage-results.json).
 
 **Phase 8** adds [private AI Support conversations](docs/AI_ASSISTANT.md) for all three roles. Open AI Support to ask questions, inspect sources, rate replies and review a support ticket before submission.
@@ -29,7 +31,7 @@ npm.cmd run dev:all
 
 **Phase 4** delivers ticket submission, assignment, triage, public conversations, internal support notes, resolution, reopening and closure. Each role has a dashboard with live MongoDB ticket data. Registration, cookie sessions, profile and password updates and administrative access controls remain active. Check service health in the header or open Workspace guide from the sidebar.
 
-The administrator overview reads actual account totals and newest registrations. Employee troubleshooting tips are available locally. Historical analytics remains a preview. No sample records or invented ticket counts are included in the app.
+The administrator overview reads actual account totals and newest registrations. Employee troubleshooting tips are available locally. Administrators can open [Analytics](docs/ANALYTICS.md) for operational metrics and the [AI Evaluation Lab](docs/AI_EVALUATION.md) for reproducible offline reports. No sample records or invented ticket counts are included in the app.
 
 See the [ticket walkthrough, API reference and screenshots](docs/TICKET_MANAGEMENT.md) and the [design system](docs/DESIGN_SYSTEM.md).
 

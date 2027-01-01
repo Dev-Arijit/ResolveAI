@@ -7,7 +7,12 @@ const schema = new mongoose.Schema(
     owner: { type: mongoose.Schema.Types.ObjectId, required: true },
     conversationId: mongoose.Schema.Types.ObjectId,
     action: { type: String, enum: ['analysis', 'create_ticket'], required: true },
-    state: { type: String, enum: ['pending', 'executing', 'completed'], default: 'pending' },
+    state: {
+      type: String,
+      enum: ['pending', 'executing', 'completed', 'edited'],
+      default: 'pending',
+    },
+    activityId: { type: String, default: randomUUID },
     expiresAt: { type: Date, required: true, index: { expires: 0 } },
     digest: String,
     requestId: String,

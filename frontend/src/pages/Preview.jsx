@@ -1,6 +1,7 @@
 import { KeyRound, UserRound } from 'lucide-react'
 import { Panel, PageHeader, Shortcut } from '../components/WorkspaceUI'
-import { Reports } from './Overview'
+import { lazy, Suspense } from 'react'
+const Analytics = lazy(() => import('./Analytics'))
 import Assistant from './Assistant'
 import Knowledge from './Knowledge'
 import { VectorStatus } from '../components/Rag'
@@ -38,10 +39,9 @@ export default function Preview({ item }) {
         )}
       </>
     )
-  return (
-    <>
-      <PageHeader title={item.title} description={item.detail} />
-      <Reports />
-    </>
-  )
+  return user.role === ADMIN && item.path === '/analytics' ? (
+    <Suspense fallback={<p>Loading analytics…</p>}>
+      <Analytics />
+    </Suspense>
+  ) : null
 }

@@ -6,6 +6,7 @@ import { users } from './routes/users.js'
 import { tickets } from './routes/tickets.js'
 import { documents } from './routes/documents.js'
 import { rag } from './routes/rag.js'
+import { analytics } from './routes/analytics.js'
 import { automation } from './routes/automation.js'
 import { conversations } from './routes/conversations.js'
 import { ai } from './routes/ai.js'
@@ -34,12 +35,14 @@ app.use(
     '/api/documents',
     '/api/rag',
     '/api/automation',
+    '/api/analytics',
     '/api/conversations',
   ],
   cookieParser(),
   protectWrites,
 )
 app.use('/api/rag', rag)
+app.use('/api/analytics', analytics)
 app.use('/api/automation', automation)
 app.use('/api/conversations', conversations)
 app.use('/api/documents', documents)

@@ -1,0 +1,635 @@
+{
+  "version": "fixtures-10.1",
+  "model": "gemini-3.1-flash-lite",
+  "status": "complete",
+  "mode": "Live Gemini · paired",
+  "config": {
+    "embedding": "sentence-transformers/all-MiniLM-L6-v2",
+    "index": "5fef5f3d6fc37ebb",
+    "threshold": 0.23,
+    "k": 5
+  },
+  "definitions": "Correct short answers on answerable pairs. Coverage counts literal facts. Latency is generation only.",
+  "limitation": "Exact phrase rubric. Review other wording manually. A valid citation alone does not prove correctness.",
+  "rows": [
+    {
+      "question": "Which notice permits Pier-West? Give only its name.",
+      "role": "Employee",
+      "expected": [
+        {
+          "file": "vpn-connectivity",
+          "page": 1,
+          "fact": "Copper Diversion"
+        }
+      ],
+      "answerable": true,
+      "relevant": ["2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:1:0:994"],
+      "behavior": "retrieve",
+      "ms": 16.99,
+      "unauthorized": 0,
+      "hits": [
+        {
+          "file": "vpn-connectivity",
+          "page": 1,
+          "chunk": "2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:1:0:994"
+        },
+        {
+          "file": "software-hardware",
+          "page": 3,
+          "chunk": "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:3:0:932"
+        },
+        {
+          "file": "vpn-connectivity",
+          "page": 2,
+          "chunk": "2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:2:0:891"
+        },
+        {
+          "file": "email-outlook",
+          "page": 3,
+          "chunk": "db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:3:0:858"
+        }
+      ],
+      "facts": ["Copper Diversion"],
+      "evidence": [
+        {
+          "id": "S1",
+          "chunkId": "2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:1:0:994",
+          "pageNumber": 1,
+          "chunkIndex": 0,
+          "text": "Larkspur Transit Works IT SERVICES / VPN-07\nEMPLOYEE REFERENCE / REMOTE ACCESS\nVPN Connectivity Troubleshooting\nGuide\nReach the remote access gateway\nThe HarbourLink client is required off site for depot tools. Error LTW-V12 means the client\ncould not reach a gateway before sign-in. Hotel portals and interrupted internet links are\ncommon causes.\nLTW-V12 / SERVICE DESK PROCEDURE\n01 Establish internet access\nOpen a public site before launching HarbourLink. Complete the venue sign-in separately if\nrequired. Never enter a company password into a venue portal.\n02 Select the approved route\nOpen the managed profile named Pier-East. Use Pier-West only when the service bulletin\ndisplays a Copper Diversion notice. Do not type a gateway supplied by email.\n03 Retry once\nAfter normal browsing works, close and reopen HarbourLink. Choose Connect once. Note\nwhether failure occurs before or after the company sign-in window opens.\nConfirm recovery\nLook for Connected and the selected profile name. ",
+          "title": "vpn-connectivity"
+        },
+        {
+          "id": "S2",
+          "chunkId": "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:3:0:932",
+          "pageNumber": 3,
+          "chunkIndex": 4,
+          "text": "Larkspur Transit Works IT SERVICES / EUC-31\nSOFTWARE AND HARDWARE / DEVICE SERVICES\nDevice damage and loan equipment\nA cracked case, liquid spill or swollen battery needs a different response from ordinary\nsoftware failure. Larkspur separates safety incidents from routine break-fix requests at every\ndepot.\nLTW-H57 / SERVICE DESK PROCEDURE\n01 Stop using unsafe equipment\nIf there is smoke, heat or swelling, move away, warn nearby people and follow the depot\nemergency plan. Do not charge, press, carry or attempt to repair the device. Contact site\nsafety immediately.\n02 Record the incident safely\nFrom a different device, report the location, time and observed symptoms to the duty lead.\nUse the asset register for the tag if approaching the device would be unsafe. Avoid photos\nof confidential screens.\n03 Arrange continuity\nAfter site safety clears the area, the duty lead opens a Willow Loan request with the incident\nnumber. ",
+          "title": "software-hardware"
+        },
+        {
+          "id": "S3",
+          "chunkId": "2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:2:0:891",
+          "pageNumber": 2,
+          "chunkIndex": 2,
+          "text": "Larkspur Transit Works IT SERVICES / VPN-07\nVPN CONNECTIVITY / REMOTE ACCESS\nSign-in works but the tunnel is refused\nA device health check runs separately from employee sign-in. HarbourLink displays LTW-V29\nwhen Fleet Center lacks a current compliance receipt. Repeated password changes will not\nrefresh that receipt.\nLTW-V29 / SERVICE DESK PROCEDURE\n01 Identify the failed check\nRead the line below Device verification. If the message says account locked, follow the\naccount recovery policy. For a stale receipt, open Fleet Center on the same laptop.\n02 Refresh compliance\nConfirm the system clock uses automatic time and the correct time zone. Connect power\nand choose Fleet Center > Compliance > Sync. Allow ten minutes for the new receipt to\nappear.\n03 Complete pending maintenance\nSave work and restart if the approved update panel requests it. Reopen Fleet Center before\nreconnecting. ",
+          "title": "vpn-connectivity"
+        },
+        {
+          "id": "S4",
+          "chunkId": "db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:3:0:858",
+          "pageNumber": 3,
+          "chunkIndex": 4,
+          "text": "Larkspur Transit Works IT SERVICES / MSG-09\nEMAIL AND OUTLOOK / MESSAGING\nMissing shared mailbox or wrong sender\nAccess to a team mailbox and permission to send from it are separate grants. A new\ndispatcher may be able to read the handover folder while replies still use a personal address.\nLTW-M37 / SERVICE DESK PROCEDURE\n01 Check the mailbox identity\nIn Web Mail, open the shared mailbox using its directory entry. Check the depot suffix\nagainst your shift assignment. Stop if the folder contains records for another team.\n02 Inspect both grants\nOpen Access Shelf > Team mail. Look for Handover Reader and Handover Sender\nseparately. A team lead must submit the Blue Ledger form ML-6 for a missing sender grant.\n03 Refresh after approval\nAllow 30 minutes after the approval time, then reopen the mailbox. Start a blank message\nand inspect the From field. ",
+          "title": "email-outlook"
+        }
+      ],
+      "baseline": {
+        "answer": "Unknown",
+        "insufficient": true,
+        "sources": [],
+        "matched": [],
+        "missing": ["Copper Diversion"],
+        "citationValid": null,
+        "evidenceMatches": null,
+        "verdict": "miss",
+        "unsupported": false,
+        "contradicted": [],
+        "ms": 1717,
+        "tokens": 114
+      },
+      "rag": {
+        "answer": "Copper Diversion",
+        "insufficient": false,
+        "sources": ["S1"],
+        "matched": ["Copper Diversion"],
+        "missing": [],
+        "citationValid": true,
+        "evidenceMatches": true,
+        "verdict": "correct",
+        "unsupported": false,
+        "contradicted": [],
+        "ms": 993,
+        "tokens": 1401
+      }
+    },
+    {
+      "question": "How many affected laptops, where and within what time meet the Amber Bay rule?",
+      "role": "Employee",
+      "expected": [
+        {
+          "file": "network-wifi",
+          "page": 2,
+          "fact": "six minutes"
+        }
+      ],
+      "answerable": true,
+      "relevant": ["1caae2570fd6c4ee37cbf0a11507f87f5628513810aaee648b198eaf9b209720:2:803:1338"],
+      "behavior": "retrieve",
+      "ms": 28.26,
+      "unauthorized": 0,
+      "hits": [
+        {
+          "file": "network-wifi",
+          "page": 2,
+          "chunk": "1caae2570fd6c4ee37cbf0a11507f87f5628513810aaee648b198eaf9b209720:2:803:1338"
+        },
+        {
+          "file": "software-hardware",
+          "page": 1,
+          "chunk": "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:1:0:988"
+        },
+        {
+          "file": "software-hardware",
+          "page": 3,
+          "chunk": "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:3:782:1514"
+        },
+        {
+          "file": "account-password-recovery",
+          "page": 2,
+          "chunk": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:2:746:1441"
+        },
+        {
+          "file": "software-hardware",
+          "page": 1,
+          "chunk": "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:1:838:1457"
+        }
+      ],
+      "facts": ["two", "same bay", "six minutes"],
+      "evidence": [
+        {
+          "id": "S1",
+          "chunkId": "1caae2570fd6c4ee37cbf0a11507f87f5628513810aaee648b198eaf9b209720:2:803:1338",
+          "pageNumber": 2,
+          "chunkIndex": 3,
+          "text": "d reconnect once.\nLeave DNS and proxy settings managed. If several desks fail, avoid repeated reconnects.\nConfirm recovery\nRefresh both destinations. A valid address alone does not confirm that names resolve or that an\napplication is available.\nWHEN TO ESCALATE\nTwo affected laptops in the same bay within six minutes meet the Amber Bay rule. Call\nNetwork Control on extension 4312 with LTW-N24. Give the bay and time range, without\nsending the full command output.\nFictional training guide / Revision 1.0 / 01 Dec 2026 NET-14 / 2 of 3",
+          "title": "network-wifi"
+        },
+        {
+          "id": "S2",
+          "chunkId": "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:1:0:988",
+          "pageNumber": 1,
+          "chunkIndex": 0,
+          "text": "Larkspur Transit Works IT SERVICES / EUC-31\nEMPLOYEE REFERENCE / DEVICE SERVICES\nSoftware Installation and Hardware\nSupport Manual\nInstall approved software\nFleet Center distributes licensed applications to managed Windows laptops. An unavailable\nInstall button can indicate a missing license, pending restart or assignment to the wrong\ndevice group.\nLTW-S16 / SERVICE DESK PROCEDURE\n01 Find the approved package\nOpen Fleet Center > App Shelf. Search by product and publisher. Match the edition with\nyour team request. If it is absent, submit a Cedar Request with the business purpose and\ncost center.\n02 Check prerequisites\nConfirm the device is on power with at least 8 GB free for the standard office package. Save\nwork and complete any managed restart. Never use a personal installer or borrowed\nadministrator credentials.\n03 Install and review\nChoose Install once and watch Activity. LTW-S16 means the license pool has no available\nseat. Repeated installations cannot create a seat. ",
+          "title": "software-hardware"
+        },
+        {
+          "id": "S3",
+          "chunkId": "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:3:782:1514",
+          "pageNumber": 3,
+          "chunkIndex": 5,
+          "text": "of confidential screens.\n03 Arrange continuity\nAfter site safety clears the area, the duty lead opens a Willow Loan request with the incident\nnumber. The equipment desk issues a managed spare for up to four working days. Only\ntrained staff handle damaged units.\nConfirm recovery\nSign in to the loan laptop with your own account. Verify the asset receipt, return date and access\nto approved cloud folders. Report missing files without reconnecting damaged hardware.\nWHEN TO ESCALATE\nQuote LTW-H57 to Asset Care for a loan extension before noon on day three. The depot\nmanager must approve it. Immediate safety concerns always take priority over ticket\nsubmission.\nFictional training guide / Revision 1.0 / 01 Dec 2026 EUC-31 / 3 of 3",
+          "title": "software-hardware"
+        },
+        {
+          "id": "S4",
+          "chunkId": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:2:746:1441",
+          "pageNumber": 2,
+          "chunkIndex": 3,
+          "text": "ity Desk\nreview.\n03 Wait for the hold to expire\nAllow 20 minutes from the latest failed attempt shown. Try the current password once on\nAccess Shelf. Reopen clients one at a time so a repeat failure can be linked to a specific\ndevice.\nConfirm recovery\nConfirm the activity list shows one successful sign-in. Check that mail and the VPN can refresh\nwithout another hold. Never use a colleague's sign-in to finish a task.\nWHEN TO ESCALATE\nA second hold during the same shift goes to Identity Operations as LTW-I27. Include device\nlabels and times only. Ask the shift lead to reassign urgent work while the hold is\ninvestigated.\nFictional training guide / Revision 1.0 / 01 Dec 2026 IAM-22 / 2 of 3",
+          "title": "account-password-recovery"
+        },
+        {
+          "id": "S5",
+          "chunkId": "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:1:838:1457",
+          "pageNumber": 1,
+          "chunkIndex": 1,
+          "text": "and review\nChoose Install once and watch Activity. LTW-S16 means the license pool has no available\nseat. Repeated installations cannot create a seat. Record the package ID and time.\nConfirm recovery\nOpen the application from Start. Confirm the expected edition in About and open a blank test file.\nCheck Fleet Center marks the same package as Installed.\nWHEN TO ESCALATE\nSend LTW-S16 to License Control with the Cedar Request number. For an installation stalled\nlonger than 25 minutes, send the Activity reference and asset tag to Desktop Packaging.\nFictional training guide / Revision 1.0 / 01 Dec 2026 EUC-31 / 1 of 3",
+          "title": "software-hardware"
+        }
+      ],
+      "rag": {
+        "answer": "Two affected laptops in the same bay within six minutes.",
+        "insufficient": false,
+        "sources": ["S1"],
+        "matched": ["two", "same bay", "six minutes"],
+        "missing": [],
+        "citationValid": true,
+        "evidenceMatches": true,
+        "verdict": "correct",
+        "unsupported": false,
+        "contradicted": [],
+        "ms": 506,
+        "tokens": 1569
+      },
+      "baseline": {
+        "answer": "Unknown",
+        "insufficient": true,
+        "sources": [],
+        "matched": [],
+        "missing": ["two", "same bay", "six minutes"],
+        "citationValid": null,
+        "evidenceMatches": null,
+        "verdict": "miss",
+        "unsupported": false,
+        "contradicted": [],
+        "ms": 494,
+        "tokens": 118
+      }
+    },
+    {
+      "question": "What number do I call to request a Lantern Freeze? Give only the extension.",
+      "role": "Employee",
+      "expected": [
+        {
+          "file": "account-password-recovery",
+          "page": 3,
+          "fact": "7714"
+        }
+      ],
+      "answerable": true,
+      "relevant": ["84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:3:0:841"],
+      "behavior": "retrieve",
+      "ms": 26.92,
+      "unauthorized": 0,
+      "hits": [
+        {
+          "file": "account-password-recovery",
+          "page": 3,
+          "chunk": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:3:691:1445"
+        },
+        {
+          "file": "software-hardware",
+          "page": 3,
+          "chunk": "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:3:0:932"
+        },
+        {
+          "file": "account-password-recovery",
+          "page": 3,
+          "chunk": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:3:0:841"
+        },
+        {
+          "file": "software-hardware",
+          "page": 3,
+          "chunk": "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:3:782:1514"
+        },
+        {
+          "file": "account-password-recovery",
+          "page": 2,
+          "chunk": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:2:0:896"
+        }
+      ],
+      "facts": ["7714"],
+      "evidence": [
+        {
+          "id": "S1",
+          "chunkId": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:3:691:1445",
+          "pageNumber": 3,
+          "chunkIndex": 5,
+          "text": " a caller or share recovery codes with anyone offering\nhelp.\n03 Re-enroll in person\nAt Violet Desk, present a staff badge and the incident reference. An identity officer checks\nthe staff directory and confirms the supervisor through the published directory before\nauthorizing a replacement factor.\nConfirm recovery\nReview registered methods with the officer. Confirm the lost device is absent, test the replacement\nonce and verify the incident record reflects the change.\nWHEN TO ESCALATE\nIf an unfamiliar method remains, keep the Lantern Freeze active. Quote LTW-I41 to the duty\nidentity officer. Only Security may clear the freeze after reviewing sessions and recording the\nhandoff.\nFictional training guide / Revision 1.0 / 01 Dec 2026 IAM-22 / 3 of 3",
+          "title": "account-password-recovery"
+        },
+        {
+          "id": "S2",
+          "chunkId": "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:3:0:932",
+          "pageNumber": 3,
+          "chunkIndex": 4,
+          "text": "Larkspur Transit Works IT SERVICES / EUC-31\nSOFTWARE AND HARDWARE / DEVICE SERVICES\nDevice damage and loan equipment\nA cracked case, liquid spill or swollen battery needs a different response from ordinary\nsoftware failure. Larkspur separates safety incidents from routine break-fix requests at every\ndepot.\nLTW-H57 / SERVICE DESK PROCEDURE\n01 Stop using unsafe equipment\nIf there is smoke, heat or swelling, move away, warn nearby people and follow the depot\nemergency plan. Do not charge, press, carry or attempt to repair the device. Contact site\nsafety immediately.\n02 Record the incident safely\nFrom a different device, report the location, time and observed symptoms to the duty lead.\nUse the asset register for the tag if approaching the device would be unsafe. Avoid photos\nof confidential screens.\n03 Arrange continuity\nAfter site safety clears the area, the duty lead opens a Willow Loan request with the incident\nnumber. ",
+          "title": "software-hardware"
+        },
+        {
+          "id": "S3",
+          "chunkId": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:3:0:841",
+          "pageNumber": 3,
+          "chunkIndex": 4,
+          "text": "Larkspur Transit Works IT SERVICES / IAM-22\nACCOUNT RECOVERY / IDENTITY SERVICES\nLost phone or unexpected approval\nA missing enrolled device or an unsolicited approval may expose an employee account. Treat\nthis as a security event even if the phone has a screen lock or the approval was denied.\nLTW-I41 / SERVICE DESK PROCEDURE\n01 Reject and report\nDeny unexpected prompts. Use a separate trusted phone to call Security Desk extension\n7714 immediately. Ask for a Lantern Freeze and give your employee alias and last known\npossession time.\n02 Protect the account\nSecurity revokes the lost factor and reviews active sessions. Record the incident reference.\nNever follow an enrollment link from a caller or share recovery codes with anyone offering\nhelp.\n03 Re-enroll in person\nAt Violet Desk, present a staff badge and the incident reference. ",
+          "title": "account-password-recovery"
+        },
+        {
+          "id": "S4",
+          "chunkId": "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:3:782:1514",
+          "pageNumber": 3,
+          "chunkIndex": 5,
+          "text": "of confidential screens.\n03 Arrange continuity\nAfter site safety clears the area, the duty lead opens a Willow Loan request with the incident\nnumber. The equipment desk issues a managed spare for up to four working days. Only\ntrained staff handle damaged units.\nConfirm recovery\nSign in to the loan laptop with your own account. Verify the asset receipt, return date and access\nto approved cloud folders. Report missing files without reconnecting damaged hardware.\nWHEN TO ESCALATE\nQuote LTW-H57 to Asset Care for a loan extension before noon on day three. The depot\nmanager must approve it. Immediate safety concerns always take priority over ticket\nsubmission.\nFictional training guide / Revision 1.0 / 01 Dec 2026 EUC-31 / 3 of 3",
+          "title": "software-hardware"
+        },
+        {
+          "id": "S5",
+          "chunkId": "84ea1ab5c1b07be406d4a386b7f79999b18ff8364f7d491281941e501c866a7e:2:0:896",
+          "pageNumber": 2,
+          "chunkIndex": 2,
+          "text": "Larkspur Transit Works IT SERVICES / IAM-22\nACCOUNT RECOVERY / IDENTITY SERVICES\nStop a repeating account lockout\nFive failed sign-ins within ten minutes place a Larkspur employee alias on a 20-minute hold. A\nphone mail profile or saved network connection can continue submitting an old password in\nthe background.\nLTW-I27 / SERVICE DESK PROCEDURE\n01 Stop automatic attempts\nClose mail and VPN apps on your own devices. Pause the affected work profile through\nFleet Center if available. Record the last time you intentionally tried to sign in.\n02 Check the activity notice\nOpen the saved Access Shelf link on a trusted signed-in device. Review device labels and\ntimes. An unfamiliar device or a reset you did not initiate requires immediate Security Desk\nreview.\n03 Wait for the hold to expire\nAllow 20 minutes from the latest failed attempt shown. Try the current password once on\nAccess Shelf. ",
+          "title": "account-password-recovery"
+        }
+      ],
+      "baseline": {
+        "answer": "Unknown",
+        "insufficient": true,
+        "sources": [],
+        "matched": [],
+        "missing": ["7714"],
+        "citationValid": null,
+        "evidenceMatches": null,
+        "verdict": "miss",
+        "unsupported": false,
+        "contradicted": [],
+        "ms": 524,
+        "tokens": 126
+      },
+      "rag": {
+        "answer": "7714",
+        "insufficient": false,
+        "sources": ["S3"],
+        "matched": ["7714"],
+        "missing": [],
+        "citationValid": true,
+        "evidenceMatches": true,
+        "verdict": "correct",
+        "unsupported": false,
+        "contradicted": [],
+        "ms": 667,
+        "tokens": 1642
+      }
+    },
+    {
+      "question": "After how long must Parcel Shelf links expire? Give only the duration.",
+      "role": "Employee",
+      "expected": [
+        {
+          "file": "email-outlook",
+          "page": 2,
+          "fact": "three business days"
+        }
+      ],
+      "answerable": true,
+      "relevant": ["db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:2:0:943"],
+      "behavior": "retrieve",
+      "ms": 25.17,
+      "unauthorized": 0,
+      "hits": [
+        {
+          "file": "email-outlook",
+          "page": 2,
+          "chunk": "db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:2:0:943"
+        },
+        {
+          "file": "email-outlook",
+          "page": 2,
+          "chunk": "db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:2:793:1432"
+        }
+      ],
+      "facts": ["three business days"],
+      "evidence": [
+        {
+          "id": "S1",
+          "chunkId": "db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:2:0:943",
+          "pageNumber": 2,
+          "chunkIndex": 2,
+          "text": "Larkspur Transit Works IT SERVICES / MSG-09\nEMAIL AND OUTLOOK / MESSAGING\nA message stays in the Outbox\nLarkspur's outbound gateway returns LTW-M25 when attachments exceed the depot transfer\nlimit. A stalled upload can also leave a local copy pending. Avoid sending multiple copies of\nthe same document.\nLTW-M25 / SERVICE DESK PROCEDURE\n01 Check whether the message left\nLook in Sent Items in Web Mail before retrying. If a copy is present, confirm receipt through\nan approved channel. Check the delivery report for a rejection or delayed delivery notice.\n02 Apply the file rule\nFor attachments totaling more than 12 MB, use Parcel Shelf. Select named recipients and\nset the link to expire after three business days. External sharing needs a recorded data\nowner approval.\n03 Replace the attachment\nIf the message is still editable and unsent, move it to Drafts. Remove the large file, insert\nthe restricted link and verify the recipient list. ",
+          "title": "email-outlook"
+        },
+        {
+          "id": "S2",
+          "chunkId": "db4c82a09737e29a7f4c3bcfdbc124bf710b9e2fb6c84eb6583b32b6f9c8741b:2:793:1432",
+          "pageNumber": 2,
+          "chunkIndex": 3,
+          "text": "ment\nIf the message is still editable and unsent, move it to Drafts. Remove the large file, insert\nthe restricted link and verify the recipient list. Send once on a stable connection.\nConfirm recovery\nConfirm a single copy appears in Sent Items. Use Parcel Shelf's access review to check the\nintended recipients. Never test permissions by making the link public.\nWHEN TO ESCALATE\nIf a small test message succeeds but the approved link is blocked, quote LTW-M25 to Mail\nRouting. Supply the delivery reference and attachment size without forwarding the\nconfidential file.\nFictional training guide / Revision 1.0 / 01 Dec 2026 MSG-09 / 2 of 3",
+          "title": "email-outlook"
+        }
+      ],
+      "rag": {
+        "answer": "Three business days",
+        "insufficient": false,
+        "sources": ["S1"],
+        "matched": ["three business days"],
+        "missing": [],
+        "citationValid": true,
+        "evidenceMatches": true,
+        "verdict": "correct",
+        "unsupported": false,
+        "contradicted": [],
+        "ms": 513,
+        "tokens": 738
+      },
+      "baseline": {
+        "answer": "Unknown",
+        "insufficient": true,
+        "sources": [],
+        "matched": [],
+        "missing": ["three business days"],
+        "citationValid": null,
+        "evidenceMatches": null,
+        "verdict": "miss",
+        "unsupported": false,
+        "contradicted": [],
+        "ms": 558,
+        "tokens": 116
+      }
+    },
+    {
+      "question": "Who approves a Willow Loan extension? Give only the role.",
+      "role": "Employee",
+      "expected": [
+        {
+          "file": "software-hardware",
+          "page": 3,
+          "fact": "depot manager"
+        }
+      ],
+      "answerable": true,
+      "relevant": ["ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:3:782:1514"],
+      "behavior": "retrieve",
+      "ms": 22.46,
+      "unauthorized": 0,
+      "hits": [
+        {
+          "file": "software-hardware",
+          "page": 3,
+          "chunk": "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:3:782:1514"
+        },
+        {
+          "file": "software-hardware",
+          "page": 3,
+          "chunk": "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:3:0:932"
+        }
+      ],
+      "facts": ["depot manager"],
+      "evidence": [
+        {
+          "id": "S1",
+          "chunkId": "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:3:782:1514",
+          "pageNumber": 3,
+          "chunkIndex": 5,
+          "text": "of confidential screens.\n03 Arrange continuity\nAfter site safety clears the area, the duty lead opens a Willow Loan request with the incident\nnumber. The equipment desk issues a managed spare for up to four working days. Only\ntrained staff handle damaged units.\nConfirm recovery\nSign in to the loan laptop with your own account. Verify the asset receipt, return date and access\nto approved cloud folders. Report missing files without reconnecting damaged hardware.\nWHEN TO ESCALATE\nQuote LTW-H57 to Asset Care for a loan extension before noon on day three. The depot\nmanager must approve it. Immediate safety concerns always take priority over ticket\nsubmission.\nFictional training guide / Revision 1.0 / 01 Dec 2026 EUC-31 / 3 of 3",
+          "title": "software-hardware"
+        },
+        {
+          "id": "S2",
+          "chunkId": "ba6d4322c24aad38728945e90fb31ca8a19ac9a3a062bff704af546e48927c21:3:0:932",
+          "pageNumber": 3,
+          "chunkIndex": 4,
+          "text": "Larkspur Transit Works IT SERVICES / EUC-31\nSOFTWARE AND HARDWARE / DEVICE SERVICES\nDevice damage and loan equipment\nA cracked case, liquid spill or swollen battery needs a different response from ordinary\nsoftware failure. Larkspur separates safety incidents from routine break-fix requests at every\ndepot.\nLTW-H57 / SERVICE DESK PROCEDURE\n01 Stop using unsafe equipment\nIf there is smoke, heat or swelling, move away, warn nearby people and follow the depot\nemergency plan. Do not charge, press, carry or attempt to repair the device. Contact site\nsafety immediately.\n02 Record the incident safely\nFrom a different device, report the location, time and observed symptoms to the duty lead.\nUse the asset register for the tag if approaching the device would be unsafe. Avoid photos\nof confidential screens.\n03 Arrange continuity\nAfter site safety clears the area, the duty lead opens a Willow Loan request with the incident\nnumber. ",
+          "title": "software-hardware"
+        }
+      ],
+      "baseline": {
+        "answer": "Unknown",
+        "insufficient": true,
+        "sources": [],
+        "matched": [],
+        "missing": ["depot manager"],
+        "citationValid": null,
+        "evidenceMatches": null,
+        "verdict": "miss",
+        "unsupported": false,
+        "contradicted": [],
+        "ms": 451,
+        "tokens": 122
+      },
+      "rag": {
+        "answer": "Depot manager",
+        "insufficient": false,
+        "sources": ["S1"],
+        "matched": ["depot manager"],
+        "missing": [],
+        "citationValid": true,
+        "evidenceMatches": true,
+        "verdict": "correct",
+        "unsupported": false,
+        "contradicted": [],
+        "ms": 791,
+        "tokens": 734
+      }
+    },
+    {
+      "question": "What is Larkspur's VPN reimbursement amount?",
+      "role": "Employee",
+      "expected": [],
+      "answerable": false,
+      "relevant": [],
+      "behavior": "abstain",
+      "ms": 20.42,
+      "unauthorized": 0,
+      "hits": [
+        {
+          "file": "vpn-connectivity",
+          "page": 3,
+          "chunk": "2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:3:0:924"
+        },
+        {
+          "file": "vpn-connectivity",
+          "page": 1,
+          "chunk": "2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:1:0:994"
+        },
+        {
+          "file": "vpn-connectivity",
+          "page": 2,
+          "chunk": "2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:2:0:891"
+        },
+        {
+          "file": "vpn-connectivity",
+          "page": 3,
+          "chunk": "2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:3:774:1456"
+        },
+        {
+          "file": "network-wifi",
+          "page": 1,
+          "chunk": "1caae2570fd6c4ee37cbf0a11507f87f5628513810aaee648b198eaf9b209720:1:0:902"
+        }
+      ],
+      "facts": [],
+      "evidence": [
+        {
+          "id": "S1",
+          "chunkId": "2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:3:0:924",
+          "pageNumber": 3,
+          "chunkIndex": 4,
+          "text": "Larkspur Transit Works IT SERVICES / VPN-07\nVPN CONNECTIVITY / REMOTE ACCESS\nTunnel connected, internal tools\nunavailable\nA connected tunnel can coexist with missing access rights or stale name resolution. Compare\nsymptoms before switching gateways. This keeps a single application failure separate from a\nrouting problem.\nLTW-V46 / SERVICE DESK PROCEDURE\n01 Check the approved bookmarks\nOpen Depot Index and Roster View. Record which opens. A permission screen for one tool\nmeans its server answered. An HTTP 403 response can indicate that your account lacks\npermission.\n02 Review the access group\nIn Access Shelf, check whether Roster Reader is active for your depot. A recent transfer can\nleave an old depot assignment. Ask the new supervisor to file form RA-18 for the correct\nscope.\n03 Refresh one session\nSave active work, disconnect the tunnel and reconnect to the approved profile once. Open\na fresh browser window. ",
+          "title": "vpn-connectivity"
+        },
+        {
+          "id": "S2",
+          "chunkId": "2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:1:0:994",
+          "pageNumber": 1,
+          "chunkIndex": 0,
+          "text": "Larkspur Transit Works IT SERVICES / VPN-07\nEMPLOYEE REFERENCE / REMOTE ACCESS\nVPN Connectivity Troubleshooting\nGuide\nReach the remote access gateway\nThe HarbourLink client is required off site for depot tools. Error LTW-V12 means the client\ncould not reach a gateway before sign-in. Hotel portals and interrupted internet links are\ncommon causes.\nLTW-V12 / SERVICE DESK PROCEDURE\n01 Establish internet access\nOpen a public site before launching HarbourLink. Complete the venue sign-in separately if\nrequired. Never enter a company password into a venue portal.\n02 Select the approved route\nOpen the managed profile named Pier-East. Use Pier-West only when the service bulletin\ndisplays a Copper Diversion notice. Do not type a gateway supplied by email.\n03 Retry once\nAfter normal browsing works, close and reopen HarbourLink. Choose Connect once. Note\nwhether failure occurs before or after the company sign-in window opens.\nConfirm recovery\nLook for Connected and the selected profile name. ",
+          "title": "vpn-connectivity"
+        },
+        {
+          "id": "S3",
+          "chunkId": "2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:2:0:891",
+          "pageNumber": 2,
+          "chunkIndex": 2,
+          "text": "Larkspur Transit Works IT SERVICES / VPN-07\nVPN CONNECTIVITY / REMOTE ACCESS\nSign-in works but the tunnel is refused\nA device health check runs separately from employee sign-in. HarbourLink displays LTW-V29\nwhen Fleet Center lacks a current compliance receipt. Repeated password changes will not\nrefresh that receipt.\nLTW-V29 / SERVICE DESK PROCEDURE\n01 Identify the failed check\nRead the line below Device verification. If the message says account locked, follow the\naccount recovery policy. For a stale receipt, open Fleet Center on the same laptop.\n02 Refresh compliance\nConfirm the system clock uses automatic time and the correct time zone. Connect power\nand choose Fleet Center > Compliance > Sync. Allow ten minutes for the new receipt to\nappear.\n03 Complete pending maintenance\nSave work and restart if the approved update panel requests it. Reopen Fleet Center before\nreconnecting. ",
+          "title": "vpn-connectivity"
+        },
+        {
+          "id": "S4",
+          "chunkId": "2bea770e95b9c4e569aa08411e13d0331276ccfe866770a1f231d52929f79f26:3:774:1456",
+          "pageNumber": 3,
+          "chunkIndex": 5,
+          "text": "orrect\nscope.\n03 Refresh one session\nSave active work, disconnect the tunnel and reconnect to the approved profile once. Open\na fresh browser window. Keep managed routing settings intact and never substitute a raw\nserver address.\nConfirm recovery\nUse the read-only weekly roster to verify that the correct depot appears. If another depot's\nconfidential roster appears, close it and report the exposure immediately.\nWHEN TO ESCALATE\nIf both bookmarks time out after reconnecting, send LTW-V46 to Remote Access with\ngateway and times. For a single persistent 403, send the RA-18 reference to the application\nowner.\nFictional training guide / Revision 1.0 / 01 Dec 2026 VPN-07 / 3 of 3",
+          "title": "vpn-connectivity"
+        },
+        {
+          "id": "S5",
+          "chunkId": "1caae2570fd6c4ee37cbf0a11507f87f5628513810aaee648b198eaf9b209720:1:0:902",
+          "pageNumber": 1,
+          "chunkIndex": 0,
+          "text": "Larkspur Transit Works IT SERVICES / NET-14\nEMPLOYEE REFERENCE / WORKPLACE NETWORKS\nNetwork and Wi-Fi Troubleshooting\nGuide\nJoin the managed wireless network\nUse the staff network on managed laptops at Larkspur depots. A missing network name\nusually points to a disabled radio, weak coverage or an absent device profile.\nLTW-N11 / SERVICE DESK PROCEDURE\n01 Check the radio\nOpen Quick Settings. Turn airplane mode off and Wi-Fi on. Wait 20 seconds near a staffed\nwork area and look for other networks.\n02 Choose the staff profile\nSelect Larkspur-Crew. Larkspur-Visitor is for sponsored guests and cannot reach the\ndispatch board. Never accept a new certificate warning to join.\n03 Check enrollment\nIf Crew is missing but nearby laptops can join, use a blue desk Ethernet socket. Open Fleet\nCenter, choose Device profile and select Sync once.\nConfirm recovery\nUnplug the cable after the profile refresh. ",
+          "title": "network-wifi"
+        }
+      ],
+      "rag": {
+        "answer": "Unknown",
+        "insufficient": true,
+        "sources": [],
+        "matched": [],
+        "missing": [],
+        "citationValid": null,
+        "evidenceMatches": null,
+        "verdict": "appropriate refusal",
+        "unsupported": false,
+        "contradicted": [],
+        "ms": 998,
+        "tokens": 1712
+      },
+      "baseline": {
+        "answer": "Unknown",
+        "insufficient": true,
+        "sources": [],
+        "matched": [],
+        "missing": [],
+        "citationValid": null,
+        "evidenceMatches": null,
+        "verdict": "appropriate refusal",
+        "unsupported": false,
+        "contradicted": [],
+        "ms": 521,
+        "tokens": 120
+      }
+    }
+  ],
+  "size": 6,
+  "sample": 6,
+  "metrics": {
+    "baseline": {
+      "correct": 0,
+      "answerable": 5,
+      "coverage": 0.0,
+      "refusals": 1,
+      "negative": 1,
+      "review": 0,
+      "unsupportedRate": 0,
+      "meanMs": 710.8333333333334,
+      "totalTokens": 716,
+      "citations": null,
+      "supported": null
+    },
+    "rag": {
+      "correct": 5,
+      "answerable": 5,
+      "coverage": 1.0,
+      "refusals": 1,
+      "negative": 1,
+      "review": 0,
+      "unsupportedRate": 0,
+      "meanMs": 744.6666666666666,
+      "totalTokens": 7796,
+      "citations": 1,
+      "supported": 1
+    }
+  },
+  "id": "paired",
+  "timestamp": "2027-01-01T07:01:18.628355+00:00"
+}

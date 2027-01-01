@@ -209,6 +209,7 @@ export function CreateTicket() {
           if (busy) e.preventDefault()
         }}
         onClose={() => {
+          if (review) api.post('/automation/dismiss', { reviewId: review.reviewId }).catch(() => {})
           setReview(null)
           warn('')
         }}

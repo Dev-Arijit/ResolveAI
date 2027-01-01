@@ -24,7 +24,6 @@ import { ADMIN, AGENT } from '../../../shared/roles'
 import {
   PageHeader,
   Panel,
-  PreviewTag,
   Shortcut,
   Person,
   Role,
@@ -178,15 +177,6 @@ function Agent() {
     </>
   )
 }
-export function Reports() {
-  return (
-    <Panel title="Reporting" action={<PreviewTag />}>
-      <p className="footnote">
-        Historical reports are planned. Current ticket totals are available in the overview.
-      </p>
-    </Panel>
-  )
-}
 function Administrator() {
   const { counts, recent, error, retry } = useDirectory()
   return (
@@ -258,7 +248,7 @@ function Administrator() {
               to="/analytics"
               title="Analytics"
               icon={ChartColumn}
-              description="Reports preview"
+              description="Support metrics and AI Evaluation Lab"
             />
           </Panel>
         </div>

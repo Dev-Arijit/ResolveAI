@@ -1,4 +1,5 @@
 import { Router } from 'express'
+import { measure } from '../models/Usage.js'
 import { rateLimit } from 'express-rate-limit'
 import { z } from 'zod'
 import { ADMIN } from '../../../shared/roles.js'
@@ -18,5 +19,5 @@ const limit = rateLimit({
 })
 ai.post('/test', limit, async (req, res) => {
   z.strictObject({}).parse(req.body)
-  res.json({ success: true, data: await testConnection() })
+  res.json({ success: true, data: await measure('Connection test', testConnection) })
 })

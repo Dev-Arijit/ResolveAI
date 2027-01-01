@@ -222,5 +222,61 @@
     "priority": "Urgent",
     "reason": "Company-wide disruption",
     "clarify": true
+  },
+  {
+    "issue": "The warehouse scanners lost Wi-Fi across three aisles. Picking is blocked.",
+    "category": "Network and Connectivity",
+    "priority": "High",
+    "reason": "Shared work interruption",
+    "clarify": false
+  },
+  {
+    "issue": "My spare power adapter rattles. My main adapter works.",
+    "category": "Hardware",
+    "priority": "Low",
+    "reason": "Spare device",
+    "clarify": false
+  },
+  {
+    "issue": "My calendar export utility crashes on each export. I can work manually.",
+    "category": "Software",
+    "priority": "Medium",
+    "reason": "One person delayed",
+    "clarify": false
+  },
+  {
+    "issue": "I am locked out of the only payroll account before today's deadline.",
+    "category": "Account and Access",
+    "priority": "High",
+    "reason": "Essential work blocked",
+    "clarify": false
+  },
+  {
+    "issue": "My mail signature has a duplicate blank line. I can remove it.",
+    "category": "Email and Communication",
+    "priority": "Low",
+    "reason": "Workaround available",
+    "clarify": false
+  },
+  {
+    "issue": "An unknown person is currently using my account to approve transfers.",
+    "category": "Security",
+    "priority": "Urgent",
+    "reason": "Potential active compromise",
+    "clarify": false
+  },
+  {
+    "issue": "All customer bookings have stopped because the primary database is unreachable.",
+    "category": "Database",
+    "priority": "Urgent",
+    "reason": "Critical outage",
+    "clarify": false
+  },
+  {
+    "issue": "Something on my workstation is making routine work slower.",
+    "category": "Other",
+    "priority": "Medium",
+    "reason": "Impact unclear",
+    "clarify": true
   }
 ]

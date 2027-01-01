@@ -44,7 +44,7 @@ const analytics = {
   path: '/analytics',
   title: 'Analytics',
   icon: ChartColumn,
-  detail: 'Reports will use real ticket history.',
+  detail: 'Operational metrics and AI evaluation reports.',
 }
 export const settings = {
   path: '/settings',

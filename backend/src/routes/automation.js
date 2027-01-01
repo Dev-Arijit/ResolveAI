@@ -15,6 +15,7 @@ import { objectId } from '../validation.js'
 import { creation, createTicket, getTicket } from '../services/tickets.js'
 import { owned } from '../services/conversations.js'
 import { analyze } from '../services/automation.js'
+import { measure, trackReview } from '../models/Usage.js'
 
 export const automation = Router()
 const send = (res, data) => res.json({ success: true, data })
@@ -45,7 +46,9 @@ automation.post('/analyze', aiLimit, async (req, res) => {
       description: z.string().trim().min(10).max(5000),
     })
     .parse(req.body)
-  const result = await analyze([(title + ' ' + description).trim()], 'manual')
+  const result = await measure('Issue analysis', () =>
+    analyze([(title + ' ' + description).trim()], 'manual'),
+  )
   const receipt = await Review.create({
     owner: req.user._id,
     action: 'analysis',
@@ -58,7 +61,9 @@ automation.post('/tickets/:number/assist', authorize(AGENT, ADMIN), aiLimit, asy
   z.strictObject({}).parse(req.body)
   const ticket = await getTicket(req.user, req.params.number)
   if (!ticket.access.staff) throw new HttpError(403, 'Full staff access required.')
-  const result = await analyze([ticket.title + ' ' + ticket.description], 'review')
+  const result = await measure('Staff summary', () =>
+    analyze([ticket.title + ' ' + ticket.description], 'review'),
+  )
   const current = await getTicket(req.user, ticket.number)
   if (
     !current.access.staff ||
@@ -114,7 +119,23 @@ automation.post('/review', async (req, res) => {
     suggestion: details,
     expiresAt: new Date(Date.now() + env.confirmationSeconds * 1000),
   })
+  await trackReview(review, 'pending')
   send(res, { reviewId: review._id, ticket, expiresAt: review.expiresAt })
+})
+automation.post('/dismiss', async (req, res) => {
+  const { reviewId } = z.strictObject({ reviewId: z.uuid() }).parse(req.body)
+  const review = await Review.findOneAndUpdate(
+    {
+      _id: reviewId,
+      owner: req.user._id,
+      action: 'create_ticket',
+      state: 'pending',
+      expiresAt: { $gt: new Date() },
+    },
+    { $set: { state: 'edited' } },
+  )
+  await trackReview(review, 'edited')
+  send(res, { dismissed: Boolean(review) })
 })
 automation.post('/approve', async (req, res) => {
   const { reviewId, ticket } = z
@@ -163,6 +184,7 @@ automation.post('/approve', async (req, res) => {
         { $set: { ticketNumber: number } },
       )
     await Review.updateOne({ _id: reviewId }, { $set: { state: 'completed', number } })
+    await trackReview(review, 'approved')
     send(res, { number })
   } catch (e) {
     await Review.updateOne({ _id: reviewId }, { $set: { state: 'pending' } })
