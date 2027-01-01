@@ -42,7 +42,7 @@ const failures = new Map([
   ['invalid_output', [502, 'Gemini returned incomplete or invalid guidance.']],
   ['empty', [502, 'Gemini returned no answer.']],
 ])
-async function request(path, schema, body) {
+export async function request(path, schema, body) {
   if (
     !/^http:\/\/(127\.0\.0\.1|localhost):\d{1,5}\/?$/.test(env.aiUrl) ||
     !/^[A-Za-z0-9._~-]{32,256}$/.test(env.aiToken || '') ||
@@ -80,6 +80,7 @@ async function request(path, schema, body) {
   }
 }
 export const aiStatus = () => request('/api/v1/status', health)
+export const generalGuidance = (message) => request('/api/v1/ai/troubleshoot', result, { message })
 export const testConnection = () =>
   request('/api/v1/ai/troubleshoot', result, {
     message:

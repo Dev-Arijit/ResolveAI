@@ -1,0 +1,104 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "metrics": {
+    "attempts": 8,
+    "valid": 8,
+    "invalidRate": 0.0,
+    "categoryAccuracy": 1,
+    "priorityAgreement": 0.75,
+    "medianMs": 981.0,
+    "macroPrecision": 1.0,
+    "macroRecall": 1.0,
+    "macroF1": 1.0
+  },
+  "results": [
+    {
+      "case": 1,
+      "expected": "Network and Connectivity",
+      "referencePriority": "Medium",
+      "category": "Network and Connectivity",
+      "priority": "Medium",
+      "clarify": true,
+      "categoryReason": "The issue specifically involves VPN network authentication and connectivity.",
+      "priorityReason": "One user is affected and their ability to work is partially impacted, but they can still work via the browser.",
+      "ms": 2387
+    },
+    {
+      "case": 2,
+      "expected": "Hardware",
+      "referencePriority": "Low",
+      "category": "Hardware",
+      "priority": "Low",
+      "clarify": false,
+      "categoryReason": "The issue involves physical computer peripheral equipment.",
+      "priorityReason": "The device is a spare and the squeaking does not prevent its primary function.",
+      "ms": 1001
+    },
+    {
+      "case": 3,
+      "expected": "Software",
+      "referencePriority": "High",
+      "category": "Software",
+      "priority": "High",
+      "clarify": false,
+      "categoryReason": "The issue involves an application failure preventing access to software functionality.",
+      "priorityReason": "Multiple users are affected and their primary work task is currently blocked.",
+      "ms": 964
+    },
+    {
+      "case": 4,
+      "expected": "Account and Access",
+      "referencePriority": "Medium",
+      "category": "Account and Access",
+      "priority": "Low",
+      "clarify": false,
+      "categoryReason": "The issue involves authentication and site access.",
+      "priorityReason": "User reports that main work is unaffected, representing minor inconvenience.",
+      "ms": 2084
+    },
+    {
+      "case": 5,
+      "expected": "Email and Communication",
+      "referencePriority": "Urgent",
+      "category": "Email and Communication",
+      "priority": "Urgent",
+      "clarify": false,
+      "categoryReason": "The issue involves the primary email communication infrastructure.",
+      "priorityReason": "A total service outage affecting all employees and blocking customer communication constitutes a major business disruption.",
+      "ms": 973
+    },
+    {
+      "case": 6,
+      "expected": "Security",
+      "referencePriority": "Urgent",
+      "category": "Security",
+      "priority": "Urgent",
+      "clarify": false,
+      "categoryReason": "The issue involves potential unauthorized access to credentials and account session integrity.",
+      "priorityReason": "Potential account compromise requires immediate investigation to prevent unauthorized system access or data exfiltration.",
+      "ms": 968
+    },
+    {
+      "case": 7,
+      "expected": "Database",
+      "referencePriority": "High",
+      "category": "Database",
+      "priority": "High",
+      "clarify": false,
+      "categoryReason": "The issue involves database connectivity and query performance specifically.",
+      "priorityReason": "Multiple users are blocked from performing their job duties during a critical morning window.",
+      "ms": 983
+    },
+    {
+      "case": 8,
+      "expected": "Other",
+      "referencePriority": "Medium",
+      "category": "Other",
+      "priority": "Low",
+      "clarify": true,
+      "categoryReason": "The nature of the setup issue is undefined and could involve hardware, software, or external configuration.",
+      "priorityReason": "Performance is described as slowing the user down, which indicates minor inconvenience without a complete work stoppage.",
+      "ms": 979
+    }
+  ]
+}

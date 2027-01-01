@@ -6,6 +6,7 @@ import { Badge, date, Result } from '../components/TicketUI'
 import { Classification } from './Tickets'
 import { useTickets, mutate } from '../hooks/useTickets'
 import { useAuth } from '../context/Auth'
+import { AgentAssist } from '../components/Automation'
 import { EMPLOYEE, AGENT } from '../../../shared/roles'
 import { PROGRESS, RESOLVED, WAITING, CLOSED, CANCELLED, limits } from '../../../shared/tickets'
 
@@ -265,6 +266,7 @@ function Details({ ticket }) {
                 : 'Only the assigned agent and administrators can view the full support thread.'}
             </p>
           </Panel>
+          {t.access.staff && <AgentAssist key={t.number + t.version} ticket={t} />}
           {t.resolution && (
             <Panel title="Resolution">
               <p className="inset proseText">{t.resolution}</p>

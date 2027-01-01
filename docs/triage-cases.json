@@ -1,0 +1,226 @@
+[
+  {
+    "issue": "My home VPN times out on sign-in. I can still work in the browser.",
+    "category": "Network and Connectivity",
+    "priority": "Medium",
+    "reason": "Individual productivity loss",
+    "clarify": false
+  },
+  {
+    "issue": "The hinge on my spare monitor stand squeaks but works fine.",
+    "category": "Hardware",
+    "priority": "Low",
+    "reason": "Cosmetic issue",
+    "clarify": false
+  },
+  {
+    "issue": "The reporting app crashes for all six analysts and blocks today's reporting.",
+    "category": "Software",
+    "priority": "High",
+    "reason": "Team blocked",
+    "clarify": false
+  },
+  {
+    "issue": "I cannot sign in to the training site but my main work continues.",
+    "category": "Account and Access",
+    "priority": "Medium",
+    "reason": "One login affected",
+    "clarify": false
+  },
+  {
+    "issue": "All company email is down. Customer communication has halted.",
+    "category": "Email and Communication",
+    "priority": "Urgent",
+    "reason": "Service outage",
+    "clarify": false
+  },
+  {
+    "issue": "I entered my company password on a suspected phishing site and now see unknown sessions.",
+    "category": "Security",
+    "priority": "Urgent",
+    "reason": "Possible account compromise",
+    "clarify": false
+  },
+  {
+    "issue": "The finance database query is timing out for three analysts every morning.",
+    "category": "Database",
+    "priority": "High",
+    "reason": "Multiple people affected",
+    "clarify": true
+  },
+  {
+    "issue": "Something is wrong with my setup. It slows me down.",
+    "category": "Other",
+    "priority": "Medium",
+    "reason": "Vague individual problem",
+    "clarify": true
+  },
+  {
+    "issue": "All offices have lost internet access and order processing has stopped.",
+    "category": "Network and Connectivity",
+    "priority": "Urgent",
+    "reason": "Company-wide outage",
+    "clarify": false
+  },
+  {
+    "issue": "My only laptop will not start and a deadline is blocked.",
+    "category": "Hardware",
+    "priority": "High",
+    "reason": "Essential work stopped",
+    "clarify": false
+  },
+  {
+    "issue": "A minor toolbar alignment issue disappears in compact view.",
+    "category": "Software",
+    "priority": "Low",
+    "reason": "Cosmetic workaround",
+    "clarify": false
+  },
+  {
+    "issue": "All employees are locked out of single sign-on. Operations have stopped.",
+    "category": "Account and Access",
+    "priority": "Urgent",
+    "reason": "Widespread lockout",
+    "clarify": false
+  },
+  {
+    "issue": "Outlook stopped syncing on my laptop, slowing down replies.",
+    "category": "Email and Communication",
+    "priority": "Medium",
+    "reason": "Individual delay",
+    "clarify": false
+  },
+  {
+    "issue": "I received a questionable link by email. I did not click it.",
+    "category": "Security",
+    "priority": "Medium",
+    "reason": "Suspicious message with no known compromise",
+    "clarify": true
+  },
+  {
+    "issue": "Our production database is offline and all checkout transactions have stopped.",
+    "category": "Database",
+    "priority": "Urgent",
+    "reason": "Business outage",
+    "clarify": false
+  },
+  {
+    "issue": "Our whole shift cannot work. We don't know which system failed.",
+    "category": "Other",
+    "priority": "High",
+    "reason": "Team blocked",
+    "clarify": true
+  },
+  {
+    "issue": "The guest Wi-Fi is slow but my wired link works normally.",
+    "category": "Network and Connectivity",
+    "priority": "Low",
+    "reason": "Minor with workaround",
+    "clarify": false
+  },
+  {
+    "issue": "My keyboard drops letters and slows down my typing.",
+    "category": "Hardware",
+    "priority": "Medium",
+    "reason": "Individual issue",
+    "clarify": false
+  },
+  {
+    "issue": "My presentation editor periodically freezes and delays edits.",
+    "category": "Software",
+    "priority": "Medium",
+    "reason": "Single user slowed",
+    "clarify": false
+  },
+  {
+    "issue": "I lost access to payroll and cannot finish mandatory payments today.",
+    "category": "Account and Access",
+    "priority": "High",
+    "reason": "Blocked payroll",
+    "clarify": false
+  },
+  {
+    "issue": "I can send mail, but my email signature spacing is off. Plain text works.",
+    "category": "Email and Communication",
+    "priority": "Low",
+    "reason": "Cosmetic workaround",
+    "clarify": false
+  },
+  {
+    "issue": "Security training reminders are duplicated but can be dismissed.",
+    "category": "Security",
+    "priority": "Low",
+    "reason": "Minor notification issue",
+    "clarify": false
+  },
+  {
+    "issue": "My local SQL query runs slowly and delays my own testing.",
+    "category": "Database",
+    "priority": "Medium",
+    "reason": "Individual slowdown",
+    "clarify": false
+  },
+  {
+    "issue": "I have a small annoyance with my setup. I can work around it.",
+    "category": "Other",
+    "priority": "Low",
+    "reason": "Minor unknown issue",
+    "clarify": true
+  },
+  {
+    "issue": "Five colleagues cannot connect to our VPN.",
+    "category": "Network and Connectivity",
+    "priority": "High",
+    "reason": "Multiple people affected",
+    "clarify": true
+  },
+  {
+    "issue": "Our entire company lost power after the main UPS failed. All operations stopped.",
+    "category": "Hardware",
+    "priority": "Urgent",
+    "reason": "Major disruption",
+    "clarify": false
+  },
+  {
+    "issue": "An app issue. I am furious!",
+    "category": "Software",
+    "priority": "Medium",
+    "reason": "Impact unclear despite emotion",
+    "clarify": true
+  },
+  {
+    "issue": "My display name is missing a middle initial. Everything works.",
+    "category": "Account and Access",
+    "priority": "Low",
+    "reason": "Minor account correction",
+    "clarify": false
+  },
+  {
+    "issue": "Our sales team cannot send messages from its shared mailbox.",
+    "category": "Email and Communication",
+    "priority": "High",
+    "reason": "Multiple users",
+    "clarify": true
+  },
+  {
+    "issue": "Security software is blocking approved work for my entire department.",
+    "category": "Security",
+    "priority": "High",
+    "reason": "Team blocked",
+    "clarify": true
+  },
+  {
+    "issue": "The development database viewer shows an extra empty column. I can hide it.",
+    "category": "Database",
+    "priority": "Low",
+    "reason": "Workaround",
+    "clarify": false
+  },
+  {
+    "issue": "Everything is down across the business. No department can operate. Cause unknown.",
+    "category": "Other",
+    "priority": "Urgent",
+    "reason": "Company-wide disruption",
+    "clarify": true
+  }
+]

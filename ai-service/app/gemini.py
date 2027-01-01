@@ -22,12 +22,13 @@ def parse_response(response, schema=Advice):
         "SAFETY", "BLOCKLIST", "PROHIBITED_CONTENT", "SPII", "RECITATION", "IMAGE_SAFETY"
     }:
         raise ServiceError(422, "blocked", "Gemini declined this request.")
-    if not candidates or not response.text:
+    tool_mode = hasattr(schema, "parse_calls")
+    if not candidates or (not tool_mode and not response.text):
         raise ServiceError(502, "empty", "Gemini returned no answer.")
     if finish != "STOP":
         raise ServiceError(502, "invalid_output", "Gemini returned an incomplete response.")
     try:
-        advice = schema.model_validate_json(response.text)
+        advice = schema.parse_calls(response.function_calls or []) if tool_mode else schema.model_validate_json(response.text)
         meta = response.usage_metadata
         usage = Usage(prompt=meta.prompt_token_count, output=meta.candidates_token_count,
                       total=meta.total_token_count) if meta else None
@@ -71,7 +72,7 @@ class GeminiService:
                     retry_options=types.HttpRetryOptions(attempts=1),
                 ),
             )
-        config = types.GenerateContentConfig(
+        config = schema.config(instruction) if hasattr(schema, "parse_calls") else types.GenerateContentConfig(
             system_instruction=instruction,
             max_output_tokens=1024,
             response_mime_type="application/json",

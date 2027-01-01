@@ -1,4 +1,5 @@
 import json
+import re
 from typing import Annotated, Literal
 from fastapi import APIRouter, Depends, Request
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -51,12 +52,53 @@ class Source(Passage):
     title: str = Field(min_length=1, max_length=150)
 
 
-class Generate(Body):
+class Memory(Body):
     question: Question
+    response: str = Field(max_length=1400)
+
+
+class Dialogue(Body):
+    question: Question
+    history: list[Memory] = Field(default_factory=list, max_length=4)
+
+
+FOLLOW = re.compile(
+    r"\b(that|those|this|it|these|they|them|instead|again|still|didn't|doesn't|did not|"
+    r"does not|what next|what else|which one|more detail|then what|the alternative)\b"
+    r"|^(and |why\??$|how\??$|yes\b|no\b|what if )", re.I
+)
+
+
+def rewrite(body: Dialogue):
+    """Carry the topic forward only for a likely follow-up. No provider call."""
+    question = body.question.strip()
+    if len(question) < 3:
+        raise ServiceError(422, "question", "Please clarify the question.")
+    if not FOLLOW.search(question) or len(question) > 400:
+        return dict(query=question, useHistory=False, clarify=False)
+    if not body.history:
+        ambiguous = not re.search(r"\b(vpn|wi-?fi|internet|email|outlook|software|network|account|password|laptop|printer|pier-west)\b", question, re.I)
+        return dict(query=question, useHistory=False, clarify=ambiguous)
+    topic = next((m for m in reversed(body.history) if not FOLLOW.search(m.question)), body.history[0])
+    # Retain the user's topic. A named profile or an error code in the last
+    # authorized answer can resolve references such as "switch to it".
+    names = re.findall(r"\b[A-Z][\w]*-[A-Z0-9][\w-]*\b", body.history[-1].response)
+    hint = next((s for s in names if s.lower() not in topic.question.lower()), "")
+    query = " ".join(filter(None, [topic.question[:130], hint[:50], question]))
+    return dict(query=query, useHistory=True, clarify=False)
+
+
+@router.post("/rewrite")
+def standalone(body: Dialogue):
+    return {"success": True, "data": rewrite(body)}
+
+
+class Generate(Dialogue):
     sources: list[Source] = Field(max_length=10)
 
 
 class Answer(Advice):
+    intent: Literal["troubleshooting", "knowledge", "follow_up", "general_it", "unsupported"] = "troubleshooting"
     grounding: Literal["knowledge_base", "insufficient_context"]
     sourceIds: list[Annotated[str, Field(pattern=r"^S([1-9]|10)$")]] = Field(max_length=10)
 
@@ -128,7 +170,7 @@ async def generate(request: Request, body: Generate):
     ids = [i["id"] for i in items]
     output = dict(answer=None, contextIds=ids, usage=None, ms=None)
     if items:
-        prompt = json.dumps({"question": body.question, "untrusted_evidence":items}, ensure_ascii=False)
+        prompt = json.dumps({"question": body.question, "untrusted_history":[m.model_dump() for m in body.history], "untrusted_evidence":items}, ensure_ascii=False)
         answer, usage, ms = await service.structured(prompt, RAG, Answer)
-        output.update(answer=validate_answer(answer, ids), usage=usage, ms=ms)
+        output.update(intent=answer.intent, model=service.settings.gemini_model, answer=validate_answer(answer, ids), usage=usage, ms=ms)
     return {"success":True, "data":output}

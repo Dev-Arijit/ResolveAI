@@ -54,6 +54,10 @@ See [Knowledge Base](KNOWLEDGE_BASE.md) for endpoints, failure recovery, charact
 
 Express coordinates indexing and authorizes every search. Python owns one persistent local Chroma client and a lazy CPU encoder. The browser can only access the administrator Playground through Express. A Ready PDF remains available for browsing during index failure. MongoDB retains text and visibility. Chroma stores derived vectors with stable references. Express reloads authorized passages before generation and rechecks the evidence after generation. See [RAG implementation](RAG_IMPLEMENTATION.md).
 
-## Future boundaries
+## Phase 8 private conversations
 
-Employee conversations and ticket actions remain future work. Any ticket action will require explicit confirmation and a fresh authorization check.
+React calls the owner-scoped conversations API. Express claims a bounded MongoDB turn, checks current document permissions for recent history, and requests a local deterministic retrieval query from FastAPI. The Phase 7 search and generation path checks the evidence again. Express stores the validated response and dependencies, then applies the same access checks on history and source reads. The existing ticket route accepts reviewed, confirmed drafts independently. See [AI Support](AI_ASSISTANT.md) for schemas, APIs and verification. Phase 9 extends this workflow with separate review and approval endpoints.
+
+## Phase 9 intelligent automation
+
+[Controlled tools and ticket triage](INTELLIGENT_AUTOMATION.md) reuse the Gemini client. Python validates structured recommendations and native function proposals. Express checks user scope and dispatches at most one operation. Live ticket reads use MongoDB. Drafts require an owner-bound expiring review and explicit approval through the existing ticket creation service. Agents and administrators can review authorized issues on demand. Phase 10 analytics remains planned.

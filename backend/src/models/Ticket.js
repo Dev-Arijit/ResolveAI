@@ -21,6 +21,23 @@ const schema = new Schema(
   {
     number: { type: String, unique: true, required: true },
     requestId: String,
+    automation: {
+      type: new Schema(
+        {
+          conversationId: Schema.Types.ObjectId,
+          reviewId: String,
+          model: String,
+          generatedAt: Date,
+          suggestedCategory: String,
+          suggestedPriority: String,
+          accepted: Boolean,
+          finalCategory: String,
+          finalPriority: String,
+        },
+        { _id: false },
+      ),
+      select: false,
+    },
     title: { type: String, required: true, maxLength: limits.title },
     description: { type: String, required: true, maxLength: limits.description },
     category: { type: String, required: true, enum: categories },

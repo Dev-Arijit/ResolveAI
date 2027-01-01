@@ -178,9 +178,9 @@ tickets.get('/stats', async (req, res) => {
   }
   send(res, data)
 })
-tickets.post('/', async (req, res) =>
-  send(res.status(201), { number: await createTicket(req.user, req.body) }),
-)
+tickets.post('/', async (req, res) => {
+  send(res.status(201), { number: await createTicket(req.user, req.body) })
+})
 tickets.get('/:number', async (req, res) => send(res, await getTicket(req.user, req.params.number)))
 tickets.get('/:number/history', async (req, res) => {
   const ticket = await getTicket(req.user, req.params.number)

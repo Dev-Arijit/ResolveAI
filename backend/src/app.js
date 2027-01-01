@@ -6,6 +6,8 @@ import { users } from './routes/users.js'
 import { tickets } from './routes/tickets.js'
 import { documents } from './routes/documents.js'
 import { rag } from './routes/rag.js'
+import { automation } from './routes/automation.js'
+import { conversations } from './routes/conversations.js'
 import { ai } from './routes/ai.js'
 import cors from 'cors'
 import helmet from 'helmet'
@@ -24,11 +26,22 @@ if (env.development) app.use(morgan(':method :status :response-time ms'))
 app.use(express.json({ limit: '100kb' }))
 app.use('/api/health', health)
 app.use(
-  ['/api/auth', '/api/users', '/api/tickets', '/api/ai', '/api/documents', '/api/rag'],
+  [
+    '/api/auth',
+    '/api/users',
+    '/api/tickets',
+    '/api/ai',
+    '/api/documents',
+    '/api/rag',
+    '/api/automation',
+    '/api/conversations',
+  ],
   cookieParser(),
   protectWrites,
 )
 app.use('/api/rag', rag)
+app.use('/api/automation', automation)
+app.use('/api/conversations', conversations)
 app.use('/api/documents', documents)
 app.use('/api/ai', ai)
 app.use('/api/tickets', tickets)

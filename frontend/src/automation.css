@@ -1,0 +1,133 @@
+.recommendation,
+.agentAssist,
+.ticketReview,
+.ticketRead {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--color-muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.agentAssist,
+.recommendation {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 16px;
+}
+.recommendation {
+  background: #f8fbff;
+  border: 1px solid #d3e2f8;
+  border-radius: 10px;
+  margin-block: 10px;
+}
+.recommendation h3,
+.agentAssist strong,
+.ticketReview h2,
+.ticketReview h3 {
+  color: var(--color-navy);
+  font-size: 16px;
+  font-weight: 650;
+}
+.recLabel,
+.reviewActions,
+.ticketRead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.recLabel {
+  color: var(--color-accent);
+  font-weight: 600;
+  font-size: 13px;
+}
+.recommendation dl {
+  display: grid;
+  grid-template-columns: minmax(100px, 30%) minmax(0, 1fr);
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-line);
+  font-size: 13px;
+}
+.recommendation dt {
+  font-weight: 600;
+  color: var(--color-navy);
+}
+.recommendation .btn,
+.agentAssist .btn {
+  justify-self: start;
+  max-width: 100%;
+  height: auto;
+  min-height: 40px;
+  white-space: normal;
+}
+.aiSpace .ticketRead {
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.ticketRead strong {
+  color: var(--color-accent);
+}
+.ticketRead span:not(.badge) {
+  width: 100%;
+  color: var(--color-navy);
+}
+.ticketRead svg {
+  margin-left: auto;
+}
+.ticketReview {
+  width: min(520px, 95vw);
+  border-radius: 12px;
+  padding: 22px;
+  max-height: 90dvh;
+}
+.ticketReview h2 {
+  font-size: 20px;
+}
+.ticketReview h3 {
+  margin: 16px 0 6px;
+}
+.ticketReview p {
+  white-space: pre-wrap;
+  margin: 8px 0 12px;
+}
+.reviewActions {
+  margin-top: 14px;
+}
+.reviewActions .btn {
+  min-height: 40px;
+  white-space: normal;
+  height: auto;
+}
+.ticketForm,
+.ticketForm form,
+.ticketForm fieldset {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ticketForm [role='alert'],
+.agentAssist [role='alert'],
+.ticketReview [role='alert'] {
+  color: var(--color-danger);
+}
+@media (max-width: 560px) {
+  .recommendation dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+  }
+  .recommendation dd {
+    margin-bottom: 8px;
+  }
+  .recommendation,
+  .agentAssist,
+  .ticketReview {
+    padding: 12px;
+  }
+  .reviewActions .btn {
+    width: 100%;
+  }
+}

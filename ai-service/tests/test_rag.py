@@ -7,6 +7,7 @@ from app.config import Settings
 from app.errors import ServiceError
 from app.main import create_app
 from app.rag import Answer, Document, Search, Source, context, validate_answer
+from app.rag import Dialogue, rewrite
 from app.vectors import Index, Encoder, ROOT
 
 cfg = Settings(_env_file=None, ai_service_token="a"*40)
@@ -79,4 +80,36 @@ def test_auth_and_empty_context():
         result=client.post(url+"generate",headers=headers,json={"question":"Unknown policy","sources":[]})
         assert result.json()["data"]["answer"] is None
         assert client.app.state.service.client is None
+
+
+def test_follow_up_is_bounded_and_independent():
+    previous = {"question": "My VPN is down", "response": "Check the Pier-West profile."}
+    body = Dialogue(question="When should I switch to it?", history=[previous])
+    result = rewrite(body)
+    assert result["useHistory"] and "VPN" in result["query"] and "Pier-West" in result["query"]
+    assert rewrite(Dialogue(question=body.question))["clarify"]
+    standalone = Dialogue(question="My Outlook inbox is empty", history=[previous])
+    assert rewrite(standalone) == dict(query=standalone.question, useHistory=False, clarify=False)
+    with pytest.raises(ValidationError):
+        Dialogue(question="Example", history=[previous]*5)
+    with pytest.raises(ValidationError):
+        Dialogue(question="Example", history=[dict(previous, response="a"*1401)])
+
+
+def test_internal_rewrite_and_generation(monkeypatch):
+    with TestClient(create_app(cfg)) as client:
+        url = "/api/v1/rag/"
+        body = {"question":"What next?", "history":[{"question":"VPN issue","response":"Check network"}]}
+        assert client.post(url+"rewrite",json=body).status_code == 401
+        assert client.post(url+"rewrite",json=body,headers=headers).json()["data"]["useHistory"]
+
+        async def fake(prompt, system, schema):
+            assert "Check network" in prompt and "Check network" not in system
+            return schema(answer="Inspect the radio", sourceIds=["S1"], grounding="knowledge_base",
+                          troubleshootingSteps=[], followUpQuestion=None, suggestEscalation=False), None, 12
+
+        monkeypatch.setattr(client.app.state.service, "structured", fake)
+        body["sources"] = [dict(passage,title="Guide")]
+        result = client.post(url+"generate",json=body,headers=headers).json()["data"]
+        assert result["answer"]["sourceIds"] == ["S1"] and result["ms"] == 12
 

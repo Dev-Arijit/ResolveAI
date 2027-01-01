@@ -1,4 +1,6 @@
 import { KnowledgeSummary } from './Knowledge'
+import { useEffect, useState } from 'react'
+import { api } from '../services/api'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
@@ -95,6 +97,49 @@ function Troubleshooting() {
     </Panel>
   )
 }
+function RecentChats() {
+  const [data, set] = useState()
+  useEffect(() => {
+    const controller = new AbortController()
+    api
+      .get('/conversations', { signal: controller.signal })
+      .then((r) => set(r.data.data))
+      .catch(() => {
+        if (!controller.signal.aborted) set(null)
+      })
+    return () => controller.abort()
+  }, [])
+  return (
+    <Panel
+      title={'My conversations' + (data ? ' · ' + data.total : '')}
+      action={
+        <Link to="/assistant" className="btn">
+          <Sparkles size={16} />
+          AI Support
+        </Link>
+      }
+    >
+      <div className="aiRecent">
+        {data?.items.length ? (
+          data.items.slice(0, 3).map((c) => (
+            <Link key={c._id} to={'/assistant?id=' + c._id}>
+              <ArrowRight />
+              {c.title}
+            </Link>
+          ))
+        ) : (
+          <p className="footnote">
+            {data === null
+              ? 'History unavailable.'
+              : data
+                ? 'No saved conversations yet.'
+                : 'Loading conversations…'}
+          </p>
+        )}
+      </div>
+    </Panel>
+  )
+}
 function Employee({ user }) {
   return (
     <>
@@ -109,14 +154,14 @@ function Employee({ user }) {
         <div className="flex items-center gap-2">
           <Sparkles size={19} />
           <h2>AI Support Assistant</h2>
-          <PreviewTag />
         </div>
-        <p>Explore the assistant workspace. Guided fixes and replies are coming soon.</p>
+        <p>Get troubleshooting guidance and check the company guides behind each answer.</p>
         <Link to="/assistant" className="btn primary">
-          Open preview <ArrowRight size={16} />
+          Start AI Support <ArrowRight size={16} />
         </Link>
       </section>
       <TicketSummary />
+      <RecentChats />
       <Troubleshooting />
     </>
   )
@@ -128,6 +173,7 @@ function Agent() {
         <Today />
       </PageHeader>
       <TicketSummary agent />
+      <RecentChats />
       <KnowledgeSummary />
     </>
   )
@@ -218,6 +264,7 @@ function Administrator() {
         </div>
       </div>
       <TicketSummary admin />
+      <RecentChats />
       <KnowledgeSummary />
     </>
   )

@@ -1,6 +1,6 @@
 # ResolveAI retrieval and grounded answers
 
-Phase 7 adds local semantic search and an administrator RAG Playground. The five fictional Larkspur guides are the demonstration corpus. Employee conversations are planned for Phase 8. The employee access policy is already implemented and tested in the Express service.
+Phase 7 adds local semantic search and an administrator RAG Playground. The five fictional Larkspur guides are the demonstration corpus. Phase 8 adds [private AI Support conversations](AI_ASSISTANT.md). The employee access policy is already implemented and tested in the Express service.
 
 ## Run the demonstration
 

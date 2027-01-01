@@ -13,6 +13,7 @@ from .gemini import GeminiService
 from .routes import router
 from .documents import documents
 from .rag import router as rag
+from .automation import automation
 from .vectors import Index
 
 logger = logging.getLogger("uvicorn.error")
@@ -57,6 +58,8 @@ def create_app(settings):
 
     @app.exception_handler(RequestValidationError)
     async def invalid(request, error):
+        if request.url.path in ("/api/v1/ai/agent", "/api/v1/ai/prepare-ticket"):
+            return failure(422, "validation", "Invalid support request.")
         if request.url.path.startswith("/api/v1/rag/"):
             return failure(422, "validation", "Invalid retrieval request.")
         return failure(422, "validation", "Send only a message of 5 to 1,500 characters.")
@@ -68,6 +71,7 @@ def create_app(settings):
     app.include_router(router)
     app.include_router(documents)
     app.include_router(rag)
+    app.include_router(automation)
     return app
 
 

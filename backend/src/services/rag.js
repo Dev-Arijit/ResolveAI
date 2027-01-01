@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto'
 import { z } from 'zod'
 import { env } from '../config/env.js'
+import { generalGuidance } from './ai.js'
 import { HttpError } from '../middleware/errors.js'
 import { KnowledgeDocument as Doc } from '../models/KnowledgeDocument.js'
 import { ADMIN, AGENT, EMPLOYEE } from '../../../shared/roles.js'
@@ -45,6 +46,10 @@ const hit = z.object({
 })
 const ids = z.array(z.string().regex(/^S([1-9]|10)$/)).max(10)
 const generated = z.object({
+  intent: z
+    .enum(['troubleshooting', 'knowledge', 'follow_up', 'general_it', 'unsupported'])
+    .optional(),
+  model: model.optional(),
   contextIds: ids,
   ms: count.nullable(),
   usage: z
@@ -92,6 +97,10 @@ async function call(path, schema, body, method = body ? 'POST' : 'GET') {
         timeout: 'Generation timed out.',
         credentials: 'Check Gemini credentials.',
         blocked: 'Gemini declined the request.',
+        network: 'Gemini could not be reached.',
+        invalid_output: 'Gemini returned invalid guidance.',
+        empty: 'Gemini returned an empty response.',
+        model: 'Gemini model unavailable.',
       }
       throw new HttpError(
         [429, 422, 504].includes(res.status) ? res.status : 503,
@@ -273,6 +282,7 @@ async function hydrate(role, hits, store) {
       ...passage(c),
       title: d.title,
       documentId: h.doc,
+      revision: h.revision,
       ref: 'S' + (sources.length + 1),
       distance: h.distance,
       similarity: 1 - h.distance,
@@ -286,7 +296,7 @@ export async function retrieve(role, question) {
     .select('indexVersion embeddingModel indexRevision')
     .limit(501)
     .lean()
-  if (!rows.length) return { sources: [] }
+  if (!rows.length) return { sources: [], empty: true }
   if (rows.length > 500)
     throw new HttpError(503, 'Library exceeds the current 500 document search limit.')
   const store = await vectorStatus()
@@ -306,9 +316,22 @@ export async function retrieve(role, question) {
     .slice(0, store.topK)
   return { hits, store, sources: await hydrate(role, hits, store) }
 }
-export async function ask(role, question, generate = false) {
+export async function ask(role, question, generate = false, dialogue) {
   const start = performance.now()
-  const { hits, store, sources } = await retrieve(role, question)
+  const plan = dialogue
+    ? await call(
+        'rewrite',
+        z.object({
+          query: z.string().min(3).max(600),
+          useHistory: z.boolean(),
+          clarify: z.boolean(),
+        }),
+        { question, history: dialogue.history },
+      )
+    : { query: question }
+  const { hits, store, sources, empty } = plan.clarify
+    ? { sources: [] }
+    : await retrieve(role, plan.query)
   const output = { sources, retrievalMs: Math.round(performance.now() - start) }
   if (!generate) return output
   const fallback = {
@@ -318,9 +341,36 @@ export async function ask(role, question, generate = false) {
     suggestEscalation: true,
     followUpQuestion: null,
   }
-  if (!sources.length) return { ...output, ...fallback, citations: [], generated: false }
+  // Only simple, self-contained peripheral faults qualify for general advice.
+  if (
+    dialogue &&
+    !sources.length &&
+    !empty &&
+    !plan.clarify &&
+    !plan.useHistory &&
+    /^(my |the )?(mouse|keyboard|webcam|monitor|printer|microphone|headphones) (is |are )?(not working|won't connect|isn't working|doesn't work|stopped working)[.!?]?$/i.test(
+      question,
+    )
+  ) {
+    await dialogue.check()
+    return { ...output, ...(await generalGuidance(question)), citations: [], generated: true }
+  }
+  if (!sources.length)
+    return {
+      ...output,
+      ...fallback,
+      citations: [],
+      generated: false,
+      answer: plan.clarify
+        ? 'Which device or service do you mean? Please describe the issue and the last step you tried.'
+        : empty
+          ? 'There are no indexed guides available to your account. Please contact IT support.'
+          : 'I could not find a relevant passage in the available guides. Try adding the service name or contact IT support.',
+    }
+  if (dialogue) await dialogue.check()
   const result = await call('generate', generated, {
     question,
+    ...(plan.useHistory ? { history: dialogue.history } : {}),
     sources: sources.map((s) => ({ ...passage(s), title: s.title })),
   })
   // A permission or content change during generation invalidates the entire answer.
@@ -337,6 +387,9 @@ export async function ask(role, question, generate = false) {
     sources: context,
     citations: context.filter((s) => sourceIds.includes(s.ref)),
     generated: result.ms !== null,
+    usedHistory: Boolean(plan.useHistory),
+    model: result.model,
+    intent: result.intent,
     usage: result.usage,
     generationMs: result.ms,
     totalMs: Math.round(performance.now() - start),

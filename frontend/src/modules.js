@@ -17,7 +17,7 @@ const assistant = {
   path: '/assistant',
   title: 'AI Support',
   icon: Sparkles,
-  detail: 'The assistant will search approved company guides and cite sources.',
+  detail: 'Search approved company guides and review sources.',
 }
 const tickets = {
   path: '/my-tickets',
@@ -64,8 +64,8 @@ export const users = {
 }
 export const tools = {
   [EMPLOYEE]: [assistant, tickets],
-  [AGENT]: [assigned, all, tickets, knowledge],
-  [ADMIN]: [all, tickets, users, knowledge, analytics],
+  [AGENT]: [assigned, all, assistant, tickets, knowledge],
+  [ADMIN]: [all, assistant, tickets, users, knowledge, analytics],
 }
 export function navigation(role) {
   return [...tools[role], profile, ...(role === AGENT ? [] : [settings])]

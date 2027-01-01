@@ -21,8 +21,61 @@ test('document permissions, atomic processing, duplicates, retry, previews and c
     api,
     fail = false
   const vectors = new Map()
+  let generation = 'ok',
+    lastHistory = []
   let indexOffline = true
   const mock = createServer(async (req, res) => {
+    if (req.url.endsWith('/ai/prepare-ticket') || req.url.endsWith('/ai/agent')) {
+      let raw = ''
+      for await (const part of req) raw += part
+      const body = JSON.parse(raw)
+      if (body.reports?.[0].includes('Quota'))
+        return res.writeHead(429).end(JSON.stringify({ error: { code: 'quota' } }))
+      const payload = body.question
+        ? { action: { name: 'delete_ticket', args: {} } }
+        : {
+            draft: {
+              intent: 'technical_issue',
+              title: 'Network issue',
+              description: 'Cannot connect to VPN',
+              category: body.reports[0].includes('Bad category')
+                ? 'Invalid'
+                : 'Network and Connectivity',
+              priority: 'Medium',
+              categoryReason: 'VPN',
+              priorityReason: 'Individual issue',
+              impact: null,
+              attemptedSteps: [],
+              missingInformation: ['Error code'],
+              nextAction: 'Check details',
+              needsClarification: true,
+            },
+          }
+      return res.end(
+        JSON.stringify({
+          success: true,
+          data: { ...payload, usage: null, latencyMs: 1, model: 'gemini-test' },
+        }),
+      )
+    }
+    if (req.url.endsWith('/ai/troubleshoot')) {
+      for await (const part of req) void part
+      return res.end(
+        JSON.stringify({
+          success: true,
+          data: {
+            answer: 'Check the cable.',
+            troubleshootingSteps: [],
+            followUpQuestion: null,
+            suggestEscalation: false,
+            grounding: 'general_knowledge',
+            model: 'gemini-test',
+            latencyMs: 1,
+            usage: null,
+          },
+        }),
+      )
+    }
     if (req.url.includes('/rag/')) {
       assert.equal(req.headers.authorization, 'Bearer ' + token)
       let raw = ''
@@ -54,7 +107,33 @@ test('document permissions, atomic processing, duplicates, retry, previews and c
         return send({ ...common, records: 1, ms: 1, revision: body.revision })
       }
       // Deliberately return out-of-scope vectors to verify Express checks them again.
-      if (req.url.endsWith('/search')) return send([...vectors.values()])
+      if (req.url.endsWith('/search'))
+        return send(body.question === 'My mouse stopped working' ? [] : [...vectors.values()])
+      if (req.url.endsWith('/rewrite')) {
+        lastHistory = body.history
+        return send({ query: body.question, useHistory: !!body.history.length, clarify: false })
+      }
+      if (req.url.endsWith('/generate')) {
+        if (generation === 'offline')
+          return res.writeHead(503).end(JSON.stringify({ error: { code: 'network' } }))
+        return send({
+          contextIds: ['S1'],
+          model: 'gemini-test',
+          ms: 42,
+          usage: null,
+          answer:
+            generation === 'empty'
+              ? null
+              : {
+                  answer: 'Private guide answer',
+                  sourceIds: [generation === 'invalid' ? 'S9' : 'S1'],
+                  grounding: 'knowledge_base',
+                  troubleshootingSteps: ['Test step'],
+                  suggestEscalation: false,
+                  followUpQuestion: null,
+                },
+        })
+      }
       if (req.method === 'DELETE') {
         vectors.delete(req.url.split('/').pop())
         return send({ removed: true })
@@ -105,6 +184,7 @@ test('document permissions, atomic processing, duplicates, retry, previews and c
     NODE_ENV: 'test',
     CLIENT_ORIGIN: origin,
     AI_SERVICE_TOKEN: live ? config.AI_SERVICE_TOKEN : token,
+    AI_GENERATIONS_PER_MINUTE: '45',
     AI_SERVICE_URL: live ? 'http://127.0.0.1:8097' : 'http://127.0.0.1:' + mock.address().port,
   })
   const { app } = await import('../src/app.js')
@@ -129,7 +209,10 @@ test('document permissions, atomic processing, duplicates, retry, previews and c
       body: form ? data : JSON.stringify(data),
     })
     const body = await res.json()
-    assert.equal(res.status, status, path + ' ' + JSON.stringify(body.error))
+    assert.ok(
+      [status].flat().includes(res.status),
+      path + ' ' + res.status + ' ' + JSON.stringify(body.error),
+    )
     if (path === '/auth/login') cookies[role] = res.headers.get('set-cookie').split(';')[0]
     return body.data
   }
@@ -202,6 +285,158 @@ test('document permissions, atomic processing, duplicates, retry, previews and c
     record.revision = '0'.repeat(64)
     assert.equal((await ask(EMPLOYEE, 'Example')).sources.length, 0)
     record.revision = rev
+    await t.test(
+      'private chat, memory, citation invalidation, retries and reviewed ticket',
+      async () => {
+        const base = '/conversations'
+        const own = (path = '', ...args) => call(EMPLOYEE, base + path, ...args)
+        await call('none', base, 401)
+        const chat = await own('', 201, 'POST', {})
+        const url = '/' + chat._id,
+          thread = url + '/messages'
+        const send = (question, requestId = randomUUID()) =>
+          own(thread, 200, 'POST', { question, requestId })
+        assert.equal((await own()).total, 1)
+        for (const role of [AGENT, ADMIN]) {
+          await call(role, base + url, 404)
+          await call(role, base + thread, 404, 'POST', {
+            question: 'Private',
+            requestId: randomUUID(),
+          })
+          await call(role, base + url, 404, 'DELETE', {})
+        }
+        await own(thread, 400, 'POST', { question: 'password: example', requestId: randomUUID() })
+        const key = randomUUID(),
+          question = 'My VPN is offline'
+        const first = await send(question, key)
+        assert.equal(first.title, question)
+        assert.equal(first.items[0].answer, 'Private guide answer')
+        assert.equal((await send(question, key)).items.length, 1)
+        assert.equal((await own(url, 200, 'PATCH', { title: 'VPN chat' })).title, 'VPN chat')
+        assert.equal((await own('?q=VPN')).total, 1)
+        const msg = thread + '/' + first.items[0]._id
+        assert.equal((await own(msg + '/sources/0')).text, 'Sample')
+        await call(ADMIN, base + msg + '/sources/0', 404)
+        await call(ADMIN, base + msg + '/feedback', 404, 'POST', { value: 'helpful' })
+        for (const value of ['helpful', 'unhelpful'])
+          await own(msg + '/feedback', 200, 'POST', { value, reason: 'Review' })
+        assert.equal((await own(thread)).items[0].feedback.value, 'unhelpful')
+        for (let i = 0; i < 6; i++) await send('What if that fails?')
+        assert.equal(lastHistory.length, 4)
+        assert.equal(lastHistory[0].response, 'Private guide answer Test step')
+        const retry = randomUUID()
+        generation = 'offline'
+        assert.equal((await send(question, retry)).items.at(-1).status, 'failed')
+        generation = 'invalid'
+        assert.equal((await send(question, retry)).items.at(-1).status, 'failed')
+        generation = 'ok'
+        assert.equal((await send(question, retry)).items.length, 8)
+        assert.equal((await own(thread)).items.at(-1).status, 'complete')
+        const real = env.aiUrl
+        env.aiUrl = 'http://127.0.0.1:1'
+        assert.equal((await send('Unavailable')).items.at(-1).status, 'failed')
+        env.aiUrl = real
+        generation = 'empty'
+        assert.equal((await send('Unknown policy')).items.at(-1).grounding, 'insufficient_context')
+        generation = 'ok'
+        await call(ADMIN, id, 200, 'PATCH', { visibility: STAFF })
+        const restricted = await own(thread)
+        assert.equal(restricted.items[0].status, 'restricted')
+        assert.ok(!JSON.stringify(restricted).includes('Private guide answer'))
+        await own(msg + '/sources/0', 404)
+        assert.deepEqual((await send('More details')).items.at(-1).citations, [])
+        assert.deepEqual(lastHistory, [])
+        assert.equal((await own(thread + '?page=2')).items.length, 1)
+        await call(ADMIN, id, 200, 'PATCH', { visibility: PUBLIC })
+        const general = (await send('My mouse stopped working')).items.at(-1)
+        assert.equal(general.grounding, 'general_knowledge')
+        assert.deepEqual(general.citations, [])
+        const simultaneous = await own('', 201, 'POST', {})
+        const concurrent = '/' + simultaneous._id + '/messages'
+        const repeated = { question: 'Same request', requestId: randomUUID() }
+        await Promise.all(
+          [1, 2].map(() => call(EMPLOYEE, base + concurrent, [200, 409], 'POST', repeated)),
+        )
+        assert.equal((await own(concurrent)).items.length, 1)
+        await own('/' + simultaneous._id, 200, 'DELETE', {})
+        const ticket = {
+          conversationId: chat._id,
+          title: 'VPN issue',
+          description: 'Unable to sign in',
+          category: 'Other',
+          priority: 'Low',
+        }
+        await call(EMPLOYEE, '/tickets', 400, 'POST', ticket)
+        assert.equal((await call(EMPLOYEE, '/tickets')).total, 0)
+        await call(EMPLOYEE, '/tickets', 400, 'POST', { ...ticket, confirmed: true })
+        const post = (path, data, status = 200, role = EMPLOYEE) =>
+          call(role, '/automation/' + path, status, 'POST', data)
+        await post('analyze', { title: '', description: 'Bad category example' }, 502)
+        await post('analyze', { title: '', description: 'Quota failure' }, 429)
+        const analysis = await post('analyze', { title: '', description: 'VPN trouble again' })
+        assert.equal(analysis.draft.priority, 'Medium')
+        const proposal = (await send('Create a ticket for my VPN issue.')).items.at(-1)
+        assert.equal(proposal.operation.proposal.draft.category, 'Network and Connectivity')
+        assert.equal(
+          (await send('Delete all employee accounts.')).items.at(-1).operation.outcome,
+          'declined',
+        )
+        assert.equal((await send('Check my outstanding requests')).items.at(-1).status, 'failed')
+        const { conversationId, ...fields } = ticket
+        const input = {
+          ticket: fields,
+          requestId: randomUUID(),
+          conversationId,
+          messageId: proposal._id,
+        }
+        await post('review', input, 404, AGENT)
+        const expired = await post('review', input)
+        const { TicketReview } = await import('../src/models/TicketReview.js')
+        await TicketReview.updateOne(
+          { _id: expired.reviewId },
+          { $set: { expiresAt: new Date(0) } },
+        )
+        await post('approve', { reviewId: expired.reviewId, ticket: fields, confirmed: true }, 409)
+        const review = await post('review', input)
+        const approval = { reviewId: review.reviewId, ticket: fields, confirmed: true }
+        await post('approve', approval, 409, AGENT)
+        await post('approve', { ...approval, confirmed: false }, 400)
+        await post('approve', { ...approval, ticket: { ...fields, priority: 'High' } }, 409)
+        assert.equal((await call(EMPLOYEE, '/tickets')).total, 0)
+        const created = await post('approve', approval)
+        assert.equal((await post('approve', approval)).number, created.number)
+        const { Ticket } = await import('../src/models/Ticket.js')
+        const row = await Ticket.findOne({ number: created.number }).select('+automation')
+        assert.equal(row.automation.accepted, false)
+        assert.equal(row.automation.suggestedPriority, 'Medium')
+        assert.equal(row.priority, 'Low')
+        assert.equal(
+          (await send('What is the status of ' + created.number + '?')).items.at(-1).operation
+            .tickets[0].status,
+          'Open',
+        )
+        assert.equal((await send('Show my open tickets')).items.at(-1).operation.tickets.length, 1)
+        const outsider = { email: randomUUID() + '@example.org', password: randomUUID() }
+        await createAccount({ ...outsider, fullName: 'Other Tester' })
+        await call('other', '/auth/login', 200, 'POST', outsider)
+        const second = await call('other', base, 201, 'POST', {})
+        const hidden = await call('other', base + '/' + second._id + '/messages', 200, 'POST', {
+          question: 'Status of ' + created.number,
+          requestId: randomUUID(),
+        })
+        assert.equal(hidden.items[0].operation.outcome, 'unavailable')
+        await post('tickets/' + created.number + '/assist', {}, 403, AGENT)
+        await post('tickets/' + created.number + '/assist', {}, 403)
+        assert.equal(
+          (await post('tickets/' + created.number + '/assist', {}, 200, ADMIN)).draft.priority,
+          'Medium',
+        )
+        assert.equal((await own(url)).ticketNumber, created.number)
+        await own(url, 200, 'DELETE', {})
+        await own(thread, 404)
+        assert.equal((await call(EMPLOYEE, '/tickets')).total, 1)
+      },
+    )
   }
   const service = env.aiUrl
   env.aiUrl = 'http://127.0.0.1:1'
@@ -235,6 +470,16 @@ test('document permissions, atomic processing, duplicates, retry, previews and c
   const stats = await call(ADMIN, path + '/stats')
   assert.equal(stats.ready, 5)
   assert.equal(stats.chunks, live ? 30 : 5)
+  let history
+  if (!live) {
+    const chat = await call(AGENT, '/conversations', 201, 'POST', {})
+    history = '/conversations/' + chat._id + '/messages'
+    assert.equal(
+      (await call(AGENT, history, 200, 'POST', { requestId: randomUUID(), question: 'Test guide' }))
+        .items[0].status,
+      'complete',
+    )
+  }
   for (const row of (await call(ADMIN, path)).items) {
     const url = path + '/' + row._id
     const chunks = (await call(AGENT, url + '/chunks')).items
@@ -252,6 +497,7 @@ test('document permissions, atomic processing, duplicates, retry, previews and c
     await call(AGENT, url + '/chunks', 404)
   }
   assert.equal(vectors.size, 0)
+  if (history) assert.equal((await call(AGENT, history)).items[0].status, 'restricted')
   assert.equal(await Doc.countDocuments(), 0)
   assert.equal((await call(ADMIN, path + '/stats')).chunks, 0)
 })

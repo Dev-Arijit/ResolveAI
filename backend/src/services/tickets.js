@@ -21,7 +21,7 @@ import { HttpError } from '../middleware/errors.js'
 
 const text = (min, max) => z.string().trim().min(min).max(max)
 const fields = { priority: z.enum(priorities), category: z.enum(categories) }
-const creation = z.strictObject({
+export const creation = z.strictObject({
   ...fields,
   title: text(4, limits.title),
   description: text(10, limits.description),
@@ -56,7 +56,7 @@ function event(user, type, description, extra = {}) {
     ...extra,
   }
 }
-export async function createTicket(user, input) {
+export async function createTicket(user, input, automation) {
   const data = creation.parse(input)
   const key = { createdBy: user._id, requestId: data.requestId }
   const existing = await Ticket.findOne(key).select('number')
@@ -65,6 +65,7 @@ export async function createTicket(user, input) {
     const ticket = await Ticket.create({
       ...data,
       ...key,
+      ...(automation ? { source: 'assistant', automation } : {}),
       number: await nextNumber(),
       rank: priorities.indexOf(data.priority),
       history: [event(user, 'created', 'Created ticket', { to: OPEN })],

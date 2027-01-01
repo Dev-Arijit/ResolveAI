@@ -1,9 +1,12 @@
-import { useState } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { useState, useRef } from 'react'
+import { api, message } from '../services/api'
+import { looksSensitive, secretWarning } from '../../../shared/conversations'
+import { Recommendation } from '../components/Automation'
+import { Link, useNavigate, useSearchParams, useLocation } from 'react-router-dom'
 import { SlidersHorizontal } from 'lucide-react'
 import { useAuth } from '../context/Auth'
 import { useTickets, mutate } from '../hooks/useTickets'
-import { Form, Field } from '../components/Forms'
+import { Field } from '../components/Forms'
 import { Panel, PageHeader, SearchBox } from '../components/WorkspaceUI'
 import { NewLink, Options, Result, TicketRows, Totals } from '../components/TicketUI'
 import {
@@ -39,11 +42,88 @@ export function Classification({ ticket }) {
   )
 }
 export function CreateTicket() {
+  const { user } = useAuth()
+  const saved = useLocation().state?.supportDraft
+  const chat = saved?.owner === user.id ? saved : null
   const navigate = useNavigate()
+  const form = useRef(),
+    dialog = useRef()
   const [requestId] = useState(() => crypto.randomUUID())
-  async function save(fields) {
-    const { number } = await mutate('', { ...fields, requestId })
-    navigate('/tickets/' + number, { replace: true, state: { created: true } })
+  const [proposal, suggest] = useState(chat?.proposal),
+    [review, setReview] = useState(),
+    [busy, start] = useState(''),
+    [error, warn] = useState('')
+  const [applied, mark] = useState(!!chat?.proposal)
+  const [usedAI, requireReview] = useState(false)
+  const initial = chat?.proposal?.draft
+  const values = () => Object.fromEntries(new FormData(form.current))
+  async function analyze() {
+    const { title, description } = values()
+    if (description.trim().length < 10) return warn('Describe the issue in at least 10 characters.')
+    if (looksSensitive(title + ' ' + description)) return warn(secretWarning)
+    start('analysis')
+    warn('')
+    try {
+      const res = await api.post('/automation/analyze', { title, description }, { timeout: 105000 })
+      suggest(res.data.data)
+      mark(false)
+    } catch (e) {
+      warn(message(e) + ' You can still submit manually.')
+    } finally {
+      start('')
+    }
+  }
+  function apply() {
+    for (const key of ['title', 'description', 'category', 'priority'])
+      form.current.elements.namedItem(key).value = proposal.draft[key]
+    mark(true)
+    requireReview(true)
+  }
+  async function submit(e) {
+    e.preventDefault()
+    if (busy) return
+    const ticket = values()
+    if (looksSensitive(ticket.title + ' ' + ticket.description)) return warn(secretWarning)
+    start('review')
+    warn('')
+    try {
+      if (!proposal && !chat && !usedAI) {
+        const { number } = await mutate('', { ...ticket, requestId })
+        navigate('/tickets/' + number, { replace: true, state: { created: true } })
+        return
+      }
+      const r = await api.post('/automation/review', {
+        requestId,
+        ticket,
+        analysisId: proposal?.analysisId,
+        conversationId: chat?.id,
+        messageId: chat?.messageId,
+      })
+      setReview(r.data.data)
+      dialog.current.showModal()
+    } catch (e) {
+      warn(message(e))
+    } finally {
+      start('')
+    }
+  }
+  async function confirm() {
+    if (busy) return
+    start('confirm')
+    warn('')
+    try {
+      const r = await api.post('/automation/approve', {
+        reviewId: review.reviewId,
+        ticket: review.ticket,
+        confirmed: true,
+      })
+      window.dispatchEvent(new Event('tickets-changed'))
+      navigate('/tickets/' + r.data.data.number, { replace: true, state: { created: true } })
+    } catch (e) {
+      warn(message(e))
+    } finally {
+      start('')
+    }
   }
   return (
     <section className="card ticketForm">
@@ -51,32 +131,113 @@ export function CreateTicket() {
         title="New ticket"
         description="Describe the problem and how it affects your work."
       />
-      <Form onSave={save} submit="Submit ticket">
-        <Field
-          name="title"
-          label="Ticket title"
-          placeholder="VPN disconnects after sign-in"
-          minLength={4}
-          maxLength={limits.title}
-          hint="4–140 characters"
-        />
-        <Classification />
-        <label>
-          Problem description
-          <textarea
-            name="description"
-            placeholder="When did this start? What did you try? Include the exact error if available."
-            required
-            minLength={10}
-            maxLength={limits.description}
-            rows={7}
+      {chat && (
+        <Link className="textLink" to={'/assistant?id=' + chat.id}>
+          ← Back to conversation
+        </Link>
+      )}
+      <form className="stack" onSubmit={submit} ref={form}>
+        <fieldset className="stack" disabled={!!busy}>
+          <label>
+            Problem description
+            <textarea
+              required
+              name="description"
+              rows={5}
+              minLength={10}
+              maxLength={limits.description}
+              defaultValue={initial?.description || chat?.question}
+              placeholder="What happened? What did you try? Who is affected?"
+            />
+          </label>
+          <small>
+            Leave out passwords and private information. Analyze issue sends the title and
+            description to Gemini.
+          </small>
+          <button type="button" className="btn" onClick={analyze}>
+            {busy === 'analysis' ? 'Analyzing…' : 'Analyze issue'}
+          </button>
+          {proposal && (
+            <Recommendation draft={proposal.draft}>
+              {!applied && (
+                <button type="button" className="btn" onClick={apply}>
+                  Replace fields with suggestion
+                </button>
+              )}
+              <small>
+                {applied
+                  ? 'Suggested fields applied. Edit them below or revise the description above.'
+                  : 'Your existing entries are unchanged.'}
+              </small>
+              {proposal.analysisId && (
+                <button
+                  type="button"
+                  className="textLink"
+                  onClick={() => {
+                    suggest(null)
+                    warn('')
+                  }}
+                >
+                  Dismiss analysis
+                </button>
+              )}
+            </Recommendation>
+          )}
+          <Field
+            name="title"
+            label="Ticket title"
+            minLength={4}
+            maxLength={limits.title}
+            defaultValue={initial?.title || chat?.title}
+            placeholder="VPN disconnects after sign-in"
           />
-        </label>
-        <small>10–5,000 characters. Leave out passwords and sensitive data.</small>
-      </Form>
+          <Classification ticket={initial} />
+        </fieldset>
+        {error && !review && <p role="alert">{error}</p>}
+        <button type="submit" className="btn primary" disabled={!!busy}>
+          {proposal || chat || usedAI ? 'Review ticket' : 'Submit ticket'}
+        </button>
+      </form>
       <Link to="/my-tickets" className="btn">
         Cancel
       </Link>
+      <dialog
+        ref={dialog}
+        className="ticketReview"
+        aria-labelledby="reviewTitle"
+        onCancel={(e) => {
+          if (busy) e.preventDefault()
+        }}
+        onClose={() => {
+          setReview(null)
+          warn('')
+        }}
+      >
+        {review && (
+          <>
+            <h2 id="reviewTitle">Confirm ticket creation</h2>
+            <p>
+              Support will receive these four fields. Your conversation and AI explanations stay
+              private.
+            </p>
+            <h3>{review.ticket.title}</h3>
+            <p>{review.ticket.description}</p>
+            <strong>
+              {review.ticket.category} · {review.ticket.priority} priority
+            </strong>
+            <p>Review expires at {new Date(review.expiresAt).toLocaleTimeString()}.</p>
+            {error && <p role="alert">{error}</p>}
+            <div className="reviewActions">
+              <button className="btn" disabled={!!busy} onClick={() => dialog.current.close()}>
+                Edit ticket
+              </button>
+              <button className="btn primary" disabled={!!busy} onClick={confirm}>
+                {busy ? 'Submitting…' : 'Confirm and create'}
+              </button>
+            </div>
+          </>
+        )}
+      </dialog>
     </section>
   )
 }
